@@ -38,7 +38,7 @@ Not yet tested or supported on Xclipse:
 ## Requirements
 
 - Android 13 (API 33) or newer
-- Root access — via KernelSU, Magisk, or APatch on devices with an unlocked bootloader, or kernel-exploit root such as [Time My Galaxy](https://github.com/MocLG/Time-My-Galaxy) on locked-bootloader Samsung devices shipping with One UI 8.0+ (verified boot state `GREEN`)
+- Root access — via KernelSU, Magisk, or APatch on unlocked-bootloader devices, or kernel-exploit root such as [Time My Galaxy](https://github.com/MocLG/Time-My-Galaxy) on locked-bootloader Samsung devices shipping with One UI 8.0+
 - Samsung Exynos device with an Xclipse (`sgpu`) GPU and working `/dev/kvm`
 
 ## Related Repositories
