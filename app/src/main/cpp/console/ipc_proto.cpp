@@ -10,7 +10,10 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
-#define DROIDVM_DATA_PATH      "/data/data/cn.classfun.droidvm"
+#ifndef DROIDVM_PACKAGE_NAME
+#define DROIDVM_PACKAGE_NAME   "cn.classfun.droidvm"
+#endif
+#define DROIDVM_DATA_PATH      "/data/data/" DROIDVM_PACKAGE_NAME
 #define DROIDVM_RUN_PATH       DROIDVM_DATA_PATH "/run"
 #define DROIDVM_TOKEN_FILE     DROIDVM_RUN_PATH "/droidvmd-token.txt"
 #define DROIDVM_PORT_FILE      DROIDVM_RUN_PATH "/droidvmd-port.txt"

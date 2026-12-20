@@ -15,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 
 import cn.classfun.droidvm.R;
+import cn.classfun.droidvm.lib.data.SocIdentity;
 import cn.classfun.droidvm.lib.store.base.DataItem;
 import cn.classfun.droidvm.lib.store.vm.ProtectedVM;
 import cn.classfun.droidvm.lib.store.vm.VMScreenConfig;
@@ -116,6 +117,7 @@ public final class KernelModulePreflight {
     public static List<Missing> check(@NonNull Context ctx, @NonNull DataItem item) {
         var wanted = wantedBy(item);
         if (!ProtectedVM.supportsPseudoUnprotected(item)) wanted.remove(GUNYAH_HOST_SHARE);
+        if (SocIdentity.isXclipse()) wanted.remove(UDMABUF);
         if (wanted.isEmpty()) return List.of();
 
         var modules = KernelModuleManager.list(ctx);

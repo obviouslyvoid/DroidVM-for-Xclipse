@@ -65,6 +65,9 @@ if(NOT DEFINED DROIDVM_VERSION)
     error("DROIDVM_VERSION is not defined.")
 endif()
 target_compile_definitions(droidvm PRIVATE DROIDVM_VERSION="${DROIDVM_VERSION}")
+if(DEFINED DROIDVM_PACKAGE_NAME)
+    target_compile_definitions(droidvm PRIVATE DROIDVM_PACKAGE_NAME="${DROIDVM_PACKAGE_NAME}")
+endif()
 
 target_compile_options(droidvm PRIVATE -Wall -Wextra)
 
