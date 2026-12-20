@@ -10,7 +10,7 @@ Supported hypervisors:
 - Qualcomm Gunyah (`/dev/gunyah`)
 - MediaTek GenieZone (`/dev/gzvm`)
 
-Currently tested on the **Samsung Galaxy S25 FE** (`SM-S731B`, Exynos 2400, Xclipse 940, kernel 6.1.162). Other Exynos / Xclipse devices with `/dev/kvm` are welcome — open an issue or pull request if you test on another model.
+Tested on the **Samsung Galaxy S25 FE** (`SM-S731B`, Exynos 2400, Xclipse 940, kernel 6.1.162). Other Exynos / Xclipse devices with `/dev/kvm` are untested.
 
 ## Resources
 

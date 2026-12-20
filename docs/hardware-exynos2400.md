@@ -1,8 +1,6 @@
 # Hardware Reference — Exynos 2400 / Xclipse 940 (`SM-S731B`)
 
-Verified hardware facts from the initial reference device (**Samsung Galaxy S25 FE, European `SM-S731B`**, Exynos 2400, kernel `6.1.162-android14-11`, KernelSU).
-
-> If you are testing on another Exynos / Xclipse device (e.g. Xclipse 920, 940 on S24, 950, 530), please open an issue or PR with your `/dev/kvm`, `/dev/dri/*`, and `vulkaninfo` / driver extension details!
+Verified hardware facts from the reference device (**Samsung Galaxy S25 FE, European `SM-S731B`**, Exynos 2400, Xclipse 940, kernel `6.1.162-android14-11`, KernelSU). Other Exynos / Xclipse models are untested.
 
 ## Kernel, CPU & KVM
 
