@@ -449,6 +449,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
+        <cn.classfun.droidvm.ui.widgets.row.SwitchRowWidget
+            android:id="@+id/sw_kms_stop_zygote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:icon="@drawable/ic_memory"
+            android:text="@string/create_vm_kms_stop_zygote"
+            android:visibility="gone" />
+
     </cn.classfun.droidvm.ui.widgets.container.CollapsibleContainer>
 
     <cn.classfun.droidvm.ui.widgets.container.CollapsibleContainer

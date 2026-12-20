@@ -93,6 +93,7 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
     private androidx.activity.result.ActivityResultLauncher<String[]> customVulkanPickerLauncher;
     /** One block per screen, in VMScreenConfig.IDS order. */
     private ScreenBindingRow screenGpu0;
+    private SwitchRowWidget swKmsStopZygote;
     private ScreenBindingRow screenFb;
     private SwitchRowWidget swGpuCgroup;
     private SwitchRowWidget swVpuEnabled;
@@ -171,6 +172,7 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
             view.findViewById(R.id.screen_gpu0_block),
             view.findViewById(R.id.sw_screen_gpu0_enabled),
             false, VMScreenConfig.NEW_VM_DEFAULT_EXPORTER);
+        swKmsStopZygote = view.findViewById(R.id.sw_kms_stop_zygote);
         screenFb = new ScreenBindingRow(VMScreenConfig.ID_SIMPLEFB,
             view.findViewById(R.id.screen_fb_block),
             view.findViewById(R.id.sw_screen_fb_enabled),
@@ -456,6 +458,9 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         swGpuDynamicVram.setChecked(item.optBoolean("gpu_dynamic_vram", false));
         etGpuPoolBlobMaxKb.setText(String.valueOf(item.optLong("gpu_pool_blob_max_kb", 4096)));
         screenGpu0.load(item);
+        if (swKmsStopZygote != null) {
+            swKmsStopZygote.setChecked(item.optBoolean("kms_stop_zygote", SocIdentity.isXclipse()));
+        }
         screenFb.load(item);
         var gpuBackend = optEnum(item, "gpu_backend", GpuBackend.NONE);
         // Configs written before acceleration and host driver were separate rows carry a single
@@ -760,6 +765,9 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         // along inside each block for the same reason -- one width could not be two -- and so
         // does the virtio-gpu device's own existence, which no longer has a switch of its own.
         screenGpu0.save(item);
+        if (swKmsStopZygote != null) {
+            item.set("kms_stop_zygote", swKmsStopZygote.isChecked());
+        }
         screenFb.save(item);
         // The renderer settings describe a device that is only there when the screen is: with the
         // block off they are left exactly as they were, so switching the device off and back on
@@ -1080,6 +1088,10 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         // question the daemon's env predicate asks, asked of the live rows.
         boolean anyBlitBinding = screenGpu0.isGpuBlitBinding() || screenFb.isGpuBlitBinding();
         chooseDisplayBlitProvider.setVisibility(anyBlitBinding ? VISIBLE : GONE);
+        if (swKmsStopZygote != null) {
+            boolean kmsSelected = gpuDevice && screenGpu0.getExporter() == DisplayExporter.KMS;
+            swKmsStopZygote.setVisibility(kmsSelected ? VISIBLE : GONE);
+        }
     }
 
     /**

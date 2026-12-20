@@ -46,6 +46,7 @@ Engineering reference and mandatory hardware safety rules for DroidVM for Xclips
 - **No conversational framing:** Never refer to "the user", "the owner", or "the agent" in documentation, comments, or commit messages. Write objectively about the system, hardware, and software.
 - **No overstated claims:** Document only what is actually implemented and tested; explicitly mark untested or unimplemented paths.
 - **Update in place:** When behavior or architecture changes, edit the relevant section directly rather than appending addenda.
+- **Same-session documentation sync:** Any change to architecture, graphics/display pipelines, build flags, hardware workarounds, or user-facing options must be documented in `README.md`, `AGENTS.md`, or the relevant `docs/*.md` file in the same change set. Routine bug fixes that do not alter documented behavior or architectural invariants do not require doc updates.
 
 ## 5. Build & Device Notes
 

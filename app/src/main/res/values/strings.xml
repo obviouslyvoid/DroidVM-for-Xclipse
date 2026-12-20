@@ -335,6 +335,7 @@
     <string name="create_vm_screen_exporter_native">Native display</string>
     <string name="create_vm_screen_exporter_vnc">VNC</string>
     <string name="create_vm_screen_exporter_kms">Phone panel (DRM/KMS)</string>
+    <string name="create_vm_kms_stop_zygote">Suspend Android UI (free RAM)</string>
     <string name="create_vm_screen_transport">Transport pipeline</string>
     <string name="create_vm_screen_transport_cpu">CPU Copy</string>
     <string name="create_vm_screen_transport_gpu">GPU Copy</string>
