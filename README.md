@@ -2,90 +2,91 @@
 
 ![DroidVM Logo](app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp)
 
-An Android virtual machine manager forked from [DroidVM](https://github.com/Droid-VM/DroidVM) with first-class **Linux VM** support for **Samsung Exynos / Xclipse GPUs** running on **Linux KVM (`/dev/kvm`)**.
+A fork of [DroidVM](https://github.com/Droid-VM/DroidVM) focused on Samsung Exynos devices with Xclipse GPUs running Linux KVM (`/dev/kvm`).
 
-> **Tested Hardware:** Samsung Galaxy S25 FE (`SM-S731B`, Exynos 2400, Xclipse 940, kernel `6.1.162`, pKVM).
-> Other Exynos / Xclipse devices with `/dev/kvm` are welcome — issues and pull requests with device probes, logs, or fixes are appreciated.
+Supported hypervisors:
 
----
+- Linux KVM (`/dev/kvm`) — primary focus on Samsung Exynos / Xclipse
+- Qualcomm Gunyah (`/dev/gunyah`)
+- MediaTek GenieZone (`/dev/gzvm`)
+
+Currently tested on the **Samsung Galaxy S25 FE** (`SM-S731B`, Exynos 2400, Xclipse 940, kernel 6.1.162). Other Exynos / Xclipse devices with `/dev/kvm` are welcome — open an issue or pull request if you test on another model.
+
+## Resources
+
+- [Repository](https://github.com/obviouslyvoid/DroidVM-for-Xclipse)
+- [Issues](https://github.com/obviouslyvoid/DroidVM-for-Xclipse/issues)
+- [Documentation](docs/architecture.md)
+- [Exynos / pKVM Safety Notes](docs/safety.md)
 
 ## Features
 
-### Xclipse GPU & pKVM Support
-- **Hardware-accelerated 3D on untouched Linux aarch64 ISOs:** Boot stock **Fedora Linux 45 aarch64** or **Debian Testing aarch64** ISOs with UEFI GOP, graphical desktop, Vulkan (**Venus**), and OpenGL (**Zink** over Vulkan) via stock upstream guest Mesa — no custom guest `.deb` packages or kernel modules required.
-- **Static PCI BAR pKVM Venus Memory Model:**
-  - Maps a single static page-backed `memfd` for the `virtio-gpu-pci` BAR once before `KVM_RUN` (avoiding pKVM `-EFAULT` on `VM_PFNMAP` and `-EPERM` on dynamic memslot removal).
-  - Imports unbound `HOST_VISIBLE` allocations via `VK_EXT_external_memory_host` (`AMDGPU_GEM_USERPTR`, zero-copy) with automatic shadow-sync fallback if bound early.
-  - Enforces `udmabuf=false` and `VKR_DISABLE_UDMABUF=1` on `sgpu` to prevent Samsung's `sgpu.ko` kCFI kernel freeze.
-- **Selectable Host Vulkan Driver** (used for both Venus 3D rendering and Vulkan GPU display copy/blit):
-  - **RADV-Xclipse** ([JimVulkan/radv-xclipse](https://github.com/JimVulkan/radv-xclipse), Vulkan 1.4) — bundled and default on Xclipse
-  - **System Vulkan** (`/vendor/lib64/hw/vulkan.samsung.so` via `libvulkan.so`, Vulkan 1.3)
-  - **Custom Driver Import** — import a `.zip` driver release or raw `.so` directly in the Graphics tab
-- **Side-by-side install (`cn.classfun.droidvm.xclipse`):** Coexists cleanly with upstream DroidVM.
-- **Safe pKVM shutdown:** Uses `crosvm stop` / `SIGTERM` rather than `SIGKILL` on Exynos pKVM devices.
-
-### Core DroidVM Features
-- **Multiple VM backends:** [crosvm](https://crosvm.dev/) and [QEMU](https://www.qemu.org/)
-- **Hypervisors:** Linux KVM (`/dev/kvm`), Qualcomm Gunyah (`/dev/gunyah`), MediaTek GenieZone (`/dev/gzvm`)
-- **UEFI boot** for Linux aarch64 guests
-- **Display & input:** Native Android display with Vulkan GPU copy, built-in VNC & WebRTC servers, external display casting (USB-C / Miracast) with phone touchpad mode
-- **Terminal console:** Full ANSI/xterm serial console (via Termux terminal libraries)
-- **Storage management:** `raw` / `qcow2` creation, resize, convert, clone, optimize, CD-ROM / ISO boot, LXC image import
-- **Networking & host sharing:** Virtual bridge networks (NAT, DHCP, STP, IPv4/IPv6) and VirtFS (9p) shared directories
-- **Embedded WebUI** alongside the native Android UI
-
----
-
-## Documentation & Related Repositories
-
-Architecture, hardware facts, Exynos/pKVM safety rules, and full Soong build instructions live in the companion meta-repository:
-- **[obviouslyvoid/DroidVM-for-Xclipse](https://github.com/obviouslyvoid/DroidVM-for-Xclipse)**
-
-Forked components:
-- [obviouslyvoid/DroidVM-Daemon](https://github.com/obviouslyvoid/DroidVM-Daemon) (submodule `daemon/`)
-- [obviouslyvoid/DroidVM-WebUI](https://github.com/obviouslyvoid/DroidVM-WebUI) (submodule `webui/`)
-- [obviouslyvoid/DroidVM-Prebuilts](https://github.com/obviouslyvoid/DroidVM-Prebuilts) (submodule `app/src/main/assets/prebuilts/`)
-- [obviouslyvoid/crosvm](https://github.com/obviouslyvoid/crosvm) & [obviouslyvoid/virglrenderer](https://github.com/obviouslyvoid/virglrenderer) (built via [obviouslyvoid/crosvm-minimal-manifest](https://github.com/obviouslyvoid/crosvm-minimal-manifest))
-
----
+- **Xclipse GPU acceleration (Venus + Zink)**: run stock aarch64 Linux ISOs (such as Fedora and Debian) with Vulkan (Venus) and OpenGL (Zink) over upstream guest Mesa, without custom guest `.deb` packages or patched guest kernels
+- **Selectable host Vulkan driver** for both Venus 3D rendering and Vulkan GPU display copy:
+  - **RADV-Xclipse** ([JimVulkan/radv-xclipse](https://github.com/JimVulkan/radv-xclipse)) — bundled and selected by default on Xclipse
+  - **System Vulkan** (`/vendor/lib64/hw/vulkan.samsung.so` via `libvulkan.so`)
+  - **Custom driver import** — import a `.zip` driver package or `.so` directly from the VM Graphics tab
+- **Exynos pKVM static PCI BAR**: backs `virtio-gpu-pci` with a single static `memfd` and `VK_EXT_external_memory_host`, keeping `udmabuf` disabled on `sgpu` to avoid Samsung's `sgpu.ko` `udmabuf` kernel freeze
+- **Side-by-side install**: uses package ID `cn.classfun.droidvm.xclipse` so it installs alongside upstream DroidVM without conflicts
+- **Multiple VM backend support**: [crosvm](https://crosvm.dev/) and [QEMU](https://www.qemu.org/)
+- **UEFI boot** for Linux or Windows
+- Built-in **Native Display**, **VNC**, and **WebRTC** graphical access
+- **External display casting**: cast VM display to an external screen (USB Type-C, Miracast, etc.) via Android Presentation API, with the phone acting as a touchpad controller
+- **Terminal console** with full ANSI/xterm emulation (via [Termux terminal libraries](https://github.com/termux/termux-app))
+- Create and edit disk images in multiple formats: **raw**, **qcow2**, and more
+- Disk operations: **resize**, **convert**, **clone**, **optimize**, and **delete**
+- **Disk/CD-ROM download** and **LXC image import** support
+- **Virtual bridge networks** with NAT, DHCP, STP, and IPv4/IPv6 support
+- **Shared directories** between host and guest via VirtFS (9p)
 
 ## Requirements
 
 - **Android 13** (API 33) or newer
 - **Root access** (KernelSU, Magisk, APatch, or similar)
-- **Samsung Exynos / Xclipse device** with `/dev/kvm` available (or any upstream DroidVM-supported Gunyah / GenieZone / KVM device)
+- A supported ARM64 device with hardware virtualization enabled by firmware and kernel:
+  - Samsung: **Exynos** SoC with an **Xclipse** (`sgpu`) GPU and `/dev/kvm` available (tested on Exynos 2400 / Xclipse 940)
+  - Qualcomm: **Snapdragon 8 Gen 3** (SM8650) or newer SoC with Gunyah enabled
+  - MediaTek: **Dimensity 9000** or newer SoC with GenieZone enabled
+  - Other ARM64 devices: booted with EL2 and Linux KVM enabled
+- An available virtualization device node: `/dev/kvm`, `/dev/gunyah`, or `/dev/gzvm`
 
----
+## Related Repositories
 
-## Building the APK
+- [DroidVM-Daemon](https://github.com/obviouslyvoid/DroidVM-Daemon) (`daemon/` submodule)
+- [DroidVM-WebUI](https://github.com/obviouslyvoid/DroidVM-WebUI) (`webui/` submodule)
+- [DroidVM-Prebuilts](https://github.com/obviouslyvoid/DroidVM-Prebuilts) (`app/src/main/assets/prebuilts/` submodule)
+- [crosvm](https://github.com/obviouslyvoid/crosvm) & [virglrenderer](https://github.com/obviouslyvoid/virglrenderer) (built via [crosvm-minimal-manifest](https://github.com/obviouslyvoid/crosvm-minimal-manifest))
+
+## Building
 
 ### Prerequisites
 
-- Android SDK with:
-  - SDK Platform 37 (`platforms;android-37`)
-  - SDK Build-Tools 34.0.0 (`build-tools;34.0.0` — specifically required for `aidl`)
-  - NDK and CMake 3.22.1
-- JDK 17 or newer (JDK 21 recommended)
-- [Node.js](https://nodejs.org/) 24 with npm 10+ (for `webui/`, which runs `npm ci --engine-strict`)
-- Python 3.9+
+- [Android Studio](https://developer.android.com/studio), or the Android SDK command-line tools, with:
+  - SDK Platform 37
+  - SDK Build-Tools 34.0.0: its `aidl` generates droidvmd's Binder and audio services, and no other version can stand in. The Android Gradle Plugin installs only its own default Build-Tools, so install this one with the SDK Manager (`sdkmanager "build-tools;34.0.0"`).
+  - NDK and CMake 3.22.1 (the Android Gradle Plugin can install both on demand)
+- JDK 17 or newer (CI uses JDK 21)
+- [Node.js](https://nodejs.org/) 24 with npm 10 or newer, to build the WebUI that the APK embeds. The build runs `npm ci --engine-strict`, which rejects every other Node major version; `webui/.node-version` names the expected one.
+- Python 3.9 or newer, to download and verify the pinned libwebsockets source
+
+Gradle runs `node`, `npm` and `python3` (`npm.cmd` and `python` on Windows) from `PATH`. To use others, set the Gradle properties `webuiNode`, `webuiNpm` and `webuiPython`, for example `-PwebuiNode=/opt/node-24/bin/node`. The first build needs network access for the npm packages and the libwebsockets source.
+
+The JVM unit tests need none of the native or WebUI tools:
+
+```bash
+./gradlew :app:testDebugUnitTest
+```
 
 ### Steps
 
 ```bash
-git clone --recursive https://github.com/obviouslyvoid/DroidVM-for-Xclipse.git
-cd DroidVM
+git clone https://github.com/obviouslyvoid/DroidVM-for-Xclipse.git
+cd DroidVM-for-Xclipse
+git submodule update --init --recursive
 ./gradlew assembleDebug
 ```
 
-To pass custom Node/npm paths:
-
-```bash
-./gradlew assembleDebug -PwebuiNode=/path/to/node24/bin/node -PwebuiNpm=/path/to/node24/bin/npm
-```
-
-The built APK is output to `app/build/outputs/apk/debug/`.
-
----
+The built APK will be located at `app/build/outputs/apk/debug/`. For rebuilding `crosvm` and `libvirglrenderer.so`, see [docs/build-guide.md](docs/build-guide.md).
 
 ## License
 
