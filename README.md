@@ -90,4 +90,4 @@ The built APK will be located at `app/build/outputs/apk/debug/`. For rebuilding 
 
 ## License
 
-This project is licensed under the **GNU General Public License v3.0**. See [LICENSE.txt](LICENSE.txt) for details.
+This project is licensed under the GNU General Public License v3.0. See [LICENSE.txt](LICENSE.txt) for details.
