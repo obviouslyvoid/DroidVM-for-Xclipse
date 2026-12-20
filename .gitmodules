@@ -9,10 +9,10 @@
 	url = https://github.com/Droid-VM/libvncserver
 [submodule "app/src/main/assets/prebuilts"]
 	path = app/src/main/assets/prebuilts
-	url = https://github.com/Droid-VM/DroidVM-Prebuilts
+	url = https://github.com/obviouslyvoid/DroidVM-Prebuilts
 [submodule "daemon"]
 	path = daemon
-	url = https://github.com/Droid-VM/DroidVM-Daemon.git
+	url = https://github.com/obviouslyvoid/DroidVM-Daemon.git
 [submodule "webui"]
 	path = webui
-	url = https://github.com/Droid-VM/DroidVM-WebUI.git
+	url = https://github.com/obviouslyvoid/DroidVM-WebUI.git
