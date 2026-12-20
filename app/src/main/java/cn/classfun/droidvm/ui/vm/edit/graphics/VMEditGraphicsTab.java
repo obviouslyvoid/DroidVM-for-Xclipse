@@ -484,8 +484,10 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         updateGpuProviderOptions();
         if (gpuProvider != GpuProvider.NONE && chooseGpuProvider.getVisibility() == VISIBLE)
             reset |= !chooseGpuProvider.setSelectedItem(gpuProvider);
-        reset |= !chooseDisplayBlitProvider.setSelectedItem(
-            optEnum(item, "display_blit_provider", defaultBlitProvider()));
+        var blitProvider = optEnum(item, "display_blit_provider", defaultBlitProvider());
+        if (SocIdentity.isXclipse() && blitProvider == GpuBlitProvider.TURNIP)
+            blitProvider = GpuBlitProvider.RADV_XCLIPSE;
+        reset |= !chooseDisplayBlitProvider.setSelectedItem(blitProvider);
         // Once, however many rows moved: this VM was stored asking for something the build no
         // longer offers, and what is on screen is not what was saved. Saying nothing would leave
         // the user to notice on their own that their renderer had changed under them -- and only
