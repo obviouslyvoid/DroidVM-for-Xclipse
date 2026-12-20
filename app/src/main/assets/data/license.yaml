@@ -29,13 +29,13 @@ license:
     description: DroidVM App
     license: GPL-3.0-or-later
     urls:
-      - https://github.com/Droid-VM/DroidVM
+      - https://github.com/obviouslyvoid/DroidVM-for-Xclipse
 
   - name: crosvm
     description: Virtualization engine
     license: BSD-3-Clause
     urls:
-      - https://github.com/Droid-VM/crosvm
+      - https://github.com/obviouslyvoid/crosvm
       - https://android.googlesource.com/platform/external/crosvm
       - https://github.com/google/crosvm
 

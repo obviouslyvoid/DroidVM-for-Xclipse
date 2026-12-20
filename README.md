@@ -72,7 +72,7 @@ Forked components:
 ### Steps
 
 ```bash
-git clone --recursive https://github.com/obviouslyvoid/DroidVM.git
+git clone --recursive https://github.com/obviouslyvoid/DroidVM-for-Xclipse.git
 cd DroidVM
 ./gradlew assembleDebug
 ```
