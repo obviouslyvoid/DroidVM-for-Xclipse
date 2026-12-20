@@ -1,53 +1,61 @@
 # Build Guide
 
-## Host Prerequisites
+## Prerequisites
 
-### For `crosvm` + `virglrenderer` (96-project shallow Soong tree)
-- ~30 GB free disk space (shallow `--depth 1` sync + `crosvm_device_only` outputs)
-- `git`, `python3`, and Google's `repo` launcher (`~/.local/bin/repo`)
-- Standard Linux build tools (`make`, `unzip`, `zip`, `xz`, `curl`)
+### For `crosvm` + `libvirglrenderer.so` (Soong)
+- **Disk space:** ~50 GB free (96-project shallow `--depth 1` sync + `crosvm_device_only` build outputs)
+- **RAM:** >= 16 GB RAM (or a disk swapfile — initial `soong_build` ninja generation peaks around ~14 GB; subsequent incremental builds use ~2–3 GB)
+- **Tools:** `git`, `python3`, `cargo` + `rustup` (`aarch64-unknown-none-softfloat` target for `droidvm-shim`), Google's `repo` launcher, `make`, `unzip`, `zip`, `xz`, `curl`
 
-### For `DroidVM` APK (`DroidVM` + `DroidVM-Daemon` + `DroidVM-WebUI`)
-- **Android SDK** with:
+### For the Android APK (`DroidVM-for-Xclipse` + `daemon` + `webui`)
+- Android SDK with:
   - `platforms;android-37`
-  - `build-tools;34.0.0` (required specifically for `aidl` used by `droidvmd`)
+  - `build-tools;34.0.0` (required specifically for `aidl`)
   - NDK (e.g. `28.2.13676358`) and CMake `3.22.1`
-- **JDK 17+** (JDK 21 recommended)
-- **Node.js 24** with npm 10+ (`DroidVM-WebUI` enforces `npm ci --engine-strict`)
-- **Python 3.9+** (for fetching pinned `libwebsockets` source during Gradle build)
+- JDK 17+ (JDK 21 recommended)
+- Node.js 24 with npm 10+ (`webui/` runs `npm ci --engine-strict`)
+- Python 3.9+
 
-## Workspace Setup
+## 1. Build `crosvm` and `libvirglrenderer.so`
 
 ```bash
-cd /data-fedora/droidvm-for-xclipse
-
-# 1. Clone DroidVM app (with daemon, webui, prebuilts submodules)
-git clone --recursive https://github.com/obviouslyvoid/DroidVM-for-Xclipse.git
-
-# 2. Sync the 96-project shallow Soong tree for crosvm + virglrenderer
 mkdir -p crosvm-build && cd crosvm-build
-repo init -u https://github.com/obviouslyvoid/crosvm-minimal-manifest.git -b droidvm -m crosvm-minimal.xml --depth 1
-repo sync -c -j8
-cd ..
+repo init -u https://github.com/obviouslyvoid/crosvm-minimal-manifest.git -b droidvm -m crosvm-minimal.xml --depth 1 --no-repo-verify
+repo sync -c -j8 --no-tags --no-clone-bundle
 
-# Convenience symlinks at workspace root
-ln -sfn crosvm-build/external/crosvm crosvm
-ln -sfn crosvm-build/external/virglrenderer virglrenderer
-```
+# Build droidvm-shim (embedded via include_bytes! in crosvm)
+rustup target add aarch64-unknown-none-softfloat
+(cd external/crosvm/droidvm-shim && cargo build --release --target aarch64-unknown-none-softfloat)
+OBJCOPY=$(ls prebuilts/clang/host/linux-x86/clang-*/bin/llvm-objcopy | head -1)
+"$OBJCOPY" -O binary \
+  external/crosvm/droidvm-shim/target/aarch64-unknown-none-softfloat/release/droidvm-shim \
+  external/crosvm/hypervisor/src/gunyah/shim.bin
 
-## Building `crosvm` + `libvirglrenderer.so`
+# If external/boringssl/Android.bp rejects libdatachannel's dependency on libcrypto_static,
+# add "//external/crosvm/third_party/libdatachannel" to libcrypto_static visibility
+# and "com.android.virt" to its apex_available list.
 
-```bash
-cd /data-fedora/droidvm-for-xclipse/crosvm-build
 source build/envsetup.sh
-lunch aosp_arm64 trunk_staging eng
-ALLOW_MISSING_DEPENDENCIES=true TARGET_BUILD_UNBUNDLED=true m crosvm_device_only -j$(nproc)
+lunch aosp_arm64-trunk_staging-eng
+ALLOW_MISSING_DEPENDENCIES=true TARGET_BUILD_UNBUNDLED=true m crosvm_device_only -j4
 ```
 
-## Building the `DroidVM` APK
+Outputs:
+- `out/soong/.intermediates/external/crosvm/crosvm_device_only/crosvm_device_only_bin/android_arm64_armv8-a/crosvm`
+- `out/soong/.intermediates/external/virglrenderer/libvirglrenderer/android_arm64_armv8-a_shared/libvirglrenderer.so`
+
+## 2. Build the Android APK
 
 ```bash
-cd /data-fedora/droidvm-for-xclipse/DroidVM
+git clone --recursive https://github.com/obviouslyvoid/DroidVM-for-Xclipse.git
+cd DroidVM-for-Xclipse
 ./gradlew assembleDebug
-# APK output: app/build/outputs/apk/debug/
 ```
+
+To specify custom Node 24 paths:
+
+```bash
+./gradlew assembleDebug -PwebuiNode=/path/to/node24/bin/node -PwebuiNpm=/path/to/node24/bin/npm
+```
+
+Output: `app/build/outputs/apk/debug/app-debug.apk`.
