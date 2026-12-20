@@ -959,8 +959,17 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
 
     private void updateCustomVulkanVisibility() {
         if (rowGpuCustomVulkan == null) return;
-        boolean needCustom = chooseGpuProvider.getSelectedItem() == GpuProvider.VK_CUSTOM
-            || chooseDisplayBlitProvider.getSelectedItem() == GpuBlitProvider.CUSTOM;
+        boolean needCustom = false;
+        try {
+            needCustom = chooseGpuProvider.getSelectedItem() == GpuProvider.VK_CUSTOM;
+        } catch (NullPointerException ignored) {
+        }
+        if (!needCustom) {
+            try {
+                needCustom = chooseDisplayBlitProvider.getSelectedItem() == GpuBlitProvider.CUSTOM;
+            } catch (NullPointerException ignored) {
+            }
+        }
         rowGpuCustomVulkan.setVisibility(needCustom ? VISIBLE : GONE);
     }
 
