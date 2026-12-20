@@ -35,7 +35,9 @@ public enum GpuBlitProvider implements StringEnum {
     TURNIP(0, "turnip", R.string.create_vm_gpu_api_vulkan_turnip),
     PANVK(1, "panvk", R.string.create_vm_gpu_api_vulkan_panvk),
     SYSTEM(2, "system", R.string.create_vm_gpu_api_vulkan_system),
-    OFF(3, "off", R.string.create_vm_display_blit_off);
+    OFF(3, "off", R.string.create_vm_display_blit_off),
+    RADV_XCLIPSE(4, "radv-xclipse", R.string.create_vm_gpu_api_vulkan_radv_xclipse),
+    CUSTOM(5, "custom", R.string.create_vm_gpu_api_vulkan_custom);
 
     private final int value;
     private final String name;

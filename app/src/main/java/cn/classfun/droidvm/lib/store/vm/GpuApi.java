@@ -23,7 +23,9 @@ public enum GpuApi implements StringEnum {
     // virglrenderer translates the msm protocol to KGSL ioctls. Not a translation API like the
     // others -- nothing is remoted at the GL/VK level -- but it is the same choice for the user:
     // how the guest reaches the GPU.
-    DRM2KGSL(8, "drm2kgsl", R.string.create_vm_gpu_api_drm2kgsl);
+    DRM2KGSL(8, "drm2kgsl", R.string.create_vm_gpu_api_drm2kgsl),
+    VULKAN_RADV_XCLIPSE(9, "vulkan-radv-xclipse", R.string.create_vm_gpu_api_vulkan_radv_xclipse),
+    VULKAN_CUSTOM(10, "vulkan-custom", R.string.create_vm_gpu_api_vulkan_custom);
 
     private final int value;
     private final String name;

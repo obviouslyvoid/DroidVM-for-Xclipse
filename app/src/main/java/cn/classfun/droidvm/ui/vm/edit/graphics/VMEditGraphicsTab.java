@@ -87,6 +87,10 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
     private ChooseRowWidget chooseGpuMode;
     private ChooseRowWidget chooseGpuProvider;
     private ChooseRowWidget chooseDisplayBlitProvider;
+    private View rowGpuCustomVulkan;
+    private TextInputEditText etGpuCustomVulkanPath;
+    private View btnGpuCustomVulkanImport;
+    private androidx.activity.result.ActivityResultLauncher<String[]> customVulkanPickerLauncher;
     /** One block per screen, in VMScreenConfig.IDS order. */
     private ScreenBindingRow screenGpu0;
     private ScreenBindingRow screenFb;
@@ -147,6 +151,16 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         etGpuGuestMaxGrants = view.findViewById(R.id.et_gpu_guest_max_grants);
         etGpuPoolBlobMaxKb = view.findViewById(R.id.et_gpu_pool_blob_max_kb);
         chooseDisplayBlitProvider = view.findViewById(R.id.choose_display_blit_provider);
+        rowGpuCustomVulkan = view.findViewById(R.id.row_gpu_custom_vulkan);
+        etGpuCustomVulkanPath = view.findViewById(R.id.et_gpu_custom_vulkan_path);
+        btnGpuCustomVulkanImport = view.findViewById(R.id.btn_gpu_custom_vulkan_import);
+        customVulkanPickerLauncher = parent.registerForActivityResult(
+            new androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+            this::importCustomVulkanDriver);
+        if (btnGpuCustomVulkanImport != null) {
+            btnGpuCustomVulkanImport.setOnClickListener(v ->
+                customVulkanPickerLauncher.launch(new String[]{"*/*"}));
+        }
         // A new VM comes up with the simplefb screen on and no virtio-gpu device at all until the
         // user asks for one. The exporter a new screen gets is VMScreenConfig.NEW_VM_DEFAULT_EXPORTER,
         // shared with the config VMConfig.createWithCustomizeDefaults hands us: that config is
@@ -207,31 +221,33 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         // gfxstream is built for Adreno: its host renderer wants a Qualcomm Vulkan ICD, and
         // the daemon has no O1 path for it. Listed and refused, the same way the modes and
         // providers this build cannot run are, so the menu still says what exists.
-        if (SocIdentity.isXringO1())
+        if (SocIdentity.isXringO1() || SocIdentity.isXclipse())
             chooseGpuBackend.setDisabledItems(
                 parent.getString(R.string.create_vm_option_not_implemented),
                 GpuBackend.GPU_GFXSTREAM);
-        // GPU-blit provider for the native display's scanout composite -- a peer set of Vulkan
-        // drivers plus an Off (CPU copy) escape. TURNIP/SYSTEM/OFF are wired (SYSTEM points the
-        // bridge at the SoC's vendor Vulkan and degrades to the CPU copy if it lacks the extensions);
-        // only PANVK is not built yet, so it is listed and refused -- same as the render provider's
-        // PanVK and virglrenderer's GL mode. configure() lands on turnip, which is where a config
-        // that still names PanVK ends up too.
         chooseDisplayBlitProvider.configure(GpuBlitProvider.class, defaultBlitProvider());
-        if (SocIdentity.isXringO1())
+        if (SocIdentity.isXclipse()) {
+            chooseDisplayBlitProvider.setItems(
+                GpuBlitProvider.RADV_XCLIPSE, GpuBlitProvider.SYSTEM, GpuBlitProvider.CUSTOM, GpuBlitProvider.OFF);
+            chooseDisplayBlitProvider.setSelectedItem(GpuBlitProvider.RADV_XCLIPSE);
+        } else if (SocIdentity.isXringO1()) {
             chooseDisplayBlitProvider.setDisabledItems(
                 parent.getString(R.string.create_vm_option_not_implemented),
-                GpuBlitProvider.PANVK, GpuBlitProvider.TURNIP);
-        else
+                GpuBlitProvider.PANVK, GpuBlitProvider.TURNIP, GpuBlitProvider.RADV_XCLIPSE);
+        } else {
             chooseDisplayBlitProvider.setDisabledItems(
-                parent.getString(R.string.create_vm_option_not_implemented), GpuBlitProvider.PANVK);
+                parent.getString(R.string.create_vm_option_not_implemented),
+                GpuBlitProvider.PANVK, GpuBlitProvider.RADV_XCLIPSE);
+        }
         chooseDisplayBlitProvider.setOnValueChangedListener((o, n) -> {
             // The system driver is a peer, gated by the same rule as the others: it is usable
             // only if it exposes the blit's extensions. Probe the real driver and, if it is
             // short, say which -- the choice is still allowed (crosvm then degrades to a CPU
             // copy), the user just gets told instead of quietly getting the fallback.
             if (n == GpuBlitProvider.SYSTEM) warnIfSystemBlitIncapable();
+            updateCustomVulkanVisibility();
         });
+        chooseGpuProvider.setOnValueChangedListener((o, n) -> updateCustomVulkanVisibility());
         swGpuUdmabuf.setOnCheckedChangeListener(this::updateVramAllocVisibility);
         swGpuDynamicVram.setOnCheckedChangeListener(this::updateVramAllocVisibility);
         // The backend chooser's configure() above does not fire its listener, so seed the two
@@ -418,7 +434,10 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         // Bigger avoids a memfd fallback under KDE's several Vulkan instances; but on a small-
         // reservoir device (e.g. the 8gen3's 5.5 GB cap) it competes with guest RAM + the guest
         // pool, so it is exposed here to tune per device rather than hard-wired to the daemon default.
-        etGpuVenusPoolMb.setText(String.valueOf(item.optLong("gpu_venus_pool_mb", 256)));
+        etGpuVenusPoolMb.setText(String.valueOf(item.optLong("gpu_venus_pool_mb", SocIdentity.isXclipse() ? 512 : 256)));
+        if (etGpuCustomVulkanPath != null) {
+            etGpuCustomVulkanPath.setText(item.optString("gpu_custom_vulkan_path", ""));
+        }
         // A quota, not an allocation: crosvm meters host-visible memory against this rather
         // than reserving any. Only read when guest-alloc is off.
         etGpuVramQuotaMb.setText(String.valueOf(item.optLong("gpu_vram_quota_mb", 2048)));
@@ -766,6 +785,9 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
             item.set("gpu_drm2kgsl_pool_mb", parseInt(getEditText(etGpuDrm2KgslPoolMb)));
             item.set("gpu_host_pool_mb", parseInt(getEditText(etGpuHostPoolMb)));
             item.set("gpu_venus_pool_mb", parseInt(getEditText(etGpuVenusPoolMb)));
+            if (etGpuCustomVulkanPath != null) {
+                item.set("gpu_custom_vulkan_path", getEditText(etGpuCustomVulkanPath).trim());
+            }
             item.set("gpu_vram_quota_mb", parseInt(getEditText(etGpuVramQuotaMb)));
             item.set("gpu_vram_folio_threshold_kb",
                 parseInt(getEditText(etGpuVramFolioThresholdKb)));
@@ -833,6 +855,13 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
             // value it refuses, which is also what stops such a VM from being saved back out
             // pointed at a renderer nothing here can run.
             chooseGpuMode.setVisibility(VISIBLE);
+            if (SocIdentity.isXclipse()) {
+                chooseGpuMode.setItems(GpuMode.VULKAN, GpuMode.NATIVE, GpuMode.OPENGL);
+                chooseGpuMode.setDisabledItems(
+                    parent.getString(R.string.create_vm_option_not_implemented),
+                    GpuMode.NATIVE, GpuMode.OPENGL);
+                return;
+            }
             if (SocIdentity.isXringO1()) {
                 // XRING O1 (ro.soc.model "O1": a Mali GPU, guests run through XHEE). There the
                 // roles are the other way round. OpenGL comes first: it is the path a stock guest
@@ -864,6 +893,7 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
     // TURNIP as SYSTEM on O1); the editor has to agree, or a VM created with the defaults would
     // say turnip and run on something else.
     private static GpuBlitProvider defaultBlitProvider() {
+        if (SocIdentity.isXclipse()) return GpuBlitProvider.RADV_XCLIPSE;
         return SocIdentity.isXringO1() ? GpuBlitProvider.SYSTEM : GpuBlitProvider.TURNIP;
     }
 
@@ -888,7 +918,10 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
             // PanVK is the one named but not built, so it is listed and refused; setItems lands on
             // the first entry, and a stored value this build refuses falls back to it rather than
             // being restored unusable.
-            if (SocIdentity.isXringO1()) {
+            if (SocIdentity.isXclipse()) {
+                chooseGpuProvider.setItems(
+                    GpuProvider.VK_RADV_XCLIPSE, GpuProvider.VK_SYSTEM, GpuProvider.VK_CUSTOM);
+            } else if (SocIdentity.isXringO1()) {
                 // O1 is Mali. The bundled turnip is Mesa's Adreno driver and cannot open the
                 // device, which is why the daemon does not export ANDROID_EMU_VK_LOADER_PATH
                 // there at all; offering it as the default would have venus come up on the
@@ -921,6 +954,71 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         chooseGpuProvider.setVisibility(
             gfxstream || mode == GpuMode.OPENGL || mode == GpuMode.NATIVE
                 || mode == GpuMode.VULKAN ? VISIBLE : GONE);
+        updateCustomVulkanVisibility();
+    }
+
+    private void updateCustomVulkanVisibility() {
+        if (rowGpuCustomVulkan == null) return;
+        boolean needCustom = chooseGpuProvider.getSelectedItem() == GpuProvider.VK_CUSTOM
+            || chooseDisplayBlitProvider.getSelectedItem() == GpuBlitProvider.CUSTOM;
+        rowGpuCustomVulkan.setVisibility(needCustom ? VISIBLE : GONE);
+    }
+
+    private void importCustomVulkanDriver(@Nullable android.net.Uri uri) {
+        if (uri == null) return;
+        try {
+            var dir = new java.io.File(parent.getFilesDir(), "vulkan-drivers");
+            if (!dir.exists() && !dir.mkdirs()) return;
+            String displayName = "custom_vulkan.so";
+            try (var cursor = parent.getContentResolver().query(uri, null, null, null, null)) {
+                if (cursor != null && cursor.moveToFirst()) {
+                    int idx = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
+                    if (idx >= 0) {
+                        var n = cursor.getString(idx);
+                        if (n != null && !n.isEmpty()) displayName = n;
+                    }
+                }
+            }
+            java.io.File outFile = null;
+            if (displayName.toLowerCase(java.util.Locale.ROOT).endsWith(".zip")) {
+                try (var is = parent.getContentResolver().openInputStream(uri);
+                     var zis = new java.util.zip.ZipInputStream(new java.io.BufferedInputStream(is))) {
+                    java.util.zip.ZipEntry entry;
+                    while ((entry = zis.getNextEntry()) != null) {
+                        if (entry.isDirectory()) continue;
+                        var base = new java.io.File(entry.getName()).getName();
+                        if (base.endsWith(".so")) {
+                            outFile = new java.io.File(dir, base);
+                            try (var fos = new java.io.FileOutputStream(outFile)) {
+                                byte[] buf = new byte[32768];
+                                int r;
+                                while ((r = zis.read(buf)) > 0) fos.write(buf, 0, r);
+                            }
+                            outFile.setReadable(true, false);
+                            outFile.setExecutable(true, false);
+                            if (base.startsWith("vulkan.")) break;
+                        }
+                    }
+                }
+            } else {
+                var safeName = new java.io.File(displayName).getName();
+                if (!safeName.endsWith(".so")) safeName = safeName + ".so";
+                outFile = new java.io.File(dir, safeName);
+                try (var is = parent.getContentResolver().openInputStream(uri);
+                     var fos = new java.io.FileOutputStream(outFile)) {
+                    byte[] buf = new byte[32768];
+                    int r;
+                    while ((r = is.read(buf)) > 0) fos.write(buf, 0, r);
+                }
+                outFile.setReadable(true, false);
+                outFile.setExecutable(true, false);
+            }
+            if (outFile != null && outFile.isFile() && etGpuCustomVulkanPath != null) {
+                etGpuCustomVulkanPath.setText(outFile.getAbsolutePath());
+            }
+        } catch (Exception e) {
+            showHint("Failed to import Vulkan driver: " + e.getMessage());
+        }
     }
 
     // The single value the daemon still reads. Every (mode, provider) pair the UI can produce
@@ -938,13 +1036,16 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
             case VK_SYSTEM: return GpuApi.VULKAN_SYSTEM;
             case VK_TURNIP: return GpuApi.VULKAN_TURNIP;
             case VK_PANVK:  return GpuApi.VULKAN_PANVK;
+            case VK_RADV_XCLIPSE: return GpuApi.VULKAN_RADV_XCLIPSE;
+            case VK_CUSTOM: return GpuApi.VULKAN_CUSTOM;
             default:        return mode == GpuMode.VULKAN ? GpuApi.VULKAN : GpuApi.NONE;
         }
     }
 
     private static boolean isVulkanProvider(Object p) {
         return p == GpuProvider.VK_SYSTEM || p == GpuProvider.VK_TURNIP
-            || p == GpuProvider.VK_PANVK;
+            || p == GpuProvider.VK_PANVK || p == GpuProvider.VK_RADV_XCLIPSE
+            || p == GpuProvider.VK_CUSTOM;
     }
 
     /**

@@ -75,6 +75,18 @@ public final class SocIdentity {
         return "O1".equalsIgnoreCase(Build.SOC_MODEL);
     }
 
+    /**
+     * Samsung Exynos SoC with an Xclipse (sgpu) GPU. Checks {@code /sys/module/sgpu} first,
+     * falling back to Samsung SoC manufacturer + Exynos/S5E model prefix. Safe on any thread.
+     */
+    public static boolean isXclipse() {
+        if (new java.io.File("/sys/module/sgpu").exists()) return true;
+        var mfg = Build.SOC_MANUFACTURER == null ? "" : Build.SOC_MANUFACTURER.toLowerCase(Locale.ROOT);
+        var mdl = Build.SOC_MODEL == null ? "" : Build.SOC_MODEL.toUpperCase(Locale.ROOT);
+        return (mfg.contains("samsung") || mfg.contains("exynos"))
+            && (mdl.startsWith("S5E") || mdl.startsWith("EXYNOS"));
+    }
+
     @NonNull
     private static String detectVendor() {
         var fromBuild = fromName(Build.SOC_MANUFACTURER);

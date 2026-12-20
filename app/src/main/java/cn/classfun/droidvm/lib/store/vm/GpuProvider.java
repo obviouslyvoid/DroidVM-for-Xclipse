@@ -45,7 +45,10 @@ public enum GpuProvider implements StringEnum {
     // The DRM backend for GpuMode.NATIVE. virglrenderer receives the msm wire protocol and
     // re-synthesises it as KGSL ioctls against the host's /dev/kgsl-3d0; the guest never sees
     // a KGSL device of its own. Selects --gpu context-types=virgl2:drm.
-    DRM2KGSL(7, "drm2kgsl", R.string.create_vm_gpu_provider_drm2kgsl);
+    DRM2KGSL(7, "drm2kgsl", R.string.create_vm_gpu_provider_drm2kgsl),
+    // Host Vulkan for Samsung Xclipse GPUs: bundled RADV-Xclipse or custom user-imported driver.
+    VK_RADV_XCLIPSE(9, "vulkan-radv-xclipse", R.string.create_vm_gpu_api_vulkan_radv_xclipse),
+    VK_CUSTOM(10, "vulkan-custom", R.string.create_vm_gpu_api_vulkan_custom);
     // Value 8 was a short-lived "venus" entry that put the proxy, not the host driver, in this
     // row. Retired: venus is implied by virglrenderer + GpuMode.VULKAN, and configs that still
     // carry gpu_provider=venus fall back through fromLegacyApi(VULKAN) to VK_TURNIP -- the
@@ -83,6 +86,8 @@ public enum GpuProvider implements StringEnum {
             case VULKAN_SYSTEM: return VK_SYSTEM;
             case VULKAN_TURNIP: return VK_TURNIP;
             case VULKAN_PANVK:  return VK_PANVK;
+            case VULKAN_RADV_XCLIPSE: return VK_RADV_XCLIPSE;
+            case VULKAN_CUSTOM: return VK_CUSTOM;
             case DRM2KGSL:      return DRM2KGSL;
             // Plain VULKAN is what the retired "venus" provider wrote as gpu_api (and what the
             // pre-venus virglrenderer `vulkan=true` did). Both ran on the bundled turnip -- the
