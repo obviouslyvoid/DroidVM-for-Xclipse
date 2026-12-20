@@ -1,6 +1,6 @@
 # Hardware Reference — Exynos 2400 / Xclipse 940 (`SM-S731B`)
 
-Verified hardware facts from the reference device (Samsung Galaxy S25 FE, European `SM-S731B`, Exynos 2400, Xclipse 940, kernel `6.1.162-android14-11`, KernelSU). Other Exynos / Xclipse models are untested.
+Verified hardware facts from the reference device (Samsung Galaxy S25 FE, European `SM-S731B`, Exynos 2400, Xclipse 940, kernel `6.1.162-android14-11`, locked bootloader / verified boot `GREEN`, KernelSU via [Time My Galaxy](https://github.com/MocLG/Time-My-Galaxy)). Other Exynos / Xclipse models are untested.
 
 ## Kernel, CPU & KVM
 

@@ -15,30 +15,30 @@ Tested on the Samsung Galaxy S25 FE (`SM-S731B`, Exynos 2400, Xclipse 940, kerne
 - [Exynos / pKVM Safety Notes](docs/safety.md)
 - [Build Guide](docs/build-guide.md)
 
-## What Works / Scope
+## Scope
 
-This fork targets **aarch64 Linux guests** (such as stock Fedora and Debian ISOs) on `/dev/kvm` with `crosvm`:
+Targets aarch64 Linux guests (such as stock Fedora and Debian ISOs) on `/dev/kvm` with `crosvm`:
 
-- **UEFI boot** for aarch64 Linux guests
-- **Xclipse 3D acceleration (Venus + Zink)**: `virglrenderer` Venus (Vulkan) + upstream guest Mesa Zink (OpenGL over Vulkan), using a static `virtio-gpu-pci` BAR `memfd` and `VK_EXT_external_memory_host` without custom guest kernels or custom guest Mesa packages
-- **Selectable host Vulkan driver** (used for both Venus rendering and Vulkan GPU display copy):
-  - **RADV-Xclipse** ([JimVulkan/radv-xclipse](https://github.com/JimVulkan/radv-xclipse)) — bundled and default on Xclipse
-  - **System Vulkan** (`/vendor/lib64/hw/vulkan.samsung.so` via `libvulkan.so`)
-  - **Custom driver** — import a `.zip` driver package or `.so` per VM
-- **Exynos `sgpu` / pKVM safety guards**: enforces `udmabuf=false` and `VKR_DISABLE_UDMABUF=1` (avoiding Samsung's `sgpu.ko` `udmabuf` kernel freeze) and uses `SIGTERM` instead of `SIGKILL` for VM teardown
-- **Side-by-side install**: package ID `cn.classfun.droidvm.xclipse` installs alongside upstream DroidVM
-- **Core VM management** inherited from DroidVM: Native Display, VNC, ANSI/xterm serial console, `raw`/`qcow2` disk management, ISO boot, virtual networking, and embedded WebUI
+- UEFI boot for aarch64 Linux guests
+- Xclipse 3D acceleration (Venus + Zink): `virglrenderer` Venus (Vulkan) and upstream guest Mesa Zink (OpenGL over Vulkan), using a static `virtio-gpu-pci` BAR `memfd` and `VK_EXT_external_memory_host` without custom guest kernels or custom guest Mesa packages
+- Selectable host Vulkan driver (used for both Venus rendering and Vulkan GPU display copy):
+  - RADV-Xclipse ([JimVulkan/radv-xclipse](https://github.com/JimVulkan/radv-xclipse)) — bundled and default on Xclipse
+  - System Vulkan (`/vendor/lib64/hw/vulkan.samsung.so` via `libvulkan.so`)
+  - Custom driver — import a `.zip` driver package or `.so` per VM
+- Exynos `sgpu` / pKVM safety guards: enforces `udmabuf=false` and `VKR_DISABLE_UDMABUF=1` (avoiding Samsung's `sgpu.ko` `udmabuf` kernel freeze) and uses `SIGTERM` instead of `SIGKILL` for VM teardown
+- Side-by-side install: package ID `cn.classfun.droidvm.xclipse` installs alongside upstream DroidVM
+- Core VM management inherited from DroidVM: Native Display, VNC, ANSI/xterm serial console, `raw`/`qcow2` disk management, ISO boot, virtual networking, and embedded WebUI
 
 Not yet tested or supported on Xclipse:
 
-- **Crosvm sandbox** (minijail/seccomp policies for `sgpu` are not wired yet — keep Sandbox disabled)
-- **Direct KMS scanout** on `exynos-drm` (`/dev/dri/card1`)
-- **Windows guests**, **QEMU backend**, and **virtio-media / VPU** (inherited from upstream DroidVM, untested on Xclipse)
+- Crosvm sandbox (minijail/seccomp policies for `sgpu` are not wired yet — keep Sandbox disabled)
+- Direct KMS scanout on `exynos-drm` (`/dev/dri/card1`)
+- Windows guests, QEMU backend, and virtio-media / VPU (inherited from upstream DroidVM, untested on Xclipse)
 
 ## Requirements
 
 - Android 13 (API 33) or newer
-- Root access (KernelSU, Magisk, APatch, or similar)
+- Root access — via KernelSU, Magisk, or APatch on devices with an unlocked bootloader, or kernel-exploit root such as [Time My Galaxy](https://github.com/MocLG/Time-My-Galaxy) on locked-bootloader Samsung devices shipping with One UI 8.0+ (verified boot state `GREEN`)
 - Samsung Exynos device with an Xclipse (`sgpu`) GPU and working `/dev/kvm`
 
 ## Related Repositories
