@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nullptr" translatable="false" />
-    <string name="app_name">DroidVM</string>
+    <string name="app_name">DroidVM for Xclipse</string>
 
     <string name="start_app_desc">A virtual machine manager for Android with support for Qualcomm Gunyah, MediaTek GenieZone, and Linux KVM. Create and manage lightweight Linux or Windows VMs directly on your device.</string>
     <string name="start_faq_title">Frequently Asked Questions</string>
