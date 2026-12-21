@@ -32,6 +32,8 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import cn.classfun.droidvm.R;
+import cn.classfun.droidvm.lib.data.SocIdentity;
+import cn.classfun.droidvm.lib.run.ExecutionMode;
 import cn.classfun.droidvm.lib.store.base.DataItem;
 import cn.classfun.droidvm.lib.store.vm.CpuPlacementDraft;
 import cn.classfun.droidvm.lib.store.vm.CpuPlacementPlan;
@@ -164,6 +166,11 @@ public final class VMEditBasicTab extends VMEditBaseTab {
         chooseProtectedVm.configure(
             ProtectedVM.class, VMConfig.NEW_VM_DEFAULT_PROTECTED_VM);
         chooseBackend.configure(VMBackend.class, VMBackend.DEFAULT);
+        if (ExecutionMode.isAdbMode() && SocIdentity.isXclipse()) {
+            chooseBackend.setDisabledItems(
+                parent.getString(R.string.create_vm_option_requires_root),
+                VMBackend.CROSVM);
+        }
         chooseVirtioTransport.configure(VirtioTransport.class, VirtioTransport.DEFAULT);
         chooseHypervisor.configure(
             VMHypervisor.class, VMHypervisor.defaultForNewVm(VMBackend.DEFAULT));

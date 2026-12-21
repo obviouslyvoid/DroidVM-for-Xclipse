@@ -16,8 +16,10 @@ import java.util.List;
 
 import cn.classfun.droidvm.R;
 import cn.classfun.droidvm.lib.data.SocIdentity;
+import cn.classfun.droidvm.lib.run.ExecutionMode;
 import cn.classfun.droidvm.lib.store.base.DataItem;
 import cn.classfun.droidvm.lib.store.vm.ProtectedVM;
+import cn.classfun.droidvm.lib.store.vm.VMBackend;
 import cn.classfun.droidvm.lib.store.vm.VMScreenConfig;
 import cn.classfun.droidvm.ui.main.settings.KernelModuleManager;
 
@@ -115,6 +117,8 @@ public final class KernelModulePreflight {
     /** The wanted modules that apply to this device and are not loaded, in the order above. */
     @NonNull
     public static List<Missing> check(@NonNull Context ctx, @NonNull DataItem item) {
+        if (ExecutionMode.isAdbMode()) return List.of();
+        if (optEnum(item, "backend", VMBackend.DEFAULT) == VMBackend.AVF) return List.of();
         var wanted = wantedBy(item);
         if (!ProtectedVM.supportsPseudoUnprotected(item)) wanted.remove(GUNYAH_HOST_SHARE);
         if (SocIdentity.isXclipse()) wanted.remove(UDMABUF);

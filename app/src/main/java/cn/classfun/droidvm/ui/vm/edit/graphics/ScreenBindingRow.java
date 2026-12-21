@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.classfun.droidvm.R;
+import cn.classfun.droidvm.lib.run.ExecutionMode;
 import cn.classfun.droidvm.lib.ui.IconItemAdapter;
 import cn.classfun.droidvm.lib.store.base.DataItem;
 import cn.classfun.droidvm.lib.store.vm.DisplayExporter;
@@ -212,6 +213,11 @@ final class ScreenBindingRow {
         // accepts, not a half-configured one. The default is what a brand-new VM comes up with,
         // since only edit mode ever calls load().
         chooseExporter.configure(DisplayExporter.class, defaultExporter);
+        if (ExecutionMode.isAdbMode()) {
+            chooseExporter.setDisabledItems(
+                chooseExporter.getContext().getString(R.string.create_vm_option_requires_root),
+                DisplayExporter.KMS);
+        }
         applyTransportOptions(defaultExporter, null);
         showListenerOf(defaultExporter);
         swEnabled.setChecked(defaultEnabled);

@@ -14,9 +14,14 @@
 #define DROIDVM_PACKAGE_NAME   "cn.classfun.droidvm"
 #endif
 #define DROIDVM_DATA_PATH      "/data/data/" DROIDVM_PACKAGE_NAME
-#define DROIDVM_RUN_PATH       DROIDVM_DATA_PATH "/run"
-#define DROIDVM_TOKEN_FILE     DROIDVM_RUN_PATH "/droidvmd-token.txt"
-#define DROIDVM_PORT_FILE      DROIDVM_RUN_PATH "/droidvmd-port.txt"
+#define DROIDVM_ADB_DATA_PATH  "/data/local/tmp/droidvm"
+
+static std::string droidvm_run_dir() {
+    const char *env_dir = std::getenv("DROIDVM_DATA_DIR");
+    if (env_dir && env_dir[0] != '\0')
+        return std::string(env_dir) + "/run";
+    return std::string(geteuid() == 0 ? DROIDVM_DATA_PATH : DROIDVM_ADB_DATA_PATH) + "/run";
+}
 
 void IPCClient::read_exact(void *buf, size_t n) {
     auto *p = static_cast<uint8_t *>(buf);
@@ -101,9 +106,13 @@ std::string IPCClient::generate_uuid() {
 }
 
 std::string IPCClient::read_token() {
-    FILE *f = fopen(DROIDVM_TOKEN_FILE, "r");
+    const char *env_token = std::getenv("DROIDVM_TOKEN");
+    if (env_token && env_token[0] != '\0')
+        return {env_token};
+    std::string token_file = droidvm_run_dir() + "/droidvmd-token.txt";
+    FILE *f = fopen(token_file.c_str(), "r");
     if (!f) {
-        fprintf(stderr, "Failed to read token file: %s\n", DROIDVM_TOKEN_FILE);
+        fprintf(stderr, "Failed to read token file: %s\n", token_file.c_str());
         exit(1);
     }
     char buf[64] = {};
@@ -128,9 +137,15 @@ bool IPCClient::authenticate() {
 }
 
 int IPCClient::read_port() {
-    FILE *f = fopen(DROIDVM_PORT_FILE, "r");
+    const char *env_port = std::getenv("DROIDVM_PORT");
+    if (env_port && env_port[0] != '\0') {
+        int port = std::stoi(env_port);
+        if (port > 0 && port <= 65535) return port;
+    }
+    std::string port_file = droidvm_run_dir() + "/droidvmd-port.txt";
+    FILE *f = fopen(port_file.c_str(), "r");
     if (!f) {
-        fprintf(stderr, "Failed to read port file: %s\n", DROIDVM_PORT_FILE);
+        fprintf(stderr, "Failed to read port file: %s\n", port_file.c_str());
         exit(1);
     }
     char buf[16] = {};
