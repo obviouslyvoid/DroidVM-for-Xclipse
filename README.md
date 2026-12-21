@@ -2,9 +2,12 @@
 
 ![DroidVM Logo](app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp)
 
+> [!WARNING]
+> **Work in Progress:** This fork is under active development and is not feature-complete. Several core areas (3D performance, Direct KMS screen blanking, boot times, Wi-Fi handoff, and audio playback) are actively being debugged or remain untested.
+
 A fork of [DroidVM](https://github.com/Droid-VM/DroidVM) for Samsung Exynos devices with Xclipse GPUs running Linux KVM (`/dev/kvm`).
 
-Tested on the Samsung Galaxy S25 FE (`SM-S731B`, Exynos 2400, Xclipse 940, kernel 6.1.162). Other Exynos / Xclipse devices with `/dev/kvm` are untested.
+Tested on the Samsung Galaxy S25 FE (`SM-S731B`, Exynos 2400, Xclipse 940, kernel `6.1.162`). Other Exynos / Xclipse devices with `/dev/kvm` are untested.
 
 ## Resources
 
@@ -15,30 +18,27 @@ Tested on the Samsung Galaxy S25 FE (`SM-S731B`, Exynos 2400, Xclipse 940, kerne
 - [Exynos / pKVM Safety Notes](docs/safety.md)
 - [Build Guide](docs/build-guide.md)
 
-## Scope
+## Feature Status
 
-Targets aarch64 Linux guests (such as stock Fedora and Debian ISOs) on `/dev/kvm` with `crosvm`:
-
-- UEFI boot for aarch64 Linux guests
-- Xclipse 3D acceleration (Venus + Zink): `virglrenderer` Venus (Vulkan) and upstream guest Mesa Zink (OpenGL over Vulkan), using a static `virtio-gpu-pci` BAR `memfd` and `VK_EXT_external_memory_host` without custom guest kernels or custom guest Mesa packages
-- Selectable host Vulkan driver (used for both Venus rendering and Vulkan GPU display copy):
-  - RADV-Xclipse ([JimVulkan/radv-xclipse](https://github.com/JimVulkan/radv-xclipse)) — bundled and default on Xclipse
-  - System Vulkan (`/vendor/lib64/hw/vulkan.samsung.so` via `libvulkan.so`)
-  - Custom driver — import a `.zip` driver package or `.so` per VM
-- Exynos `sgpu` / pKVM safety guards: enforces `udmabuf=false` and `VKR_DISABLE_UDMABUF=1` (avoiding Samsung's `sgpu.ko` `udmabuf` kernel freeze) and uses `SIGTERM` instead of `SIGKILL` for VM teardown
-- Side-by-side install: package ID `cn.classfun.droidvm.xclipse` installs alongside upstream DroidVM
-- Core VM management inherited from DroidVM: Native Display, VNC, ANSI/xterm serial console, `raw`/`qcow2` disk management, ISO boot, virtual networking, and embedded WebUI
-
-Not yet tested or supported on Xclipse:
-
-- Crosvm sandbox (minijail/seccomp policies for `sgpu` are not wired yet — keep Sandbox disabled)
-- Direct KMS scanout on `exynos-drm` (`/dev/dri/card1`)
-- Windows guests, QEMU backend, and virtio-media / VPU (inherited from upstream DroidVM, untested on Xclipse)
+| Feature | Status | Notes |
+|---|---|---|
+| UEFI aarch64 Linux boot (`/dev/kvm`, pKVM) | Working | Boots stock aarch64 Linux ISOs (Fedora, Debian) without custom guest kernels. GDM appearance currently lags ~20–35 s after `gdm.service` starts (under investigation). |
+| 3D Graphics — Vulkan (Venus + Mesa Zink) | WIP / Slow | Runs over static `virtio-gpu-pci` BAR + `VK_EXT_external_memory_host` with selectable host ICD (RADV-Xclipse, System Vulkan, Custom). Cross-device blob fix and pure-Venus routing pending on-device benchmark. |
+| 3D Graphics — OpenGL (`virgl2`) | WIP | Selectable in VM Graphics settings (`OpenGL` mode, `udmabuf=false`). Runs via host Android EGL/ANGLE. |
+| Host Vulkan Driver Selection | Working | Bundled RADV-Xclipse (`vulkan.radeon.so`, default), System Vulkan (`libvulkan.so`), or per-VM Custom `.zip`/`.so`. |
+| Native Display / VNC / WebRTC / Serial Console | Working | Inherited from upstream DroidVM; side-by-side package ID `cn.classfun.droidvm.xclipse`. |
+| Direct KMS Scanout (`/dev/dri/card1`) | WIP | Atomic zero-copy scanout on `exynos-drm` with optional One UI suspend (`kms_stop_zygote`), `SOFTDOG` feeder, and Vol+/Vol- 5 s rescue combo. Requires Root mode. |
+| Direct KMS Power-Button Screen Blanking | WIP / Broken | Previous backlight-only path only dimmed Samsung AMOLED panels (`actual_brightness=2`); CRTC disable/enable blanking is implemented and awaiting on-device verification. |
+| Audio (`virtio-snd` / AAudio) | Untested | Playback opens AAudio cleanly; audible output not yet verified. Under `kms_stop_zygote`, mic capture is disabled (`capture=false`) because AAudio capture blocks without `system_server`. |
+| Virtual Networking / Wi-Fi (`br-wifi` / handoff) | WIP | Requires attaching a `br-wifi` NIC in VM settings. Standalone `wpa_supplicant` handoff via `WifiConfigStore.xml` during One UI suspend is implemented and awaiting end-to-end verification. |
+| ADB / Shizuku Non-Root Mode | Partial | Merged from upstream. Root-only options (`crosvm` KVM on Xclipse and Direct KMS) are disabled when ADB/Shizuku mode is active; AVF/QEMU paths are untested on Exynos. |
+| Crosvm Sandbox (minijail / seccomp) | Not Supported | Seccomp policies for `sgpu` are not wired yet — keep Sandbox disabled. |
+| Windows Guests, QEMU, virtio-media / VPU | Untested | Inherited from upstream DroidVM; untested on Exynos / Xclipse. |
 
 ## Requirements
 
 - Android 13 (API 33) or newer
-- Root access — via KernelSU, Magisk, or APatch on unlocked-bootloader devices, or kernel-exploit root such as [Time My Galaxy](https://github.com/MocLG/Time-My-Galaxy) on locked-bootloader Samsung devices shipping with One UI 8.0+
+- Root access — via KernelSU, Magisk, or APatch on unlocked-bootloader devices, or kernel-exploit root such as [Time My Galaxy](https://github.com/MocLG/Time-My-Galaxy) on locked-bootloader Samsung devices shipping with One UI 8.0+ (required for `/dev/kvm` and Direct KMS)
 - Samsung Exynos device with an Xclipse (`sgpu`) GPU and working `/dev/kvm`
 
 ## Related Repositories

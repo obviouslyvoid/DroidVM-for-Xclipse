@@ -42,17 +42,28 @@ Registering one static page-backed `memfd` covering the entire `virtio-gpu-pci` 
 - **GfxStream:** Requires custom guest Mesa packages inside every Linux VM.
 - **Venus + Zink:** Shipped in stock Fedora and Debian Mesa, exposes Vulkan 1.3/1.4 and OpenGL 4.6, and runs over `VK_EXT_external_memory_host` without `udmabuf`.
 
-## 2. Host Vulkan Driver Selection
+## 2. Host Graphics Modes & Vulkan Driver Selection
 
-On Xclipse devices (`sgpu` detected via `/sys/module/sgpu` or DRM `DRIVER=sgpu`), per-VM graphics settings expose three Vulkan driver modes:
+On Xclipse devices (`sgpu` detected via `/sys/module/sgpu` or DRM `DRIVER=sgpu`), `virglrenderer` exposes two selectable modes per VM:
 
-1. **RADV-Xclipse (default):** Bundled `usr/lib/vulkan.radeon.so` from [JimVulkan/radv-xclipse](https://github.com/JimVulkan/radv-xclipse).
-2. **System Vulkan:** `libvulkan.so` (Android sphal bridge to `/vendor/lib64/hw/vulkan.samsung.so`).
-3. **Custom driver:** A `.zip` archive (unpacking `vulkan.*.so`) or raw `.so` imported into app-private storage (`vulkan-drivers/`), stored per VM in `gpu_custom_vulkan_path`.
+- **Vulkan (`context-types=venus`, `egl=false,gles=false,udmabuf=false`):** Routes Vulkan directly to the selected host Vulkan ICD (guests use Mesa Zink for OpenGL over Vulkan without engaging Android EGL/ANGLE):
+  1. **RADV-Xclipse (default):** Bundled `usr/lib/vulkan.radeon.so` from [JimVulkan/radv-xclipse](https://github.com/JimVulkan/radv-xclipse).
+  2. **System Vulkan:** `libvulkan.so` (Android sphal bridge to `/vendor/lib64/hw/vulkan.samsung.so`).
+  3. **Custom driver:** A `.zip` archive (unpacking `vulkan.*.so`) or raw `.so` imported into app-private storage (`vulkan-drivers/`), stored per VM in `gpu_custom_vulkan_path`.
+- **OpenGL (`context-types=virgl2`, `vulkan=false,egl=true,gles=true,udmabuf=false`):** Routes OpenGL/GLES through host Android EGL/ANGLE (`VKR_DISABLE_UDMABUF=1` remains enforced).
 
-Both `ANDROID_EMU_VK_LOADER_PATH` (Venus rendering) and `CROSVM_DISPLAY_VULKAN_LIBRARY` (GPU display blit) honor the selected driver.
+Both `ANDROID_EMU_VK_LOADER_PATH` (Venus rendering) and `CROSVM_DISPLAY_VULKAN_LIBRARY` (GPU display blit) honor the selected Vulkan driver.
 
-## 3. Planned Work
+## 3. Direct KMS Scanout (`/dev/dri/card1`)
+
+Direct KMS targets `exynos-drm` (`/dev/dri/card1`, single primary plane, `takeover=external`) and requires Root mode (disabled in UI when ADB/Shizuku mode is active):
+
+- **Zero-copy 2D scanout:** `crosvm` creates an isolated display-only `udmabuf` (`scanout-udmabuf`) over 2D guest scanout pages, cleans/invalidates CPU dcache (`dc civac`) for Exynos DPU coherency, and imports it exclusively into `/dev/dri/card1` (never into `sgpu` / `virglrenderer`).
+- **One UI suspend (`kms_stop_zygote`):** Optionally stops Android `zygote` / `system_server` to free RAM while feeding Samsung's `/dev/watchdog1` (`SOFTDOG`), keeping ADB USB gadget alive, handing off `wlan0` to a standalone `wpa_supplicant` (reading `/data/misc/apexdata/com.android.wifi/WifiConfigStore.xml` and speaking directly over the UNIX control socket), and applying reversible Exynos 2400 cpufreq/GPU thermal-ladder tuning (`ExynosPerfSession`).
+- **Hardware keys & rescue:** Holding Vol+ and Vol- for 5 seconds cleanly stops `crosvm` (`crosvm stop` / `SIGTERM`, never `SIGKILL`) and restores Android UI. Short Power presses toggle panel blanking (CRTC disable/enable, awaiting verification); long Power presses (>= 700 ms) forward `KEY_POWER` to the guest.
+- **Audio under `kms_stop_zygote`:** `virtio-snd` switches to playback-only (`backend=aaudio,capture=false,num_input_devices=0`) because AAudio capture blocks for ~42 s while `system_server` is stopped.
+
+## 4. Planned Work
 
 1. **Crosvm Sandbox:** Capture minijail/seccomp failures on Exynos (`sgpu` ioctls, namespaces, SELinux) and add matching seccomp allowlists.
-2. **Direct KMS Scanout (`/dev/dri/card1`):** Detect `exynos-drm` panel connectors, use isolated `udmabuf` zero-copy scanout (never touching `sgpu`), and handle Samsung `SOFTDOG` if suspending Android UI.
+2. **Performance & Boot Optimization:** Complete on-device A/B benchmarking of pure Venus + Zink vs. `virgl2`, resolve `simpledrm` + `virtio_gpu` dual-DRM GDM startup delay, and verify Direct KMS blanking, Wi-Fi handoff, and audio playback.

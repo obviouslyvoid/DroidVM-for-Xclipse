@@ -25,8 +25,14 @@ Verified hardware facts from the reference device (Samsung Galaxy S25 FE, Europe
 | Node | Driver | Role |
 |---|---|---|
 | `/dev/dri/card0`, `/dev/dri/renderD128` | `sgpu` (`amdgpu` 3.42.0, device `0x73a0`, Samsung Xclipse 940, 252–1095 MHz) | Render node only (no panel connectors). Never import `udmabuf` here. |
-| `/dev/dri/card1` | `exynos-drm` (`card1-DSI-1`, 1080×2340 @ 60/120 Hz) | Display panel. Safely imports `udmabuf` for zero-copy scanout if isolated from `sgpu`. |
+| `/dev/dri/card1` | `exynos-drm` (`card1-DSI-1`, 1080×2340 @ 60/120 Hz) | Display panel. Safely imports `udmabuf` for zero-copy scanout if isolated from `sgpu`. Requires pinning full-frame `partial_region` blob after HWC takeover; non-IO-coherent DPU requires `dc civac` before flipping guest-written pages. |
 | `/dev/udmabuf` | Linux `udmabuf` | Safe for `exynos-drm`; fatal if imported into `sgpu`. |
+
+## Panel, Touch & Wi-Fi Platform Notes
+
+- **Backlight (`/sys/class/backlight/panel`):** `max_brightness` is `9180`. Writing `0` to `brightness` or `4` to `bl_power` while CRTC stays active only dims the AMOLED panel (`actual_brightness` stays at `2`); true panel sleep requires disabling the CRTC via `DRM_IOCTL_MODE_SETCRTC`.
+- **Touchscreen (`/sys/class/sec/tsp/enabled`):** Samsung Synaptics touch IC accepts `2,1` (enable) and `0,0` (disable while blanked).
+- **Wi-Fi tools:** `/vendor/bin/wpa_cli` and `/system/bin/iw` are absent on stock One UI; `/vendor/bin/hw/wpa_supplicant` is present and saved network credentials reside in `/data/misc/apexdata/com.android.wifi/WifiConfigStore.xml`.
 
 ## Host Vulkan Drivers
 
