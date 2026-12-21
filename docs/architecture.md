@@ -46,7 +46,7 @@ Registering one static page-backed `memfd` covering the entire `virtio-gpu-pci` 
 
 On Xclipse devices (`sgpu` detected via `/sys/module/sgpu` or DRM `DRIVER=sgpu`), `virglrenderer` exposes two selectable modes per VM:
 
-- **Vulkan (`context-types=venus`, `egl=false,gles=false,udmabuf=false`):** Routes Vulkan directly to the selected host Vulkan ICD (guests use Mesa Zink for OpenGL over Vulkan without engaging Android EGL/ANGLE):
+- **Vulkan (`context-types=venus`, `vulkan=true,egl=true,gles=true,udmabuf=false`):** Exposes only the Venus capset to the guest, routing Vulkan directly to the selected host Vulkan ICD (guests use Mesa Zink for OpenGL over Vulkan without exposing `virgl2`):
   1. **RADV-Xclipse (default):** Bundled `usr/lib/vulkan.radeon.so` from [JimVulkan/radv-xclipse](https://github.com/JimVulkan/radv-xclipse).
   2. **System Vulkan:** `libvulkan.so` (Android sphal bridge to `/vendor/lib64/hw/vulkan.samsung.so`).
   3. **Custom driver:** A `.zip` archive (unpacking `vulkan.*.so`) or raw `.so` imported into app-private storage (`vulkan-drivers/`), stored per VM in `gpu_custom_vulkan_path`.

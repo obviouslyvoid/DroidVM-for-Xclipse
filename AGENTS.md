@@ -22,7 +22,7 @@ Engineering reference and mandatory hardware safety rules for DroidVM for Xclips
 
 ## 2. Architectural Invariants
 
-- **Primary 3D stack:** `virglrenderer` exposes selectable **Vulkan** (`context-types=venus,egl=false,gles=false,udmabuf=false`, guest Mesa Zink for OpenGL over Vulkan) and **OpenGL** (`context-types=virgl2,vulkan=false,egl=true,gles=true,udmabuf=false`) modes on Xclipse, targeting stock aarch64 Linux ISOs with no custom guest kernels or guest `.deb` packages.
+- **Primary 3D stack:** `virglrenderer` exposes selectable **Vulkan** (`context-types=venus,vulkan=true,egl=true,gles=true,udmabuf=false`, guest Mesa Zink for OpenGL over Vulkan) and **OpenGL** (`context-types=virgl2,vulkan=false,egl=true,gles=true,udmabuf=false`) modes on Xclipse, targeting stock aarch64 Linux ISOs with no custom guest kernels or guest `.deb` packages.
 - **Root vs. ADB/Shizuku mode:** `/dev/kvm` and Direct KMS (`/dev/dri/card1`) require Root mode on Exynos; UI disables `crosvm` (on Xclipse) and `DisplayExporter.KMS` when ADB/Shizuku mode is selected.
 - **pKVM GPU memory model:**
   - `KVM_SET_USER_MEMORY_REGION` on `VM_PFNMAP` faults (`-EFAULT`), removing a memslot after `KVM_RUN` fails (`-EPERM`), and `mmap(MAP_FIXED)` over a previously touched static memslot does not invalidate Stage-2 PTEs.
