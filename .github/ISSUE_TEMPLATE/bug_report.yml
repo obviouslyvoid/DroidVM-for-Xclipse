@@ -1,0 +1,57 @@
+name: Bug Report
+description: Report a bug or hardware issue on an Exynos / Xclipse device
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include device serial numbers, Wi-Fi passwords, or auth tokens in logs.
+  - type: input
+    id: device
+    attributes:
+      label: Device Model & SoC
+      placeholder: "e.g., Galaxy S25 FE (SM-S731B), Exynos 2400, Xclipse 940"
+    validations:
+      required: true
+  - type: input
+    id: kernel
+    attributes:
+      label: Kernel & Root / Execution Mode
+      placeholder: "e.g., 6.1.162-android14-11, KernelSU (Root) or Shizuku (ADB)"
+    validations:
+      required: true
+  - type: dropdown
+    id: graphics
+    attributes:
+      label: Display & Graphics Configuration
+      options:
+        - Direct KMS (Phone panel) + Vulkan (RADV-Xclipse)
+        - Direct KMS (Phone panel) + Vulkan (System)
+        - Direct KMS (Phone panel) + OpenGL (virgl2)
+        - Native Display + Vulkan (RADV-Xclipse)
+        - Native Display + Vulkan (System)
+        - Native Display + OpenGL (virgl2)
+        - VNC / WebRTC / 2D / Other
+    validations:
+      required: true
+  - type: input
+    id: guest
+    attributes:
+      label: Guest OS / Image
+      placeholder: "e.g., Fedora Workstation 45 aarch64 Live ISO"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened & Steps to Reproduce
+      placeholder: Describe the issue and exact steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs (daemon.log / crosvm stderr / dmesg)
+      render: text
+    validations:
+      required: false

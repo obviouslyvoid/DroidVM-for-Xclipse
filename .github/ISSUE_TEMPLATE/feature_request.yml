@@ -1,0 +1,18 @@
+name: Feature / Hardware Support Request
+description: Request a feature or Exynos / Xclipse hardware support
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      placeholder: Describe the feature or Exynos/Xclipse device support you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Hardware / Technical Context
+      placeholder: Device model, SoC, kernel version, DRM nodes, or relevant details.
+    validations:
+      required: false

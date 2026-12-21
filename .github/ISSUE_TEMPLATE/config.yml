@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Upstream DroidVM Issues (non-Xclipse / general DroidVM bugs)
+    url: https://github.com/Droid-VM/DroidVM/issues
+    about: Report upstream DroidVM issues unrelated to Exynos / Xclipse / pKVM here.
