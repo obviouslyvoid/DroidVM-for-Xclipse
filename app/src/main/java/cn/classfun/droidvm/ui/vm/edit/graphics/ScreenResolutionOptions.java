@@ -61,7 +61,7 @@ final class ScreenResolutionOptions {
      */
     @NonNull
     static List<Option> build(int phoneWidth, int phoneHeight) {
-        var out = new ArrayList<Option>(4);
+        var out = new ArrayList<Option>(5);
         for (var preset : PRESETS) add(out, preset[0], preset[1]);
         if (phoneWidth > 0 && phoneHeight > 0) {
             var longEdge = Math.max(phoneWidth, phoneHeight);
@@ -70,6 +70,8 @@ final class ScreenResolutionOptions {
             // wants; round down to even so the offered size is one the guest can actually use.
             add(out, even(longEdge / 2), even(shortEdge / 2));
             add(out, longEdge, shortEdge);
+            // Also offer native portrait panel dimensions (required for 1:1 zero-copy DRM/KMS scanout).
+            add(out, shortEdge, longEdge);
         }
         // Ascending area, and by width when two sizes cover the same area -- a total order, so the
         // list does not depend on which rule happened to produce a size first.

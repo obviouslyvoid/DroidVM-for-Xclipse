@@ -336,6 +336,7 @@
     <string name="create_vm_screen_exporter_vnc">VNC</string>
     <string name="create_vm_screen_exporter_kms">Phone panel (DRM/KMS)</string>
     <string name="create_vm_kms_stop_zygote">Suspend Android UI (free RAM)</string>
+    <string name="create_vm_kms_resolution_note">Zero-copy DRM/KMS scanout requires native panel portrait dimensions (e.g. 1080x2340); other resolutions use CPU blit fallback. Hold Vol+ and Vol- for 5 seconds at any time to stop the VM and return to Android.</string>
     <string name="create_vm_screen_transport">Transport pipeline</string>
     <string name="create_vm_screen_transport_cpu">CPU Copy</string>
     <string name="create_vm_screen_transport_gpu">GPU Copy</string>

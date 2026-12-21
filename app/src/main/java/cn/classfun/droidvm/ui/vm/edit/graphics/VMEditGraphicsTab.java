@@ -94,6 +94,7 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
     /** One block per screen, in VMScreenConfig.IDS order. */
     private ScreenBindingRow screenGpu0;
     private SwitchRowWidget swKmsStopZygote;
+    private TextView tvKmsResolutionNote;
     private ScreenBindingRow screenFb;
     private SwitchRowWidget swGpuCgroup;
     private SwitchRowWidget swVpuEnabled;
@@ -173,6 +174,7 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
             view.findViewById(R.id.sw_screen_gpu0_enabled),
             false, VMScreenConfig.NEW_VM_DEFAULT_EXPORTER);
         swKmsStopZygote = view.findViewById(R.id.sw_kms_stop_zygote);
+        tvKmsResolutionNote = view.findViewById(R.id.tv_kms_resolution_note);
         screenFb = new ScreenBindingRow(VMScreenConfig.ID_SIMPLEFB,
             view.findViewById(R.id.screen_fb_block),
             view.findViewById(R.id.sw_screen_fb_enabled),
@@ -866,10 +868,10 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
             // pointed at a renderer nothing here can run.
             chooseGpuMode.setVisibility(VISIBLE);
             if (SocIdentity.isXclipse()) {
-                chooseGpuMode.setItems(GpuMode.VULKAN, GpuMode.NATIVE, GpuMode.OPENGL);
+                chooseGpuMode.setItems(GpuMode.VULKAN, GpuMode.OPENGL, GpuMode.NATIVE);
                 chooseGpuMode.setDisabledItems(
                     parent.getString(R.string.create_vm_option_not_implemented),
-                    GpuMode.NATIVE, GpuMode.OPENGL);
+                    GpuMode.NATIVE);
                 return;
             }
             if (SocIdentity.isXringO1()) {
@@ -1091,6 +1093,9 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         if (swKmsStopZygote != null) {
             boolean kmsSelected = gpuDevice && screenGpu0.getExporter() == DisplayExporter.KMS;
             swKmsStopZygote.setVisibility(kmsSelected ? VISIBLE : GONE);
+            if (tvKmsResolutionNote != null) {
+                tvKmsResolutionNote.setVisibility(kmsSelected ? VISIBLE : GONE);
+            }
         }
     }
 
