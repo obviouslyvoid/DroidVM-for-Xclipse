@@ -22,7 +22,7 @@ The only phone it has been tested on is the Galaxy S25 FE (`SM-S731B`, Exynos 24
 
 | Feature | Status | Notes |
 |---|---|---|
-| Booting Linux VMs (UEFI, aarch64) | Working | Normal Fedora and Debian ISOs boot without a custom kernel. The login screen takes 20–35 s to show up after GDM starts; the cause isn't known yet. Live ISOs are very slow in a VM with little RAM: use them only to install, then remove the ISO and start from the disk. |
+| Booting Linux VMs (UEFI, aarch64) | Working | Fedora 45 boots and installs from its normal ISO, without a custom kernel. Debian and other distros haven't been tested. Live ISOs are very slow in a VM with little RAM: use them only to install, then remove the ISO and start from the disk. |
 | 3D graphics: Vulkan (Venus) | Works, speed not measured yet | OpenGL apps can run on top of it through Zink. See [Architecture](docs/architecture.md) for how it works. |
 | 3D graphics: OpenGL (`virgl2`) | WIP | Choose `OpenGL` in the VM's graphics settings. Uses Android's own OpenGL driver. |
 | Choosing the Vulkan driver | Working | Bundled RADV-Xclipse (default), Samsung's own driver, or your own `.zip`/`.so` for each VM. |
