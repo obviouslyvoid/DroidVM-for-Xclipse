@@ -67,4 +67,4 @@ Direct KMS targets `exynos-drm` (`/dev/dri/card1`, single primary plane, `takeov
 ## 4. Planned Work
 
 1. **Crosvm Sandbox:** Capture minijail/seccomp failures on Exynos (`sgpu` ioctls, namespaces, SELinux) and add matching seccomp allowlists.
-2. **Speed and boot time:** Compare Venus + Zink with `virgl2` on the phone, find out why GDM starts slowly, and test Wi-Fi with One UI shut down.
+2. **Speed and boot time:** Compare Venus + Zink with `virgl2` on the phone, and find out why GDM starts slowly.

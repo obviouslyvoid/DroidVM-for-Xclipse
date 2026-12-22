@@ -3,7 +3,7 @@
 ![DroidVM Logo](app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp)
 
 > [!WARNING]
-> This fork is unfinished. 3D is still slow, and Wi-Fi in VMs hasn't been tested yet.
+> This fork is unfinished. 3D works, but its speed hasn't been measured yet.
 
 A fork of [DroidVM](https://github.com/Droid-VM/DroidVM) for Samsung Exynos devices with Xclipse GPUs running Linux KVM (`/dev/kvm`).
 
@@ -23,14 +23,14 @@ The only phone it has been tested on is the Galaxy S25 FE (`SM-S731B`, Exynos 24
 | Feature | Status | Notes |
 |---|---|---|
 | Booting Linux VMs (UEFI, aarch64) | Working | Normal Fedora and Debian ISOs boot without a custom kernel. The login screen takes 20–35 s to show up after GDM starts; the cause isn't known yet. Live ISOs are very slow in a VM with little RAM: use them only to install, then remove the ISO and start from the disk. |
-| 3D graphics: Vulkan (Venus) | Slow | OpenGL apps can run on top of it through Zink. See [Architecture](docs/architecture.md) for how it works. |
+| 3D graphics: Vulkan (Venus) | Works, speed not measured yet | OpenGL apps can run on top of it through Zink. See [Architecture](docs/architecture.md) for how it works. |
 | 3D graphics: OpenGL (`virgl2`) | WIP | Choose `OpenGL` in the VM's graphics settings. Uses Android's own OpenGL driver. |
 | Choosing the Vulkan driver | Working | Bundled RADV-Xclipse (default), Samsung's own driver, or your own `.zip`/`.so` for each VM. |
 | Native display, VNC, WebRTC, serial console | Working | Same as upstream DroidVM. |
 | Direct KMS (VM draws straight to the screen) | WIP | Needs root. Can shut down One UI while the VM runs to free RAM. Hold both volume buttons for 5 s to stop the VM and get back to Android. |
 | Power button in Direct KMS | Working | A short press turns the screen off or on. |
 | Audio playback | Working | The microphone is off while One UI is shut down, because Android's audio input hangs without it. |
-| Wi-Fi in VMs | Untested | Add a `br-wifi` network card in the VM's settings. The VM sees it as a wired connection. While One UI is shut down, DroidVM connects to your saved Wi-Fi networks itself. |
+| Wi-Fi in VMs | Working | Add a `br-wifi` network card in the VM's settings. The VM sees it as a wired connection. While One UI is shut down, DroidVM connects to your saved Wi-Fi networks itself. |
 | ADB / Shizuku mode (no root) | Partial | KVM and Direct KMS need root, so they're turned off in this mode. AVF and QEMU are untested on Exynos. |
 | crosvm sandbox | Not supported | Keep Sandbox off. It has no rules for the Xclipse GPU driver yet. |
 | Windows VMs, QEMU, video acceleration (VPU) | Untested | These come from upstream DroidVM. |
