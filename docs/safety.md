@@ -1,6 +1,6 @@
 # Safety Rules — Exynos / Xclipse / pKVM
 
-Breaking these rules can crash or freeze the phone, or make you lose root.
+Breaking these rules can crash or freeze the phone, or cause root to be lost.
 
 ## 1. Never import `udmabuf` into `sgpu`
 
