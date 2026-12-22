@@ -10,11 +10,13 @@
 ### For the Android APK (`DroidVM-for-Xclipse` + `daemon` + `webui`)
 - Android SDK with:
   - `platforms;android-37`
-  - `build-tools;34.0.0` (required specifically for `aidl`)
+  - `build-tools;34.0.0` (its `aidl` generates the daemon's Binder and audio services; no other version works)
   - NDK (e.g. `28.2.13676358`) and CMake `3.22.1`
 - JDK 17+ (JDK 21 recommended)
 - Node.js 24 with npm 10+ (`webui/` runs `npm ci --engine-strict`)
-- Python 3.9+
+- Python 3.9+ (fetches the pinned `libwebsockets` source)
+
+Gradle runs `node`, `npm` and `python3` from `PATH`.
 
 ## 1. Build `crosvm` and `libvirglrenderer.so`
 
