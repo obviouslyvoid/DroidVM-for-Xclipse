@@ -1816,7 +1816,7 @@
     <string name="usb_rules_enabled">تفعيل التمرير المباشر لـ USB</string>
     <string name="usb_rules_enabled_note">طالما أن هذا الخيار معطل فلن يتم تطبيق أي قاعدة، وستظل جميع الأجهزة مرتبطة بنظام Android</string>
     <string name="usb_rules_enable_warning_title">السماح لتطبيق DroidVM بالتحكم في USB؟</string>
-    <string name="usb_rules_enable_warning_message">عند تفعيل التمرير المباشر لـ USB، يتولى DroidVM توجيه كل جهاز USB تقوم بتوصيله: لن يتم ربط أي برنامج تشغيل تلقائيًا، ولن يصل الجهاز إلى Android إلا إذا نصت قاعدة صريحة على ذلك.</string>
+    <string name="usb_rules_enable_warning_message">عند تفعيل التمرير المباشر لـ USB، يتولى DroidVM توجيه كل جهاز USB تقوم بتوصيله: يحصل عليه Android أولاً، ثم يمكن لقاعدة نقله إلى جهاز افتراضي أو إبقاؤه دون استخدام. ويبقى الجهاز الذي لا تذكره أي قاعدة مع Android.</string>
     <string name="usb_rules_layer_exact">مطابقة تامة</string>
     <string name="usb_rules_layer_port">حسب المنفذ</string>
     <string name="usb_rules_layer_device">حسب الجهاز</string>

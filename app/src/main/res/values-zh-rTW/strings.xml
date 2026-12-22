@@ -1769,7 +1769,7 @@
     <string name="usb_rules_enabled">啟用 USB 直通</string>
     <string name="usb_rules_enabled_note">關閉時不會執行任何直通規則，裝置全部留給 Android</string>
     <string name="usb_rules_enable_warning_title">要讓 DroidVM 接管 USB 嗎？</string>
-    <string name="usb_rules_enable_warning_message">開啟 USB 直通後，插入的每個 USB 裝置去哪裡都由 DroidVM 決定：裝置不會自己掛上驅動，只有規則指定給主機，Android 才拿得到。</string>
+    <string name="usb_rules_enable_warning_message">開啟 USB 直通後，插入的每個 USB 裝置去哪裡都由 DroidVM 決定：裝置先由 Android 接管，再依規則交給虛擬機或保持閒置；沒有規則提到的裝置留給 Android。</string>
     <string name="usb_rules_layer_exact">精確</string>
     <string name="usb_rules_layer_port">端口</string>
     <string name="usb_rules_layer_device">裝置</string>

@@ -123,9 +123,9 @@ public final class UsbRulesActivity extends AppCompatActivity
     /**
      * The warning the switch raises on its way on, before the save can act on it.
      *
-     * <p>Turning passthrough on is not a preference among the rules: it shuts the autoprobe gate,
-     * and from then on a plugged-in device binds no driver of its own and reaches Android only
-     * because a rule sent it there. That is worth saying once, in front of the change, rather
+     * <p>Turning passthrough on is not a preference among the rules: from
+     * then on a rule can take a plugged-in device, or one already in use, away from Android.
+     * That is worth saying once, in front of the change, rather
      * than leaving it to be discovered by a keyboard that stops typing. Refusing puts the switch
      * back without an edit; turning it off asks nothing, because giving control back is the
      * direction nobody needs warning about.</p>

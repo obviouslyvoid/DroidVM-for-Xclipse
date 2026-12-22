@@ -202,7 +202,7 @@ public final class UsbDevicesActivity extends AppCompatActivity
      * -- and the whole of what the page says about where the device is.
      *
      * <p>A host or idle device the user never asked for is a value the menu does not offer: it
-     * is where the rules, or the gate, happen to have left the device, and showing it as the
+     * is where the rules, or Android, happen to have left the device, and showing it as the
      * locked option would claim a decision nobody made. So it shows as the plain word, and only
      * a locked device reads back as one of the two rows that lock -- which is also the only
      * place the lock is said, now that the row carries no note under it.</p>

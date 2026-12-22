@@ -1812,7 +1812,7 @@
     <string name="usb_rules_enabled">Enable USB passthrough</string>
     <string name="usb_rules_enabled_note">While this is off no rule runs, and every device stays with Android</string>
     <string name="usb_rules_enable_warning_title">Let DroidVM take over USB?</string>
-    <string name="usb_rules_enable_warning_message">While USB passthrough is on, DroidVM decides where every USB device you plug in goes: nothing binds a driver by itself, and a device reaches Android only if a rule says so.</string>
+    <string name="usb_rules_enable_warning_message">While USB passthrough is on, DroidVM decides where every USB device you plug in goes. Android gets it first, then a rule can move it to a VM or keep it unused. A device no rule names stays with Android.</string>
     <string name="usb_rules_layer_exact">Exact</string>
     <string name="usb_rules_layer_port">Port</string>
     <string name="usb_rules_layer_device">Device</string>

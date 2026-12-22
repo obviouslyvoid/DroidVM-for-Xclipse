@@ -93,10 +93,9 @@ public final class UsbRules {
         /** Hand it to the rule's VM, once that VM is running and has the controller. */
         VM("vm"),
         /**
-         * Leave it to nobody: the search stops and nothing is done, so a device the autoprobe
-         * gate handed over driverless stays driverless. It is not a write -- "hidden" is a state
-         * a device is left in, not one it is put into -- so a device the host already has stays
-         * the host's until it is unplugged and comes back through the gate.
+         * Leave it to nobody: the search stops and the device's drivers are unbound. Android
+         * binds every device as it is plugged in, so it has the device for a moment first, and
+         * one it is already using is taken away as soon as the rule applies.
          */
         SINK("sink");
 
