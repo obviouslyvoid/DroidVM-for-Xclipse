@@ -77,11 +77,11 @@ public final class NativeDisplaySocketPathTest {
 
     @Test
     public void theBudgetLeftForAScreenIdIsWorthKnowing() {
-        // Twenty characters, on the longest channel tag. Not a rule, a measurement: it moves when
+        // Twelve characters, on the longest channel tag. Not a rule, a measurement: it moves when
         // the prefix or the run directory does, and a third screen id is chosen against it.
         var name = NativeDisplay.inputSocketPath(VM_ID, "", NativeDisplay.KEYBOARD);
         int spare = NativeDisplay.MAX_UNIX_PATH - name.length();
-        assertEquals(20, spare);
+        assertEquals(12, spare);
         NativeDisplay.requireBindablePath(NativeDisplay.inputSocketPath(
             VM_ID, "x".repeat(spare), NativeDisplay.KEYBOARD));
         assertThrows(IllegalArgumentException.class, () -> NativeDisplay.requireBindablePath(

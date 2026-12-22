@@ -339,7 +339,7 @@ public class VMScreenMigrationTest {
     @Test
     public void scanoutSocketsAreOnePerScreenAndOnlyTheRelativePointerIgnoresTheScreen() {
         var vmId = "7f3c1c22-0a11-4d55-9f0e-2b0d5a6e1234";
-        var run = fmt("/data/data/cn.classfun.droidvm/run/dvmin_%s", vmId);
+        var run = fmt("/data/data/cn.classfun.droidvm.xclipse/run/dvmin_%s", vmId);
         // Exact names, because these are a contract between two processes: the daemon binds the
         // inode and crosvm is handed the path on its command line. A rename that only one side
         // learns about is a VM that does not start, so it should fail here first.
@@ -382,7 +382,7 @@ public class VMScreenMigrationTest {
     @Test
     public void socketFilenamesAreCompactEnoughToBindWithMarginLeft() {
         // The names this asserts on are short because the long ones did not work. sun_path holds
-        // 107 bytes plus a NUL; /data/data/cn.classfun.droidvm/run/ spends 35 of them before a
+        // 107 bytes plus a NUL; /data/data/cn.classfun.droidvm.xclipse/run/ spends 43 of them before a
         // name starts; the pre-screens droidvm_disp_<uuid>_input_multitouch.sock came to 106, one
         // byte of headroom, so inserting the screen id made it 115 (111 for the tablet) and crosvm
         // refused the command line with "path must be shorter than SUN_LEN".
@@ -394,7 +394,7 @@ public class VMScreenMigrationTest {
         assertEquals(36, vmId.length());
         var sample = NativeDisplay.inputSocketPath(vmId, VMScreenConfig.ID_GPU0,
             NativeDisplay.MULTITOUCH);
-        assertEquals("/data/data/cn.classfun.droidvm/run/",
+        assertEquals("/data/data/cn.classfun.droidvm.xclipse/run/",
             sample.substring(0, sample.lastIndexOf('/') + 1));
         var worst = "";
         for (int ch = 0; ch < NativeDisplay.CHANNEL_COUNT; ch++) {
@@ -403,7 +403,7 @@ public class VMScreenMigrationTest {
                 if (bytes(path) > bytes(worst)) worst = path;
             }
         }
-        assertEquals(90, bytes(worst));
+        assertEquals(98, bytes(worst));
         assertTrue(worst, bytes(worst) <= 100);
         assertTrue(worst, bytes(worst) <= NativeDisplay.MAX_UNIX_PATH);
         // And the check the daemon runs before binding agrees with all of them.

@@ -23,22 +23,24 @@ public class ScreenResolutionOptionsTest {
     @Test
     public void ordersEverythingByArea() {
         // 1080x2400 portrait panel: half of it (1200x540) is smaller than either fixed size, and
-        // the panel itself is larger than both -- so the two device sizes bracket the fixed ones.
+        // the panel itself, offered in both orientations, is larger than both -- so the two device sizes bracket the fixed ones.
         assertSizes(ScreenResolutionOptions.build(1080, 2400),
-            new int[][]{{1200, 540}, {1280, 720}, {1920, 1080}, {2400, 1080}});
+            new int[][]{{1200, 540}, {1280, 720}, {1920, 1080}, {1080, 2400}, {2400, 1080}});
     }
 
     @Test
-    public void everySizeIsLandscape() {
+    public void onlyThePanelItselfIsOfferedInPortrait() {
         for (var panel : new int[][]{{1080, 2400}, {2400, 1080}, {1440, 3200}, {800, 1280}})
             for (var opt : ScreenResolutionOptions.build(panel[0], panel[1]))
-                assertTrue(fmt("%dx%d", opt.width, opt.height), opt.width >= opt.height);
+                assertTrue(fmt("%dx%d", opt.width, opt.height), opt.width >= opt.height
+                    || (opt.width == Math.min(panel[0], panel[1])
+                        && opt.height == Math.max(panel[0], panel[1])));
     }
 
     @Test
     public void readsThePanelTheSameInEitherRotation() {
         assertSizes(ScreenResolutionOptions.build(2400, 1080),
-            new int[][]{{1200, 540}, {1280, 720}, {1920, 1080}, {2400, 1080}});
+            new int[][]{{1200, 540}, {1280, 720}, {1920, 1080}, {1080, 2400}, {2400, 1080}});
     }
 
     @Test
@@ -51,11 +53,11 @@ public class ScreenResolutionOptionsTest {
     public void aSizeTwoRulesProduceIsListedOnce() {
         // A 1080p panel: "1920x1080" and "the phone's own" are the same size.
         assertSizes(ScreenResolutionOptions.build(1920, 1080),
-            new int[][]{{960, 540}, {1280, 720}, {1920, 1080}});
+            new int[][]{{960, 540}, {1280, 720}, {1080, 1920}, {1920, 1080}});
 
         // A 1440p panel halves to exactly 1280x720, which the fixed list already had.
         assertSizes(ScreenResolutionOptions.build(1440, 2560),
-            new int[][]{{1280, 720}, {1920, 1080}, {2560, 1440}});
+            new int[][]{{1280, 720}, {1920, 1080}, {1440, 2560}, {2560, 1440}});
     }
 
     @Test
@@ -70,7 +72,7 @@ public class ScreenResolutionOptionsTest {
         // 854x480 halves to 427x240, which the editor would refuse to save. The panel itself still
         // stands: it is over the floor.
         assertSizes(ScreenResolutionOptions.build(480, 854),
-            new int[][]{{854, 480}, {1280, 720}, {1920, 1080}});
+            new int[][]{{480, 854}, {854, 480}, {1280, 720}, {1920, 1080}});
     }
 
     private static void assertSizes(@NonNull List<Option> opts, @NonNull int[][] expected) {
