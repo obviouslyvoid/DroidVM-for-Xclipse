@@ -1,6 +1,6 @@
 # Safety Rules — Exynos / Xclipse / pKVM
 
-Mandatory rules to prevent kernel panics, hard freezes, and loss of root on Samsung Exynos pKVM devices.
+Breaking these rules can crash or freeze the phone, or make you lose root.
 
 ## 1. Never import `udmabuf` into `sgpu`
 
