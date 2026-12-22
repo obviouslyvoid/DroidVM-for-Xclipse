@@ -294,6 +294,8 @@
     <string name="create_vm_gpu_api_vulkan_custom">Vulkan (Custom driver)</string>
     <string name="create_vm_gpu_custom_vulkan_path">Custom Vulkan driver (.so)</string>
     <string name="create_vm_gpu_custom_vulkan_import">Import .zip / .so</string>
+    <string name="create_vm_gpu_custom_vulkan_failed">Could not import the Vulkan driver: %1$s</string>
+    <string name="create_vm_gpu_custom_vulkan_empty">the archive has no .so file</string>
     <string name="create_vm_display_blit_provider">GPU-blit provider</string>
     <string name="create_vm_display_blit_off">Off (CPU copy)</string>
     <string name="display_blit_system_missing_ext">The system Vulkan driver lacks extensions the GPU blit needs:\n  %1$s\nThe native display will fall back to a CPU copy.</string>

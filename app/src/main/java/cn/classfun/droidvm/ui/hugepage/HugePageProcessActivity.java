@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cn.classfun.droidvm.R;
+import cn.classfun.droidvm.lib.data.SocIdentity;
 import cn.classfun.droidvm.lib.ui.AutoFitGridLayoutManager;
 import cn.classfun.droidvm.lib.ui.ReadableWidth;
 import cn.classfun.droidvm.lib.size.SizeUtils;
@@ -426,10 +427,15 @@ public final class HugePageProcessActivity extends AppCompatActivity
     @Override
     public void onKill(@NonNull HugePageProcess proc) {
         var label = getString(R.string.hugepage_proc_title, proc.comm, proc.pid);
-        var signals = new String[]{
-            getString(R.string.hugepage_proc_sigterm),
-            getString(R.string.hugepage_proc_sigkill),
-        };
+        // SIGKILL on crosvm can hard-lock Exynos devices.
+        var termOnly = SocIdentity.isXclipse()
+            && (proc.vmName != null || proc.comm.startsWith("crosvm"));
+        var signals = termOnly
+            ? new String[]{getString(R.string.hugepage_proc_sigterm)}
+            : new String[]{
+                getString(R.string.hugepage_proc_sigterm),
+                getString(R.string.hugepage_proc_sigkill),
+            };
         final int[] sel = {0}; // default SIGTERM
         new MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.hugepage_proc_kill_title, label))

@@ -16,6 +16,7 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
+import cn.classfun.droidvm.lib.data.SocIdentity;
 import cn.classfun.droidvm.lib.store.base.DataItem;
 import cn.classfun.droidvm.lib.utils.CpuUtils;
 
@@ -108,7 +109,8 @@ public final class CpuPlacementPlan {
     @NonNull
     public static CpuPlacementPlan of(@NonNull DataItem item) {
         var affinity = parseAffinity(item.optString(KEY_AFFINITY, ""));
-        if (affinity.isEmpty() && item.optBoolean(KEY_PIN_AUTO, false))
+        // Same default as the daemon (crosvm_command.cpp).
+        if (affinity.isEmpty() && item.optBoolean(KEY_PIN_AUTO, SocIdentity.isXclipse()))
             affinity = autoAffinity((int) Math.max(item.optLong("cpu_count", 1), 1), CpuUtils.getCores());
         if (affinity.isEmpty())
             return new CpuPlacementPlan(affinity, new TreeMap<>(), new ArrayList<>(), false);

@@ -216,7 +216,13 @@ public final class DaemonHelper {
     public boolean startDaemon(boolean force) {
         // Clearing app data or reinstalling leaves the old daemon running on a deleted run
         // directory, invisible to the new lock: stop it and kill the helpers and VMs it leaves.
-        run(KILL_STALE).printLog("droidvmd-stale");
+        var stale = run(KILL_STALE);
+        stale.printLog("droidvmd-stale");
+        if (!stale.isSuccess()) {
+            // A new daemon could start the same VM again and put two writers on its disks.
+            Log.e(TAG, "A VM without a daemon is still running; not starting a daemon");
+            return false;
+        }
         // Launch the droidvmd this APK bundles: SplashActivity is not the only way into the app,
         // and an older bin/droidvmd reports the hash of the APK passed with --apk as its own.
         var appCtx = ctx.getContext().getApplicationContext();
@@ -409,10 +415,13 @@ public final class DaemonHelper {
         + "[ \"$(awk '/^PPid/{print $2}' /proc/$p/status 2>/dev/null)\" = 1 ] || continue; "
         + "case \"$(readlink /proc/$p/exe 2>/dev/null)\" in *cn.classfun.droidvm*/bin/*|*/droidvm/bin/*) echo \"orphan $p\"; kill -KILL $p;; esac; done; ";
 
-    /** SIGINT every daemon found, wait up to 30 s, then SIGKILL the survivors by pid. */
+    /**
+     * SIGINT every daemon found, wait up to 60 s, then SIGKILL the survivors by pid. The daemon
+     * gives a VM up to 40 s to stop (VmRuntime::shutdown), so the wait must be longer than that.
+     */
     private static final String SIGNAL_DAEMONS =
         "[ -n \"$pids\" ] && kill -INT $pids; i=0; "
-        + "while [ $i -lt 300 ] && alive; do sleep 0.1; i=$((i+1)); done; "
+        + "while [ $i -lt 600 ] && alive; do sleep 0.1; i=$((i+1)); done; "
         + "for p in $pids; do [ -d /proc/$p ] && { echo \"killing $p\"; kill -KILL $p; }; done; "
         + "alive && sleep 0.5; ";
 
@@ -428,19 +437,25 @@ public final class DaemonHelper {
     /**
      * SIGTERM, then SIGKILL after 5 s, the VMMs run from the app's own bin/ or usr/bin/ whose
      * daemon is gone (parent is init). A live daemon's VMMs are its children and never match.
+     * On Exynos pKVM (/sys/module/sgpu) SIGKILL can hard-lock the device: wait 30 s instead and
+     * leave a survivor running, which VMMS_GONE reports.
      */
     private static final String KILL_ORPHAN_VMMS =
-        "vmms=; for p in $(pidof crosvm qemu-system-aarch64); do "
+        "vmms=; n=50; sgpu=; [ -e /sys/module/sgpu ] && { sgpu=1; n=300; }; for p in $(pidof crosvm qemu-system-aarch64); do "
         + "[ \"$(awk '/^PPid/{print $2}' /proc/$p/status 2>/dev/null)\" = 1 ] || continue; "
         + "case \"$(readlink /proc/$p/exe 2>/dev/null)\" in */\"$app\"/bin/*|*/\"$app\"/usr/bin/*|*/droidvm/bin/*|*/droidvm/usr/bin/*) "
         + "echo \"orphan VMM $p\"; vmms=\"$vmms $p\";; esac; done; "
         + "running() { for p in \"$@\"; do [ -d /proc/$p ] && return 0; done; return 1; }; "
         + "if [ -n \"$vmms\" ]; then kill -TERM $vmms; i=0; "
-        + "while [ $i -lt 50 ] && running $vmms; do sleep 0.1; i=$((i+1)); done; "
-        + "for p in $vmms; do [ -d /proc/$p ] && { echo \"killing VMM $p\"; kill -KILL $p; }; done; fi; ";
+        + "while [ $i -lt $n ] && running $vmms; do sleep 0.1; i=$((i+1)); done; "
+        + "for p in $vmms; do [ -d /proc/$p ] || continue; "
+        + "if [ -n \"$sgpu\" ]; then echo \"VMM $p ignored SIGTERM\"; "
+        + "else echo \"killing VMM $p\"; kill -KILL $p; fi; done; fi; ";
 
-    private static final String NONE_ALIVE = "! alive";
-    private static final String ALWAYS_SUCCEED = "true";
+    /** Fails when an orphan VMM was left running, see KILL_ORPHAN_VMMS. */
+    private static final String VMMS_GONE = "{ [ -z \"$sgpu\" ] || ! running $vmms; }";
+
+    private static final String NONE_ALIVE = "! alive && ";
 
     /**
      * A daemon that ignored SIGINT for the whole grace period was SIGKILLed with its VMs still
@@ -449,7 +464,7 @@ public final class DaemonHelper {
      * stopped normally tore its VMs down itself and leaves no orphan to match.
      */
     private static final String STOP_ALL = FIND_DAEMONS + SIGNAL_DAEMONS + KILL_ORPHAN_HELPERS
-        + SET_APP + KILL_ORPHAN_VMMS + NONE_ALIVE;
+        + SET_APP + KILL_ORPHAN_VMMS + NONE_ALIVE + VMMS_GONE;
 
     /**
      * A stale daemon gets SIGINT first: no new daemon exists yet, so it can still stop its VMs
@@ -458,7 +473,7 @@ public final class DaemonHelper {
      * left behind are killed. Declared after SET_APP, which is not a compile-time constant.
      */
     private static final String KILL_STALE = FIND_DAEMONS + SELECT_DELETED_LOCK_HOLDERS + SIGNAL_DAEMONS
-        + KILL_ORPHAN_HELPERS + SET_APP + KILL_ORPHAN_VMMS + ALWAYS_SUCCEED;
+        + KILL_ORPHAN_HELPERS + SET_APP + KILL_ORPHAN_VMMS + VMMS_GONE;
 
     /**
      * Networks running before a restart are started again, not only auto-up ones. Fails without

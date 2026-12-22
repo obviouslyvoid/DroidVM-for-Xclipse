@@ -8,8 +8,13 @@ import static android.view.View.VISIBLE;
 import static java.lang.Integer.parseInt;
 import static cn.classfun.droidvm.lib.store.enums.Enums.optEnum;
 import static cn.classfun.droidvm.lib.store.vm.GpuBackend.GPU_GFXSTREAM;
+import static cn.classfun.droidvm.lib.utils.StringUtils.fmt;
 import static cn.classfun.droidvm.lib.utils.StringUtils.getEditText;
+import static cn.classfun.droidvm.lib.utils.ThreadUtils.runOnPool;
 
+import android.net.Uri;
+import android.provider.OpenableColumns;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -18,6 +23,15 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.android.material.textfield.TextInputEditText;
+
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.util.Locale;
+import java.util.zip.ZipInputStream;
 
 import cn.classfun.droidvm.R;
 import cn.classfun.droidvm.lib.daemon.DaemonConnection;
@@ -55,6 +69,7 @@ import java.util.List;
 import java.util.Map;
 
 public final class VMEditGraphicsTab extends VMEditBaseTab {
+    private static final String TAG = "VMEditGraphicsTab";
     /** Set while loadConfig() is applying stored values, so enforcement stays silent. */
     private boolean loadingConfig = false;
     /** The config this tab was loaded with; the protection mode is read back out of it. */
@@ -985,61 +1000,101 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         rowGpuCustomVulkan.setVisibility(needCustom ? VISIBLE : GONE);
     }
 
-    private void importCustomVulkanDriver(@Nullable android.net.Uri uri) {
+    private void importCustomVulkanDriver(@Nullable Uri uri) {
         if (uri == null) return;
+        runOnPool(() -> {
+            String path = null, error = null;
+            try {
+                path = copyCustomVulkanDriver(uri).getAbsolutePath();
+            } catch (Exception e) {
+                Log.w(TAG, "Failed to import Vulkan driver", e);
+                error = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+            }
+            var imported = path;
+            var message = error;
+            parent.runOnUiThread(() -> {
+                if (parent.isFinishing() || parent.isDestroyed()) return;
+                if (imported == null)
+                    showHint(parent.getString(R.string.create_vm_gpu_custom_vulkan_failed, message));
+                else if (etGpuCustomVulkanPath != null)
+                    etGpuCustomVulkanPath.setText(imported);
+            });
+        });
+    }
+
+    /**
+     * Copies the driver into a directory of its own, so that it never replaces the file of another
+     * import, which a running VM may have mapped.
+     */
+    @NonNull
+    private File copyCustomVulkanDriver(@NonNull Uri uri) throws IOException {
+        var root = new File(parent.getFilesDir(), "vulkan-drivers");
+        if (!root.isDirectory() && !root.mkdirs())
+            throw new IOException(fmt("Cannot create %s", root));
+        var dir = Files.createTempDirectory(root.toPath(), "driver-").toFile();
+        File driver = null;
         try {
-            var dir = new java.io.File(parent.getFilesDir(), "vulkan-drivers");
-            if (!dir.exists() && !dir.mkdirs()) return;
-            String displayName = "custom_vulkan.so";
-            try (var cursor = parent.getContentResolver().query(uri, null, null, null, null)) {
-                if (cursor != null && cursor.moveToFirst()) {
-                    int idx = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
-                    if (idx >= 0) {
-                        var n = cursor.getString(idx);
-                        if (n != null && !n.isEmpty()) displayName = n;
-                    }
-                }
+            // The daemon and the VM do not run as the app's user.
+            if (!dir.setReadable(true, false) || !dir.setExecutable(true, false))
+                throw new IOException(fmt("Cannot make %s readable", dir));
+            var name = displayName(uri);
+            try (var in = parent.getContentResolver().openInputStream(uri)) {
+                if (in == null) throw new IOException(fmt("Cannot open %s", name));
+                driver = name.toLowerCase(Locale.ROOT).endsWith(".zip")
+                    ? extractDriver(in, dir)
+                    : writeDriver(in, new File(dir, name.endsWith(".so") ? name : fmt("%s.so", name)));
             }
-            java.io.File outFile = null;
-            if (displayName.toLowerCase(java.util.Locale.ROOT).endsWith(".zip")) {
-                try (var is = parent.getContentResolver().openInputStream(uri);
-                     var zis = new java.util.zip.ZipInputStream(new java.io.BufferedInputStream(is))) {
-                    java.util.zip.ZipEntry entry;
-                    while ((entry = zis.getNextEntry()) != null) {
-                        if (entry.isDirectory()) continue;
-                        var base = new java.io.File(entry.getName()).getName();
-                        if (base.endsWith(".so")) {
-                            outFile = new java.io.File(dir, base);
-                            try (var fos = new java.io.FileOutputStream(outFile)) {
-                                byte[] buf = new byte[32768];
-                                int r;
-                                while ((r = zis.read(buf)) > 0) fos.write(buf, 0, r);
-                            }
-                            outFile.setReadable(true, false);
-                            outFile.setExecutable(true, false);
-                            if (base.startsWith("vulkan.")) break;
-                        }
-                    }
-                }
-            } else {
-                var safeName = new java.io.File(displayName).getName();
-                if (!safeName.endsWith(".so")) safeName = safeName + ".so";
-                outFile = new java.io.File(dir, safeName);
-                try (var is = parent.getContentResolver().openInputStream(uri);
-                     var fos = new java.io.FileOutputStream(outFile)) {
-                    byte[] buf = new byte[32768];
-                    int r;
-                    while ((r = is.read(buf)) > 0) fos.write(buf, 0, r);
-                }
-                outFile.setReadable(true, false);
-                outFile.setExecutable(true, false);
+            return driver;
+        } finally {
+            if (driver == null) {
+                var files = dir.listFiles();
+                if (files != null) for (var file : files) deleteQuietly(file);
+                deleteQuietly(dir);
             }
-            if (outFile != null && outFile.isFile() && etGpuCustomVulkanPath != null) {
-                etGpuCustomVulkanPath.setText(outFile.getAbsolutePath());
-            }
-        } catch (Exception e) {
-            showHint("Failed to import Vulkan driver: " + e.getMessage());
         }
+    }
+
+    @NonNull
+    private String displayName(@NonNull Uri uri) {
+        try (var cursor = parent.getContentResolver().query(uri, null, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                var name = idx < 0 ? null : cursor.getString(idx);
+                if (name != null) name = new File(name).getName();
+                if (name != null && !name.isEmpty()) return name;
+            }
+        }
+        return "custom_vulkan.so";
+    }
+
+    /** Extracts vulkan.*.so, or the last other .so when the archive has none. */
+    @NonNull
+    private File extractDriver(@NonNull InputStream in, @NonNull File dir) throws IOException {
+        File found = null;
+        var zip = new ZipInputStream(new BufferedInputStream(in));
+        for (var entry = zip.getNextEntry(); entry != null; entry = zip.getNextEntry()) {
+            var base = new File(entry.getName()).getName();
+            if (entry.isDirectory() || !base.endsWith(".so")) continue;
+            var file = writeDriver(zip, new File(dir, base));
+            if (found != null && !found.equals(file)) deleteQuietly(found);
+            found = file;
+            if (base.startsWith("vulkan.")) break;
+        }
+        if (found == null)
+            throw new IOException(parent.getString(R.string.create_vm_gpu_custom_vulkan_empty));
+        return found;
+    }
+
+    @NonNull
+    private static File writeDriver(@NonNull InputStream in, @NonNull File file) throws IOException {
+        Files.copy(in, file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        if (!file.setReadable(true, false) || !file.setExecutable(true, false))
+            throw new IOException(fmt("Cannot make %s readable", file));
+        return file;
+    }
+
+    private static void deleteQuietly(@NonNull File file) {
+        if (!file.delete()) Log.w(TAG, fmt("Cannot delete %s", file));
     }
 
     // The single value the daemon still reads. Every (mode, provider) pair the UI can produce
