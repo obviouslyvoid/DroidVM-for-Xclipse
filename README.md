@@ -35,7 +35,7 @@ Tested on the Samsung Galaxy S25 FE (`SM-S731B`, Exynos 2400, Xclipse 940, kerne
 | Direct KMS screen blanking | Working | A short press of the power button turns the panel off or on. |
 | Audio playback (`virtio-snd`) | Working | Also works while One UI is shut down. |
 | Microphone | Untested | Turned off while One UI is shut down, because AAudio capture blocks without `system_server`. |
-| Networking over Wi-Fi (`br-wifi`) | Working | Add a `br-wifi` NIC in the VM's settings; the guest sees a wired connection. While One UI is shut down, DroidVM keeps the phone on the Wi-Fi network it was using. Losing that network for about 30 s force-stops the VM. |
+| Networking over Wi-Fi (`br-wifi`) | Working | Add a `br-wifi` NIC in the VM's settings; the guest sees a wired connection. While One UI is shut down, DroidVM keeps the phone on the Wi-Fi network it was using. If that network drops, the VM keeps running offline and DroidVM reconnects. |
 | ADB / Shizuku mode (no root) | Partial | KVM and Direct KMS need root and are unavailable. AVF and QEMU are untested on Exynos. |
 | crosvm sandbox | Not supported | Always off. Device emulation isn't isolated from the host, so don't run untrusted guests. |
 | Protected VMs | Not supported | VMs on KVM always run unprotected. |
