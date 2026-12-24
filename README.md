@@ -26,7 +26,7 @@ Tested on the Samsung Galaxy S25 FE (`SM-S731B`, Exynos 2400, Xclipse 940, kerne
 |---|---|---|
 | UEFI aarch64 Linux boot (KVM on a pKVM host) | Working | Fedora 45 boots and installs from its stock ISO. Other distros are untested. Live ISOs are very slow in a VM with little RAM: install, then remove the ISO and boot from disk. |
 | 3D graphics: Vulkan (Venus) | Working | OpenGL apps can run on it through Mesa Zink. Not benchmarked. See [Architecture](docs/architecture.md). |
-| 3D graphics: OpenGL (`virgl2`) | WIP | Select `OpenGL` in the VM's graphics settings. Rendered by virglrenderer on Android's EGL/OpenGL ES driver. |
+| 3D graphics: OpenGL (`virgl2`) | Untested | Select `OpenGL` in the VM's graphics settings. Rendered by virglrenderer on Android's EGL/OpenGL ES driver. |
 | Host Vulkan driver: bundled RADV-Xclipse | Working | Default. |
 | Host Vulkan driver: system or custom `.zip`/`.so` | Untested | Selected per VM. |
 | Serial console | Working | Inherited from upstream DroidVM. |
