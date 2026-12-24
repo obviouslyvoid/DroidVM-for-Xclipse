@@ -39,8 +39,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:icon="@drawable/ic_memory"
-                android:subtitle="@string/create_vm_memory_auto_hint"
-                android:text="@string/create_vm_memory_auto" />
+                android:text="@string/create_vm_memory_auto"
+                app:sw_note="@string/create_vm_memory_auto_hint" />
 
             <!-- The icon button opens the per-vCPU affinity editor: its row list is a
                  function of this field's value, so it reads the count on open instead
@@ -201,7 +201,7 @@
             android:gravity="center_vertical"
             android:minHeight="72dp"
             android:orientation="horizontal"
-            android:paddingStart="16dp"
+            android:paddingStart="24dp"
             android:paddingTop="8dp"
             android:paddingEnd="16dp"
             android:paddingBottom="8dp">
@@ -216,7 +216,7 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="24dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 

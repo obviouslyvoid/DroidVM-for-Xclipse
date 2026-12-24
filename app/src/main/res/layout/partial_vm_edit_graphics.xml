@@ -712,17 +712,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:icon="@drawable/ic_camera"
-            android:text="@string/create_vm_vpu_camera_keep_screen_on" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="8dp"
-            android:text="@string/create_vm_vpu_camera_keep_screen_on_sub"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="?attr/colorOnSurfaceVariant" />
+            android:text="@string/create_vm_vpu_camera_keep_screen_on"
+            app:sw_note="@string/create_vm_vpu_camera_keep_screen_on_sub" />
 
     </cn.classfun.droidvm.ui.widgets.container.CollapsibleContainer>
 

@@ -83,6 +83,12 @@ public final class SwitchRowWidget extends FrameLayout {
             } else {
                 subtitleView.setVisibility(GONE);
             }
+            var note = a.getString(R.styleable.SwitchRowWidget_sw_note);
+            if (note != null) {
+                TextView noteView = findViewById(R.id.sw_note);
+                noteView.setText(note);
+                noteView.setVisibility(VISIBLE);
+            }
             var checked = a.getBoolean(R.styleable.SwitchRowWidget_android_checked, false);
             switchView.setChecked(checked);
         }

@@ -14,6 +14,7 @@
     </declare-styleable>
 
     <declare-styleable name="SwitchRowWidget">
+        <attr name="sw_note" format="string|reference" />
         <attr name="android:icon" format="reference" />
         <attr name="android:text" format="string|reference" />
         <attr name="android:subtitle" format="string|reference" />
