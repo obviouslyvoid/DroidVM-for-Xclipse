@@ -89,6 +89,7 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
     private SwitchRowWidget swGpuRtPrio;
     private SwitchRowWidget swGpuDynamicVram;
     private TextInputEditText etGpuHostPoolMb;
+    private TextInputEditText etGpuVramMb;
     private TextInputEditText etGpuVramQuotaMb;
     private TextInputEditText etGpuVramFolioThresholdKb;
     private TextInputEditText etGpuGuestPoolMb;
@@ -157,6 +158,7 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         etGpuDrm2KgslPoolMb = view.findViewById(R.id.et_gpu_drm2kgsl_pool_mb);
         etGpuHostPoolMb = view.findViewById(R.id.et_gpu_host_pool_mb);
         etGpuVenusPoolMb = view.findViewById(R.id.et_gpu_venus_pool_mb);
+        etGpuVramMb = view.findViewById(R.id.et_gpu_vram_mb);
         etGpuVramQuotaMb = view.findViewById(R.id.et_gpu_vram_quota_mb);
         etGpuVramFolioThresholdKb =
             view.findViewById(R.id.et_gpu_vram_folio_threshold_kb);
@@ -459,6 +461,8 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         }
         // A quota, not an allocation: crosvm meters host-visible memory against this rather
         // than reserving any. Only read when guest-alloc is off.
+        long vram = item.optLong("gpu_vram_mb", -1);
+        etGpuVramMb.setText(vram < 0 ? "" : String.valueOf(vram));
         etGpuVramQuotaMb.setText(String.valueOf(item.optLong("gpu_vram_quota_mb", 2048)));
         etGpuVramFolioThresholdKb.setText(String.valueOf(
             item.optLong("gpu_vram_folio_threshold_kb", 1024)));
@@ -557,6 +561,8 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
     public boolean validateInput(@NonNull VMStore store) {
         if (!validateScreenGeometry()) return false;
         if (!checkInputField(etGpuHostPoolMb, false, 0, 65536)) return false;
+        if (screenGpu0.isScreenEnabled() && !checkInputField(etGpuVramMb, true, 1, 1048576))
+            return false;
         if (!checkInputField(etGpuVramQuotaMb, false, 0, 65536)) return false;
         if (!checkInputField(etGpuVramFolioThresholdKb, false, 0, 1048576)) return false;
         if (!checkInputField(etGpuGuestPoolMb, false, 0, 65536)) return false;
@@ -815,6 +821,9 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
             if (etGpuCustomVulkanPath != null) {
                 item.set("gpu_custom_vulkan_path", getEditText(etGpuCustomVulkanPath).trim());
             }
+            String vram = getEditText(etGpuVramMb);
+            if (vram.isEmpty()) item.remove("gpu_vram_mb");
+            else item.set("gpu_vram_mb", parseInt(vram));
             item.set("gpu_vram_quota_mb", parseInt(getEditText(etGpuVramQuotaMb)));
             item.set("gpu_vram_folio_threshold_kb",
                 parseInt(getEditText(etGpuVramFolioThresholdKb)));
