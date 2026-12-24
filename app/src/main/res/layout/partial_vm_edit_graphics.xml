@@ -128,15 +128,17 @@
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
                         android:layout_marginBottom="8dp"
-                        android:hint="@string/edit_vm_gpu_vram_size">
+                        android:hint="@string/edit_vm_gpu_vram_size"
+                        app:expandedHintEnabled="false"
+                        app:placeholderText="2048"
+                        tools:ignore="HardcodedText">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_gpu_vram_mb"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="number"
-                            android:hint="2048"
-                            tools:ignore="HardcodedText,VisualLintTextFieldSize" />
+                            tools:ignore="VisualLintTextFieldSize" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
