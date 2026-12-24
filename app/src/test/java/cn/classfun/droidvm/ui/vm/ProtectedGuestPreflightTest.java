@@ -10,6 +10,7 @@ import org.junit.Test;
 
 import cn.classfun.droidvm.lib.store.vm.ProtectedVM;
 import cn.classfun.droidvm.lib.store.vm.VMConfig;
+import cn.classfun.droidvm.lib.store.vm.VMHypervisor;
 import cn.classfun.droidvm.lib.store.vm.VMXhciConfig;
 
 /**
@@ -78,6 +79,8 @@ public final class ProtectedGuestPreflightTest {
     @Test
     public void pseudoUnprotectedDoesNotLendMemory() {
         var config = new VMConfig();
+        // KVM never lends memory, so the modes only differ on a hypervisor that can.
+        config.item.set("hypervisor", VMHypervisor.GUNYAH);
         for (var mode : new ProtectedVM[]{
             ProtectedVM.PROTECTED_PROTECTED, ProtectedVM.PROTECTED_WITHOUT_FIRMWARE}) {
             config.item.set(ProtectedVM.KEY, mode);
