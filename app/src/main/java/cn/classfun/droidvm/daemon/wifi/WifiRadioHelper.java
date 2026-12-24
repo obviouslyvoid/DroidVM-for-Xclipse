@@ -3,6 +3,8 @@
 // Additional permissions apply; see ADDITIONAL-PERMISSIONS in the repository root.
 package cn.classfun.droidvm.daemon.wifi;
 
+import static cn.classfun.droidvm.lib.utils.StringUtils.fmt;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.net.wifi.ScanResult;
@@ -87,7 +89,7 @@ public final class WifiRadioHelper {
             try {
                 helper.run();
             } catch (Throwable e) {
-                System.err.println("wifi helper failed: " + e.getClass().getName());
+                System.err.println(fmt("wifi helper failed: %s", e.getClass().getName()));
                 code = 1;
             }
             System.exit(code);
@@ -221,7 +223,7 @@ public final class WifiRadioHelper {
                 .getMethod("connect", int.class, Class.forName("android.net.wifi.WifiManager$ActionListener"))
                 .invoke(wifi, id, null);
         } catch (ReflectiveOperationException e) {
-            System.err.println("wifi helper: connect failed: " + e.getClass().getName());
+            System.err.println(fmt("wifi helper: connect failed: %s", e.getClass().getName()));
             fail("other");
         }
     }
@@ -264,7 +266,8 @@ public final class WifiRadioHelper {
         }
         var result = wifi.addNetworkPrivileged(config);
         if (result.statusCode != WifiManager.AddNetworkResult.STATUS_SUCCESS) {
-            System.err.println("wifi helper: Android refused the network, status " + result.statusCode);
+            System.err.println(fmt("wifi helper: Android refused the network, status %d",
+                result.statusCode));
             return -1;
         }
         return result.networkId;
