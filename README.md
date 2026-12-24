@@ -7,7 +7,9 @@ Hardware-accelerated Linux VMs on Samsung Exynos devices with Xclipse GPUs, powe
 A fork of [DroidVM](https://github.com/Droid-VM/DroidVM) that adds Vulkan (Venus) and OpenGL acceleration on Xclipse, plus zero-copy Direct KMS scanout to the phone's display. Boots stock aarch64 images without a custom guest kernel, and installs side by side with upstream DroidVM.
 
 > [!WARNING]
-> **Work in progress, no warranty.** DroidVM needs root, can crash or restart the phone, and can cause data loss. Back up anything important first and use it at your own risk. See the [safety notes](docs/safety.md).
+> **Work in progress.** DroidVM needs root, can crash or restart the phone, and can cause data loss. Back up anything important first. See the [safety notes](docs/safety.md).
+>
+> DroidVM comes with **ABSOLUTELY NO WARRANTY**, to the extent permitted by applicable law. Use it at your own risk.
 
 Tested on the Samsung Galaxy S25 FE (`SM-S731B`, Exynos 2400, Xclipse 940, kernel `6.1.162`). Other Xclipse devices with `/dev/kvm` are untested.
 
