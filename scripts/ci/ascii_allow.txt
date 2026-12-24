@@ -41,3 +41,6 @@ app/src/main/res/values-*/webui_strings.xml
 contracts/webui/openapi.json
 # browser probes assert localized UI text
 scripts/webui/native-probe/*
+
+# Upstream license texts and notices, kept verbatim.
+app/src/main/assets/licenses/*
