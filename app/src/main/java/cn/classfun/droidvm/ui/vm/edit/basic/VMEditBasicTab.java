@@ -313,6 +313,21 @@ public final class VMEditBasicTab extends VMEditBaseTab {
         // With nothing but Unprotected to choose from, there is no choice to show.
         chooseProtectedVm.setVisibility(ProtectedVM.supportsProtected(backend, resolved) ? VISIBLE : GONE);
         updateProtectedVisibility();
+        updateMemoryOptions(backend, resolved);
+    }
+
+    /**
+     * Hides the options that do nothing on KVM. MSI and lend mTHP are Gunyah's, nothing inflates
+     * the balloon, and crosvm's huge-page request has no effect there. QEMU preallocates the
+     * guest's memory for huge pages, so it keeps that switch. Hidden rows keep their value.
+     */
+    private void updateMemoryOptions(VMBackend backend, VMHypervisor resolved) {
+        boolean kvm = backend != VMBackend.AVF && resolved == VMHypervisor.KVM;
+        int visibility = kvm ? GONE : VISIBLE;
+        swPciMsi.setVisibility(visibility);
+        choosePrepareLendMthp.setVisibility(visibility);
+        swBalloon.setVisibility(visibility);
+        swHugepages.setVisibility(kvm && backend == VMBackend.CROSVM ? GONE : VISIBLE);
     }
 
     private void loadCpuTopology(@NonNull DataItem item) {
