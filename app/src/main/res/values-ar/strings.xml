@@ -345,8 +345,10 @@
     <string name="create_vm_screen_transport_zero">نسخ صفري (Zero Copy)</string>
     <string name="create_vm_screen_transport_gpu_hw">نسخ عبر GPU (ترميز عتادي)</string>
     <string name="create_vm_option_not_implemented">غير مفعّل</string>
+    <string name="create_vm_option_gpu_not_supported">غير مدعوم على معالج الرسوميات هذا</string>
+    <string name="create_vm_option_not_on_this_phone">غير موجود على هذا الهاتف</string>
     <string name="create_vm_option_requires_root">يتطلب صلاحيات الجذر</string>
-    <string name="create_vm_option_unavailable_reset">أحد الخيارات المحفوظة غير متاح في هذا الإصدار؛ تمت إعادة تعيين هذا الحقل إلى قيمته الافتراضية.</string>
+    <string name="create_vm_option_unavailable_reset">أحد الخيارات المحفوظة غير متاح في هذا الإصدار أو على هذا الهاتف، لذا أُعيد ذلك السطر إلى قيمته الافتراضية.</string>
     <string name="create_vm_screen_input_enabled">أجهزة الإدخال</string>
     <string name="create_vm_error_vnc_port_conflict">لا يمكن لخدمتي استماع استخدام نفس المنفذ.</string>
     <string name="create_vm_vnc_host">المضيف (Host)</string>

@@ -346,8 +346,10 @@
     <string name="create_vm_screen_transport_zero">Zero Copy</string>
     <string name="create_vm_screen_transport_gpu_hw">GPU Copy (hardware encode)</string>
     <string name="create_vm_option_not_implemented">not implemented</string>
+    <string name="create_vm_option_gpu_not_supported">not supported on this GPU</string>
+    <string name="create_vm_option_not_on_this_phone">not found on this phone</string>
     <string name="create_vm_option_requires_root">requires root</string>
-    <string name="create_vm_option_unavailable_reset">A stored option is not available in this build; that row was reset to its default.</string>
+    <string name="create_vm_option_unavailable_reset">A saved option is not available in this build or on this phone, so that row was reset to its default.</string>
     <string name="create_vm_screen_input_enabled">Input devices</string>
     <string name="create_vm_error_vnc_port_conflict">Two listeners cannot share the same port.</string>
     <string name="create_vm_vnc_host">Host</string>

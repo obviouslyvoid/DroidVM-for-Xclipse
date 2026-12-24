@@ -13,6 +13,8 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 
 import java.util.Locale;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Who made this device's SoC, as a stable token, plus its model string.
@@ -38,8 +40,14 @@ public final class SocIdentity {
     public static final String HISILICON = "hisilicon";
     public static final String UNKNOWN = "unknown";
 
+    private static final Pattern XCLIPSE_MODEL =
+        Pattern.compile("xclipse[ _-]*([0-9]+)", Pattern.CASE_INSENSITIVE);
+    private static final Set<String> RADV_XCLIPSE_MODELS =
+        Set.of("530", "540", "550", "920", "940", "950", "960");
+
     private static String vendor;
     private static String model;
+    private static Boolean radvXclipse;
 
     private SocIdentity() {
     }
@@ -85,6 +93,33 @@ public final class SocIdentity {
         var mdl = Build.SOC_MODEL == null ? "" : Build.SOC_MODEL.toUpperCase(Locale.ROOT);
         return (mfg.contains("samsung") || mfg.contains("exynos"))
             && (mdl.startsWith("S5E") || mdl.startsWith("EXYNOS"));
+    }
+
+    /**
+     * Can the bundled RADV-Xclipse drive this phone's GPU? Runs a shell once, for the name the
+     * sgpu kernel driver gives the GPU. A GPU that cannot be identified counts as supported.
+     */
+    public static synchronized boolean isRadvXclipseSupported() {
+        if (radvXclipse == null) {
+            String gpu = "";
+            try {
+                gpu = runListQuiet("cat", "/sys/kernel/gpu/gpu_model").getOutString().trim();
+            } catch (Exception e) {
+                Log.w(TAG, "Failed to read the GPU model", e);
+            }
+            radvXclipse = radvXclipseSupports(gpu);
+        }
+        return radvXclipse;
+    }
+
+    /**
+     * The compatibility table of <a href="https://github.com/JimVulkan/radv-xclipse">RADV-Xclipse</a>.
+     * The daemon's copy, which decides what a VM really runs on, is radv_xclipse_supports() in
+     * vm/host_devices.cpp.
+     */
+    static boolean radvXclipseSupports(@NonNull String gpuModel) {
+        var match = XCLIPSE_MODEL.matcher(gpuModel);
+        return !match.find() || RADV_XCLIPSE_MODELS.contains(match.group(1));
     }
 
     @NonNull

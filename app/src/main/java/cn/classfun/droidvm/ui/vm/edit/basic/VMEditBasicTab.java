@@ -25,12 +25,14 @@ import androidx.annotation.Nullable;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
 import cn.classfun.droidvm.R;
+import cn.classfun.droidvm.lib.data.KvmSupports;
 import cn.classfun.droidvm.lib.data.SocIdentity;
 import cn.classfun.droidvm.lib.run.ExecutionMode;
 import cn.classfun.droidvm.lib.store.base.DataItem;
@@ -170,6 +172,7 @@ public final class VMEditBasicTab extends VMEditBaseTab {
         chooseVirtioTransport.configure(VirtioTransport.class, VirtioTransport.DEFAULT);
         chooseHypervisor.configure(
             VMHypervisor.class, VMHypervisor.defaultForNewVm(VMBackend.DEFAULT));
+        disableMissingHypervisors();
         choosePrepareLendMthp.configure(
             LendMthpMode.class, LendMthpMode.defaultForDevice(parent));
         parent.put("backend", VMBackend.DEFAULT);
@@ -243,8 +246,9 @@ public final class VMEditBasicTab extends VMEditBaseTab {
         var backend = optEnum(item, "backend", VMBackend.DEFAULT);
         var configuredHypervisor = optEnum(item, "hypervisor", VMHypervisor.DEFAULT);
         var hypervisor = VMHypervisor.resolveConfigured(backend, configuredHypervisor);
-        chooseHypervisor.setSelectedItem(hypervisor != null
-            ? hypervisor : VMHypervisor.defaultForNewVm(backend));
+        if (!chooseHypervisor.setSelectedItem(hypervisor != null
+            ? hypervisor : VMHypervisor.defaultForNewVm(backend)))
+            showHint(parent.getString(R.string.create_vm_option_unavailable_reset));
         updateProtectedModes();
         chooseProtectedVm.setSelectedItem(ProtectedVM.resolveFor(
             ProtectedVM.of(item), backend, chooseHypervisor.getSelectedItem()));
@@ -481,6 +485,26 @@ public final class VMEditBasicTab extends VMEditBaseTab {
             return false;
         }
         return true;
+    }
+
+    /**
+     * Greys out the hypervisors this phone does not have. A VM saved with one of them opens on the
+     * phone's own. When none is found, nothing is greyed: there would be nothing to move to, and
+     * the VM could no longer be saved.
+     */
+    private void disableMissingHypervisors() {
+        var kvm = new KvmSupports(parent);
+        var missing = Arrays.stream(VMHypervisor.values())
+            .filter(h -> h.getDevicePath() != null)
+            .filter(h -> h == VMHypervisor.KVM
+                ? !kvm.isKvmSupported(SocIdentity.model()) : !h.isSupported())
+            .toArray(VMHypervisor[]::new);
+        long known = Arrays.stream(VMHypervisor.values())
+            .filter(h -> h.getDevicePath() != null).count();
+        if (missing.length == known) return;
+        chooseHypervisor.setDefaultItem(chooseHypervisor.getSelectedItem());
+        chooseHypervisor.setDisabledItems(
+            parent.getString(R.string.create_vm_option_not_on_this_phone), missing);
     }
 
     private boolean validateHypervisor(@NonNull VMStore ignored) {

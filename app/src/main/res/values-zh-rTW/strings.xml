@@ -340,8 +340,10 @@
     <string name="create_vm_screen_transport_zero">Zero Copy</string>
     <string name="create_vm_screen_transport_gpu_hw">GPU Copy（硬體編碼）</string>
     <string name="create_vm_option_not_implemented">未實作</string>
+    <string name="create_vm_option_gpu_not_supported">不支援此 GPU</string>
+    <string name="create_vm_option_not_on_this_phone">此手機上未偵測到</string>
     <string name="create_vm_option_requires_root">需要 root</string>
-    <string name="create_vm_option_unavailable_reset">儲存的選項在這個版本無法使用，該項目已改回預設值。</string>
+    <string name="create_vm_option_unavailable_reset">已儲存的某個選項在此版本或此手機上不可用，該列已重設為預設值。</string>
     <string name="create_vm_screen_input_enabled">輸入裝置</string>
     <string name="create_vm_error_vnc_port_conflict">兩個監聽端不能用同一個埠。</string>
     <string name="create_vm_vnc_host">主機地址</string>

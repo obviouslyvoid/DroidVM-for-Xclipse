@@ -250,7 +250,11 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         if (SocIdentity.isXclipse()) {
             chooseDisplayBlitProvider.setItems(
                 GpuBlitProvider.RADV_XCLIPSE, GpuBlitProvider.SYSTEM, GpuBlitProvider.CUSTOM, GpuBlitProvider.OFF);
-            chooseDisplayBlitProvider.setSelectedItem(GpuBlitProvider.RADV_XCLIPSE);
+            if (!SocIdentity.isRadvXclipseSupported())
+                chooseDisplayBlitProvider.setDisabledItems(
+                    parent.getString(R.string.create_vm_option_gpu_not_supported),
+                    GpuBlitProvider.RADV_XCLIPSE);
+            chooseDisplayBlitProvider.setSelectedItem(defaultBlitProvider());
         } else if (SocIdentity.isXringO1()) {
             chooseDisplayBlitProvider.setDisabledItems(
                 parent.getString(R.string.create_vm_option_not_implemented),
@@ -512,7 +516,7 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
             reset |= !chooseGpuProvider.setSelectedItem(gpuProvider);
         var blitProvider = optEnum(item, "display_blit_provider", defaultBlitProvider());
         if (SocIdentity.isXclipse() && blitProvider == GpuBlitProvider.TURNIP)
-            blitProvider = GpuBlitProvider.RADV_XCLIPSE;
+            blitProvider = defaultBlitProvider();
         reset |= !chooseDisplayBlitProvider.setSelectedItem(blitProvider);
         // Once, however many rows moved: this VM was stored asking for something the build no
         // longer offers, and what is on screen is not what was saved. Saying nothing would leave
@@ -929,7 +933,9 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
     // TURNIP as SYSTEM on O1); the editor has to agree, or a VM created with the defaults would
     // say turnip and run on something else.
     private static GpuBlitProvider defaultBlitProvider() {
-        if (SocIdentity.isXclipse()) return GpuBlitProvider.RADV_XCLIPSE;
+        if (SocIdentity.isXclipse())
+            return SocIdentity.isRadvXclipseSupported()
+                ? GpuBlitProvider.RADV_XCLIPSE : GpuBlitProvider.SYSTEM;
         return SocIdentity.isXringO1() ? GpuBlitProvider.SYSTEM : GpuBlitProvider.TURNIP;
     }
 
@@ -957,6 +963,10 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
             if (SocIdentity.isXclipse()) {
                 chooseGpuProvider.setItems(
                     GpuProvider.VK_RADV_XCLIPSE, GpuProvider.VK_SYSTEM, GpuProvider.VK_CUSTOM);
+                if (!SocIdentity.isRadvXclipseSupported())
+                    chooseGpuProvider.setDisabledItems(
+                        parent.getString(R.string.create_vm_option_gpu_not_supported),
+                        GpuProvider.VK_RADV_XCLIPSE);
             } else if (SocIdentity.isXringO1()) {
                 // O1 is Mali. The bundled turnip is Mesa's Adreno driver and cannot open the
                 // device, which is why the daemon does not export ANDROID_EMU_VK_LOADER_PATH
