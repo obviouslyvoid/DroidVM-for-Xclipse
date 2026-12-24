@@ -3,6 +3,8 @@
     <string name="app_name">DroidVM</string>
 
     <string name="start_app_desc">支持高通 Gunyah、联发科 GenieZone 和 Linux KVM 的 Android 虚拟机管理器，可在设备上直接创建和管理轻量级 Linux 或 Windows 虚拟机。</string>
+    <string name="start_warranty_title">不提供任何担保</string>
+    <string name="start_warranty_body">DroidVM 不提供任何担保。它可能导致手机崩溃或重启，也可能造成数据丢失。请先备份重要数据，使用风险自负。</string>
     <string name="start_faq_title">常见问题</string>
 
     <string name="faq1_title">什么是虚拟化？</string>
@@ -212,7 +214,6 @@
     <string name="create_vm_debug">调试追踪</string>
     <string name="create_vm_protected_vm">保护模式</string>
     <string name="create_vm_swiotlb_hint">SWIOTLB 大小（保护模式）</string>
-    <string name="create_vm_sandbox">沙箱</string>
     <string name="create_vm_hugepages">大页内存</string>
     <string name="create_vm_pci_msi">PCI MSI 中断 (Gunyah)</string>
     <string name="create_vm_prepare_lend_mthp">预分配大页</string>
@@ -1315,8 +1316,6 @@
     <string name="log_helper_open_log">打开日志</string>
     <string name="log_helper_unsupported_gunyah_title">不支持的Gunyah版本</string>
     <string name="log_helper_unsupported_gunyah_message">您的设备上的Gunyah版本过旧（如骁龙8 Gen 2），请尝试更新系统或更换新的设备。</string>
-    <string name="log_helper_unsupported_sandbox_title">沙箱模式不支持</string>
-    <string name="log_helper_unsupported_sandbox_message">crosvm的沙箱模式在此平台不可用，请禁用沙箱模式。</string>
 
     <string name="hugepage_already_loaded">模块已处于加载状态</string>
     <string name="hugepage_btn_disable">停用</string>

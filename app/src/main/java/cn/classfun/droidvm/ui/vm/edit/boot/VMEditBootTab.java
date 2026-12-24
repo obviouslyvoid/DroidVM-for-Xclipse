@@ -11,7 +11,6 @@ import static cn.classfun.droidvm.lib.Constants.getBuiltinKernelPath;
 import static cn.classfun.droidvm.lib.Constants.PATH_MICRODROID_INITRD;
 import static cn.classfun.droidvm.lib.Constants.PATH_MICRODROID_INITRD_DEBUG;
 import static cn.classfun.droidvm.lib.Constants.PATH_MICRODROID_KERNEL;
-import static cn.classfun.droidvm.lib.store.enums.Enums.optEnum;
 import static cn.classfun.droidvm.lib.store.vm.ProtectedVM.PROTECTED_WITHOUT_FIRMWARE;
 import static cn.classfun.droidvm.lib.utils.FileUtils.checkFilePath;
 import static cn.classfun.droidvm.lib.utils.FileUtils.shellAsyncCheckExists;
@@ -579,7 +578,7 @@ public final class VMEditBootTab extends VMEditBaseTab {
         } catch (Exception ignored) {
         }
         if (pvm == null && config != null)
-            pvm = optEnum(config.item, "protected_vm", PROTECTED_WITHOUT_FIRMWARE);
+            pvm = ProtectedVM.of(config.item);
         if (pvm == null) pvm = PROTECTED_WITHOUT_FIRMWARE;
         return pvm == ProtectedVM.PROTECTED_PROTECTED
             || pvm == ProtectedVM.PROTECTED_WITHOUT_FIRMWARE;

@@ -59,8 +59,40 @@ public enum ProtectedVM implements StringEnum {
     }
 
     public static ProtectedVM resolveFor(ProtectedVM mode, VMBackend backend, VMHypervisor hypervisor) {
-        return mode == PSEUDO_UNPROTECTED && !supportsPseudoUnprotected(backend, hypervisor)
-            ? PROTECTED_NORMAL : mode;
+        if (mode == PSEUDO_UNPROTECTED && !supportsPseudoUnprotected(backend, hypervisor))
+            return PROTECTED_NORMAL;
+        if (mode.lendsGuestMemory() && !supportsProtected(backend, hypervisor))
+            return PROTECTED_NORMAL;
+        return mode;
+    }
+
+    /**
+     * KVM runs unprotected VMs only: its protected-VM firmware rejects the unsigned UEFI image,
+     * and without that firmware the guest's virtio devices have no memory the host can reach.
+     * The daemon starts such a VM unprotected. AVF is separate: Android launches those VMs itself.
+     */
+    public static boolean supportsProtected(VMBackend backend, VMHypervisor hypervisor) {
+        return backend == VMBackend.AVF || hypervisor != VMHypervisor.KVM;
+    }
+
+    /**
+     * The mode this VM starts with. A config without the key gets the daemon's launch default:
+     * protected without firmware on Gunyah, unprotected everywhere else.
+     */
+    @NonNull
+    public static ProtectedVM of(@NonNull DataItem item) {
+        var backend = Enums.optEnum(item, "backend", VMBackend.DEFAULT);
+        var configured = Enums.optEnum(item, "hypervisor", VMHypervisor.DEFAULT);
+        var hypervisor = VMHypervisor.resolveConfigured(backend, configured);
+        var stored = Enums.optEnum(item, KEY, launchDefault(backend, hypervisor));
+        return stored.lendsGuestMemory() && !supportsProtected(backend, hypervisor)
+            ? PROTECTED_NORMAL : stored;
+    }
+
+    @NonNull
+    static ProtectedVM launchDefault(VMBackend backend, VMHypervisor hypervisor) {
+        return backend != VMBackend.AVF && hypervisor == VMHypervisor.GUNYAH
+            ? PROTECTED_WITHOUT_FIRMWARE : PROTECTED_NORMAL;
     }
 
     /**
@@ -75,8 +107,11 @@ public enum ProtectedVM implements StringEnum {
      * bites.</p>
      */
     public static boolean lendsGuestMemory(@NonNull DataItem item) {
-        var mode = Enums.optEnum(item, KEY, PROTECTED_WITHOUT_FIRMWARE);
-        return mode == PROTECTED_PROTECTED || mode == PROTECTED_WITHOUT_FIRMWARE;
+        return of(item).lendsGuestMemory();
+    }
+
+    private boolean lendsGuestMemory() {
+        return this == PROTECTED_PROTECTED || this == PROTECTED_WITHOUT_FIRMWARE;
     }
 
     private final int value;

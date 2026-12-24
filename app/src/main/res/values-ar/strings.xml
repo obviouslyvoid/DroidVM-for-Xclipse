@@ -4,6 +4,8 @@
     <string name="app_name">DroidVM</string>
 
     <string name="start_app_desc">مدير للأجهزة الافتراضية (VMs) لنظام Android يدعم تقنيات Qualcomm Gunyah وMediaTek GenieZone وLinux KVM. يمكنك إنشاء وإدارة أجهزة افتراضية خفيفة بنظام Linux أو Windows مباشرة على جهازك.</string>
+    <string name="start_warranty_title">بدون أي ضمان</string>
+    <string name="start_warranty_body">يُقدَّم DroidVM بدون أي ضمان. قد يتسبب في تعطل هاتفك أو إعادة تشغيله، وقد تفقد بياناتك. انسخ بياناتك المهمة احتياطيًا أولاً. استخدامه على مسؤوليتك الخاصة.</string>
     <string name="start_faq_title">الأسئلة الشائعة</string>
 
     <string name="faq1_title">ما هي المحاكاة الافتراضية (Virtualization)؟</string>
@@ -217,7 +219,6 @@
     <string name="create_vm_debug">تتبع تصحيح الأخطاء (Debug trace)</string>
     <string name="create_vm_protected_vm">جهاز افتراضي محمي (Protected VM)</string>
     <string name="create_vm_swiotlb_hint">حجم SWIOTLB (للأجهزة الافتراضية المحمية)</string>
-    <string name="create_vm_sandbox">بيئة العزل (Sandbox)</string>
     <string name="create_vm_hugepages">صفحات الذاكرة الضخمة (Hugepages)</string>
     <string name="create_vm_pci_msi">مقاطعات PCI MSI (Gunyah)</string>
     <string name="create_vm_prepare_lend_mthp">إعداد إعارة الذاكرة عبر mTHP</string>
@@ -1451,8 +1452,6 @@
     <string name="log_helper_open_log">فتح السجل</string>
     <string name="log_helper_unsupported_gunyah_title">إصدار Gunyah غير مدعوم</string>
     <string name="log_helper_unsupported_gunyah_message">إصدار Gunyah على جهازك قديم للغاية (على سبيل المثال معالج Snapdragon 8 Gen 2). حاول تحديث النظام أو الترقية إلى جهاز أحدث.</string>
-    <string name="log_helper_unsupported_sandbox_title">بيئة العزل (Sandbox) غير مدعومة</string>
-    <string name="log_helper_unsupported_sandbox_message">بيئة العزل الخاصة بـ crosvm غير مدعومة على هذه المنصة. يُرجى تعطيل خيار Sandbox.</string>
 
     <string name="vm_export_pkg">تصدير كحزمة</string>
     <string name="vmpkg_export_title">تصدير الجهاز الافتراضي</string>

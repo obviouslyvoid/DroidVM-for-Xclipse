@@ -6,6 +6,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import cn.classfun.droidvm.lib.store.base.DataItem;
+
 public class ProtectedVMBackendTest {
     @Test
     public void pseudoUnprotectedRequiresCrosvmGunyah() {
@@ -36,5 +38,33 @@ public class ProtectedVMBackendTest {
             ProtectedVM.defaultFor(VMBackend.CROSVM, VMHypervisor.GUNYAH, true));
         assertEquals(ProtectedVM.PROTECTED_NORMAL,
             ProtectedVM.defaultFor(VMBackend.CROSVM, VMHypervisor.KVM, false));
+    }
+
+    @Test
+    public void kvmOffersOnlyUnprotected() {
+        for (var backend : new VMBackend[]{VMBackend.CROSVM, VMBackend.QEMU}) {
+            assertFalse(ProtectedVM.supportsProtected(backend, VMHypervisor.KVM));
+            for (var mode : ProtectedVM.values())
+                assertEquals(ProtectedVM.PROTECTED_NORMAL,
+                    ProtectedVM.resolveFor(mode, backend, VMHypervisor.KVM));
+        }
+        assertTrue(ProtectedVM.supportsProtected(VMBackend.AVF, VMHypervisor.KVM));
+        assertTrue(ProtectedVM.supportsProtected(VMBackend.CROSVM, VMHypervisor.GUNYAH));
+    }
+
+    @Test
+    public void missingModeFollowsTheDaemonLaunchDefault() {
+        var item = DataItem.newObject();
+        item.set("backend", "crosvm");
+        item.set("hypervisor", "kvm");
+        assertEquals(ProtectedVM.PROTECTED_NORMAL, ProtectedVM.of(item));
+        assertFalse(ProtectedVM.lendsGuestMemory(item));
+        item.set("protected_vm", "protected_protected");
+        assertEquals(ProtectedVM.PROTECTED_NORMAL, ProtectedVM.of(item));
+        item.remove("protected_vm");
+        item.set("hypervisor", "gunyah");
+        assertEquals(ProtectedVM.PROTECTED_WITHOUT_FIRMWARE, ProtectedVM.of(item));
+        item.set("protected_vm", "pseudo_unprotected");
+        assertEquals(ProtectedVM.PSEUDO_UNPROTECTED, ProtectedVM.of(item));
     }
 }

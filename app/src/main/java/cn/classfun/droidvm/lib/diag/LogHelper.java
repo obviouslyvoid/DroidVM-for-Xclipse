@@ -24,7 +24,6 @@ import cn.classfun.droidvm.lib.diag.handler.BadSM8650HostKernelHandler;
 import cn.classfun.droidvm.lib.diag.handler.HugePageFaultHandler;
 import cn.classfun.droidvm.lib.diag.handler.OsKernelWithoutRestrictPoolHandler;
 import cn.classfun.droidvm.lib.diag.handler.UnsupportedGunyahVersionHandler;
-import cn.classfun.droidvm.lib.diag.handler.UnsupportedSandboxHandler;
 import cn.classfun.droidvm.lib.store.base.RingBuffer;
 
 public final class LogHelper implements DaemonConnection.EventListener {
@@ -49,7 +48,6 @@ public final class LogHelper implements DaemonConnection.EventListener {
         new HugePageFaultHandler(),
         new OsKernelWithoutRestrictPoolHandler(),
         new UnsupportedGunyahVersionHandler(),
-        new UnsupportedSandboxHandler(),
     };
 
     @Override

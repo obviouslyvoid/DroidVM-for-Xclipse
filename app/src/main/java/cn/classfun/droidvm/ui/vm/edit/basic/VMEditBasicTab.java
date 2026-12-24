@@ -10,7 +10,6 @@ import static android.view.View.VISIBLE;
 import static java.lang.Integer.parseInt;
 import static cn.classfun.droidvm.lib.utils.FileUtils.checkFileName;
 import static cn.classfun.droidvm.lib.store.enums.Enums.optEnum;
-import static cn.classfun.droidvm.lib.store.vm.ProtectedVM.PROTECTED_WITHOUT_FIRMWARE;
 import static cn.classfun.droidvm.lib.utils.StringUtils.getEditText;
 
 import android.content.Intent;
@@ -66,7 +65,6 @@ public final class VMEditBasicTab extends VMEditBaseTab {
     private SwitchRowWidget swPmu;
     private SwitchRowWidget swRng;
     private SwitchRowWidget swSmt;
-    private SwitchRowWidget swSandbox;
     private SwitchRowWidget swHugepages;
     private SwitchRowWidget swPciMsi;
     private SwitchRowWidget swDebug;
@@ -116,7 +114,6 @@ public final class VMEditBasicTab extends VMEditBaseTab {
         swPmu = view.findViewById(R.id.sw_pmu);
         swRng = view.findViewById(R.id.sw_rng);
         swSmt = view.findViewById(R.id.sw_smt);
-        swSandbox = view.findViewById(R.id.sw_sandbox);
         swHugepages = view.findViewById(R.id.sw_hugepages);
         swPciMsi = view.findViewById(R.id.sw_pci_msi);
         swDebug = view.findViewById(R.id.sw_debug);
@@ -159,7 +156,6 @@ public final class VMEditBasicTab extends VMEditBaseTab {
         swPmu.setChecked(VMConfig.NEW_VM_DEFAULT_PMU);
         swRng.setChecked(VMConfig.NEW_VM_DEFAULT_RNG);
         swSmt.setChecked(VMConfig.NEW_VM_DEFAULT_SMT);
-        swSandbox.setChecked(false);
         swHugepages.setChecked(VMConfig.NEW_VM_DEFAULT_HUGEPAGES);
         swPciMsi.setChecked(VMConfig.NEW_VM_DEFAULT_PCI_MSI);
         swDebug.setChecked(false);
@@ -227,7 +223,6 @@ public final class VMEditBasicTab extends VMEditBaseTab {
         swPmu.setChecked(item.optBoolean("pmu", false));
         swRng.setChecked(item.optBoolean("rng", false));
         swSmt.setChecked(item.optBoolean("smt", false));
-        swSandbox.setChecked(item.optBoolean("sandbox", false));
         swHugepages.setChecked(item.optBoolean("hugepages", false));
         // A VM saved before the switch existed has no key: it gets MSI, as the daemon reads it.
         swPciMsi.setChecked(item.optBoolean("pci_msi", true));
@@ -252,8 +247,7 @@ public final class VMEditBasicTab extends VMEditBaseTab {
             ? hypervisor : VMHypervisor.defaultForNewVm(backend));
         updateProtectedModes();
         chooseProtectedVm.setSelectedItem(ProtectedVM.resolveFor(
-            optEnum(item, "protected_vm", PROTECTED_WITHOUT_FIRMWARE), backend,
-            chooseHypervisor.getSelectedItem()));
+            ProtectedVM.of(item), backend, chooseHypervisor.getSelectedItem()));
         var extraOpts = item.opt("extra_options", null);
         if (extraOpts != null && extraOpts.is(DataItem.Type.ARRAY)) {
             var sb = new StringBuilder();
@@ -313,7 +307,11 @@ public final class VMEditBasicTab extends VMEditBaseTab {
             chooseProtectedVm.setDisabledItems(parent.getString(R.string.create_vm_pseudo_gunyah_only),
                 ProtectedVM.PSEUDO_UNPROTECTED);
         }
-        chooseProtectedVm.setSelectedItem(ProtectedVM.resolveFor(selected, backend, hypervisor));
+        // Resolved: a stored AUTO must hide the row on a KVM phone as well.
+        VMHypervisor resolved = VMHypervisor.resolveConfigured(backend, hypervisor);
+        chooseProtectedVm.setSelectedItem(ProtectedVM.resolveFor(selected, backend, resolved));
+        // With nothing but Unprotected to choose from, there is no choice to show.
+        chooseProtectedVm.setVisibility(ProtectedVM.supportsProtected(backend, resolved) ? VISIBLE : GONE);
         updateProtectedVisibility();
     }
 
@@ -579,7 +577,6 @@ public final class VMEditBasicTab extends VMEditBaseTab {
         item.set("pmu", swPmu.isChecked());
         item.set("rng", swRng.isChecked());
         item.set("smt", swSmt.isChecked());
-        item.set("sandbox", swSandbox.isChecked());
         item.set("hugepages", swHugepages.isChecked());
         item.set("pci_msi", swPciMsi.isChecked());
         VirtioTransport transport = chooseVirtioTransport.getSelectedItem();

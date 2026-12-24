@@ -4,6 +4,8 @@
     <string name="app_name">DroidVM for Xclipse</string>
 
     <string name="start_app_desc">A virtual machine manager for Android with support for Qualcomm Gunyah, MediaTek GenieZone, and Linux KVM. Create and manage lightweight Linux or Windows VMs directly on your device.</string>
+    <string name="start_warranty_title">No warranty</string>
+    <string name="start_warranty_body">DroidVM comes with no warranty. It can crash or restart your phone, and you may lose data. Back up anything important first. Use it at your own risk.</string>
     <string name="start_faq_title">Frequently Asked Questions</string>
 
     <string name="faq1_title">What is virtualization?</string>
@@ -218,7 +220,6 @@
     <string name="create_vm_debug">Debug trace</string>
     <string name="create_vm_protected_vm">Protected VM</string>
     <string name="create_vm_swiotlb_hint">SWIOTLB Size (Protected VM)</string>
-    <string name="create_vm_sandbox">Sandbox</string>
     <string name="create_vm_hugepages">Hugepages</string>
     <string name="create_vm_pci_msi">PCI MSI interrupts (Gunyah)</string>
     <string name="create_vm_prepare_lend_mthp">Prepare Lend mTHP</string>
@@ -1447,8 +1448,6 @@
     <string name="log_helper_open_log">Open log</string>
     <string name="log_helper_unsupported_gunyah_title">Unsupported Gunyah version</string>
     <string name="log_helper_unsupported_gunyah_message">The Gunyah version on your device is too old (for example, Snapdragon 8 Gen 2). Try updating the system or switching to a newer device.</string>
-    <string name="log_helper_unsupported_sandbox_title">Sandbox is not supported</string>
-    <string name="log_helper_unsupported_sandbox_message">crosvm\'s sandbox is not available on this platform. Please disable sandbox.</string>
 
     <string name="vm_export_pkg">Export as package</string>
     <string name="vmpkg_export_title">Export VM</string>

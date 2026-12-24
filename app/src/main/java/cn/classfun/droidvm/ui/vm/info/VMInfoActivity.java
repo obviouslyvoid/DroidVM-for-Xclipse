@@ -7,7 +7,6 @@ import static cn.classfun.droidvm.lib.utils.StringUtils.fmt;
 import static android.widget.Toast.LENGTH_LONG;
 import static android.widget.Toast.LENGTH_SHORT;
 import static cn.classfun.droidvm.lib.store.enums.Enums.applyText;
-import static cn.classfun.droidvm.lib.store.enums.Enums.optEnum;
 import static cn.classfun.droidvm.lib.utils.StringUtils.basename;
 import static cn.classfun.droidvm.lib.utils.ThreadUtils.runOnPool;
 import static cn.classfun.droidvm.ui.vm.VMActions.sendCommand;
@@ -281,7 +280,7 @@ public final class VMInfoActivity extends AppCompatActivity implements Foregroun
         rowCpu.setValue(getString(R.string.vm_info_cpu_value, item.optLong("cpu_count", 0)));
         rowMemory.setValue(getString(R.string.vm_info_memory_value, item.optLong("memory_mb", 0)));
         rowKernel.setValue(bootSummary());
-        var protectedVm = optEnum(item, "protected_vm", ProtectedVM.PROTECTED_WITHOUT_FIRMWARE);
+        var protectedVm = ProtectedVM.of(item);
         rowProtected.setValue(protectedVm.getDisplayString(this));
         var disks = item.opt("disks", DataItem.newArray());
         int diskCount = disks.size();
@@ -294,7 +293,6 @@ public final class VMInfoActivity extends AppCompatActivity implements Foregroun
         }
         var opts = new ArrayList<String>();
         if (item.optBoolean("balloon", false)) opts.add("Balloon");
-        if (item.optBoolean("sandbox", false)) opts.add("Sandbox");
         rowOptions.setValue(opts.isEmpty() ? "-" : String.join(", ", opts));
         var df = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
         rowCreated.setValue(df.format(new Date(item.optLong("created_at", 0))));

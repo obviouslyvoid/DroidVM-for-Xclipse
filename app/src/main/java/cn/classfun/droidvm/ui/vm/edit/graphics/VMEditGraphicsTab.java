@@ -706,7 +706,7 @@ public final class VMEditGraphicsTab extends VMEditBaseTab {
         } catch (Exception ignored) {
         }
         if (pvm == null && loadedConfig != null)
-            pvm = optEnum(loadedConfig.item, "protected_vm", ProtectedVM.PROTECTED_WITHOUT_FIRMWARE);
+            pvm = ProtectedVM.of(loadedConfig.item);
         return pvm == null ? ProtectedVM.PROTECTED_WITHOUT_FIRMWARE : pvm;
     }
 

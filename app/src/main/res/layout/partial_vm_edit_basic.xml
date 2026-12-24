@@ -140,13 +140,6 @@
                 app:ti_precision="1MiB" />
 
             <cn.classfun.droidvm.ui.widgets.row.SwitchRowWidget
-                android:id="@+id/sw_sandbox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:icon="@drawable/ic_package"
-                android:text="@string/create_vm_sandbox" />
-
-            <cn.classfun.droidvm.ui.widgets.row.SwitchRowWidget
                 android:id="@+id/sw_hugepages"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
