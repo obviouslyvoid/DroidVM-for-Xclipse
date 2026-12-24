@@ -94,6 +94,21 @@
         </LinearLayout>
 
         <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/sw_nic_wifi_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/edit_vm_net_wifi_card"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="@string/edit_vm_net_wifi_card_desc"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="12sp" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/sw_nic_mac_security"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

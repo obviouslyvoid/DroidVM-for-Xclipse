@@ -64,7 +64,7 @@
 
     <string name="setup_network_title">建立網路</string>
     <string name="setup_network_desc">虛擬機器必須接上網路才會有連線。請先選一種建立起來；之後可以在「網路」分頁新增或修改。</string>
-    <string name="setup_network_opt_wifi">Wi-Fi 偽橋接</string>
+    <string name="setup_network_opt_wifi">有線網路（使用手機的 Wi-Fi）</string>
     <string name="setup_network_opt_linux">Linux 網橋（IPv4 NAT + DHCP）</string>
     <string name="setup_network_opt_gvisor">gVisor 網橋（IPv4 + IPv6 NAT + DHCP）</string>
     <string name="setup_network_info_wifi">名稱：%1$s\n上行：Wi-Fi，第二層偽橋接\n位址：由 Wi-Fi 路由器指派\nNAT：不使用\nDHCP：由路由器提供</string>
@@ -368,6 +368,8 @@
     <string name="edit_vm_net_delete">移除網路</string>
     <string name="edit_vm_net_mac_hint">MAC 地址（可選）</string>
     <string name="edit_vm_net_mac_random">隨機</string>
+    <string name="edit_vm_net_wifi_card">Wi-Fi 網路卡</string>
+    <string name="edit_vm_net_wifi_card_desc">客體會取得一張真正的 Wi-Fi 網路卡：可在自己的網路設定中列出並加入附近的網路。手機只有一個無線電模組，因此會切換到客體加入的網路，並在虛擬機停止後恢復原本的網路。手機上已儲存的網路不會被變更。客體需要 brcmfmac 驅動程式，常見的 Linux 發行版皆已內含。目前尚無法加入企業或校園網路（802.1X）。關閉時：客體使用共用手機連線的有線網路卡，適用於所有客體。每部虛擬機限一張 Wi-Fi 網路卡；MAC 過濾對其不適用。</string>
     <string name="edit_vm_net_mac_security">源 MAC 過濾</string>
     <string name="edit_vm_net_isolated">埠隔離</string>
     <string name="edit_vm_net_vlan">VLAN ID</string>

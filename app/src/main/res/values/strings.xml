@@ -67,7 +67,7 @@
 
     <string name="setup_network_title">Create a Network</string>
     <string name="setup_network_desc">A VM has no connectivity until a network is attached to it. Pick one to create now; you can add or change networks later in the Networks tab.</string>
-    <string name="setup_network_opt_wifi">Wi-Fi pseudo-bridge</string>
+    <string name="setup_network_opt_wifi">Wired network (uses the phone\'s Wi-Fi)</string>
     <string name="setup_network_opt_linux">Linux bridge (IPv4 NAT + DHCP)</string>
     <string name="setup_network_opt_gvisor">gVisor bridge (IPv4 + IPv6 NAT + DHCP)</string>
     <string name="setup_network_info_wifi">Name: %1$s\nUplink: Wi-Fi, layer 2 pseudo-bridge\nAddresses: from your Wi-Fi router\nNAT: not used\nDHCP: served by your router</string>
@@ -374,6 +374,8 @@
     <string name="edit_vm_net_delete">Remove network</string>
     <string name="edit_vm_net_mac_hint">MAC address (optional)</string>
     <string name="edit_vm_net_mac_random">Random</string>
+    <string name="edit_vm_net_wifi_card">Wi-Fi card</string>
+    <string name="edit_vm_net_wifi_card_desc">The guest gets a real Wi-Fi card: it lists nearby networks and joins them with its own network settings. The phone has one radio, so it moves to the network the guest joins and returns to its own when the VM stops. Networks saved on the phone are never changed. Needs a guest with the brcmfmac driver, which common Linux distributions include. Work and school networks (802.1X) cannot be joined yet. Off: the guest gets a wired card that shares the phone\'s connection, which works with every guest. One Wi-Fi card per VM; MAC filtering does not apply to it.</string>
     <string name="edit_vm_net_mac_security">MAC filtering</string>
     <string name="edit_vm_net_isolated">Isolated</string>
     <string name="edit_vm_net_vlan">VLAN ID</string>

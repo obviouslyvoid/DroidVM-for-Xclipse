@@ -23,6 +23,7 @@ public final class VMNetEditViewHolder extends RecyclerView.ViewHolder {
     final ImageButton btnDelete;
     final TextInputEditText etMac;
     final ImageButton btnMacRandom;
+    final MaterialSwitch swWifiCard;
     final MaterialSwitch swMacSecurity;
     final MaterialSwitch swIsolated;
     final MaterialSwitch swVlan;
@@ -51,6 +52,7 @@ public final class VMNetEditViewHolder extends RecyclerView.ViewHolder {
         btnDelete = itemView.findViewById(R.id.btn_net_delete);
         etMac = itemView.findViewById(R.id.et_net_mac);
         btnMacRandom = itemView.findViewById(R.id.btn_net_mac_random);
+        swWifiCard = itemView.findViewById(R.id.sw_nic_wifi_card);
         swMacSecurity = itemView.findViewById(R.id.sw_nic_mac_security);
         swIsolated = itemView.findViewById(R.id.sw_nic_isolated);
         swVlan = itemView.findViewById(R.id.sw_nic_vlan);

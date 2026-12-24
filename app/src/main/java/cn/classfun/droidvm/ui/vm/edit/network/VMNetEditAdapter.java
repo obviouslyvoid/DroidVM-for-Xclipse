@@ -97,11 +97,33 @@ public final class VMNetEditAdapter extends CardItemAdapter<VMNetEditViewHolder>
             holder.etMac.setText(randomMac);
             items.get(pos).set("mac_address", randomMac);
         });
+        bindWifiCard(holder, nic);
         bindSwitch(holder, holder.swMacSecurity, "mac_security",
             nic.isMacSecurity());
         bindSwitch(holder, holder.swIsolated, "isolated", nic.isIsolated());
         bindVlan(holder, nic);
         bindLeases(holder, nic);
+    }
+
+    /** crosvm emulates one Wi-Fi card per VM, so choosing it here makes the other cards wired. */
+    private void bindWifiCard(@NonNull VMNetEditViewHolder holder, @NonNull VMNicConfig nic) {
+        holder.swWifiCard.setOnCheckedChangeListener(null);
+        holder.swWifiCard.setChecked(nic.isWifiCard());
+        holder.swMacSecurity.setEnabled(!nic.isWifiCard());
+        holder.swWifiCard.setOnCheckedChangeListener((b, checked) -> {
+            int pos = holder.getBindingAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION) return;
+            new VMNicConfig(items.get(pos)).setWifiCard(checked);
+            holder.swMacSecurity.setEnabled(!checked);
+            if (!checked) return;
+            for (int i = 0; i < items.size(); i++) {
+                var other = new VMNicConfig(items.get(i));
+                if (i == pos || !other.isWifiCard()) continue;
+                other.setWifiCard(false);
+                int changed = i;
+                holder.itemView.post(() -> notifyItemChanged(changed));
+            }
+        });
     }
 
     private void bindSwitch(

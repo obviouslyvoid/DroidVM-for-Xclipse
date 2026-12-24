@@ -65,7 +65,7 @@
 
     <string name="setup_network_title">إنشاء شبكة</string>
     <string name="setup_network_desc">لا يحتوي الجهاز الافتراضي على اتصال بالإنترنت حتى يتم ربطه بشبكة. اختر نوع شبكة لإنشائها الآن؛ يمكنك إضافة الشبكات أو تغييرها لاحقًا عبر تبويب "الشبكات".</string>
-    <string name="setup_network_opt_wifi">جسر شبكة Wi-Fi شبه كامل (Wi-Fi pseudo-bridge)</string>
+    <string name="setup_network_opt_wifi">شبكة سلكية (تستخدم Wi-Fi الهاتف)</string>
     <string name="setup_network_opt_linux">جسر Linux الافتراضي (Linux bridge بميزات IPv4 NAT + DHCP)</string>
     <string name="setup_network_opt_gvisor">جسر gVisor الافتراضي (IPv4 + IPv6 NAT + DHCP)</string>
     <string name="setup_network_info_wifi">الاسم: %1$s\nالرابط الصاعد (Uplink): شبكة Wi-Fi، جسر شبه كامل في الطبقة 2 (Layer 2)\nالعناوين: مستخرجة من جهاز توجيه Wi-Fi (الراوتر)\nتقنية NAT: غير مستخدمة\nخادم DHCP: يُدار عبر جهاز التوجيه الخاص بك</string>
@@ -373,6 +373,8 @@
     <string name="edit_vm_net_delete">إزالة الشبكة</string>
     <string name="edit_vm_net_mac_hint">عنوان MAC (اختياري)</string>
     <string name="edit_vm_net_mac_random">عشوائي</string>
+    <string name="edit_vm_net_wifi_card">بطاقة Wi-Fi</string>
+    <string name="edit_vm_net_wifi_card_desc">يحصل النظام الضيف على بطاقة Wi-Fi حقيقية: يعرض الشبكات القريبة ويتصل بها من إعدادات الشبكة الخاصة به. للهاتف وحدة راديو واحدة، لذا ينتقل إلى الشبكة التي يتصل بها الضيف ويعود إلى شبكته عند إيقاف الجهاز الافتراضي. لا يتم أبدًا تغيير الشبكات المحفوظة على الهاتف. يتطلب ضيفًا يتضمن برنامج التشغيل brcmfmac، وهو موجود في توزيعات Linux الشائعة. لا يمكن حتى الآن الاتصال بشبكات العمل والدراسة (802.1X). عند الإيقاف: يحصل الضيف على بطاقة سلكية تشارك اتصال الهاتف، وتعمل مع جميع الأنظمة. بطاقة Wi-Fi واحدة لكل جهاز افتراضي، ولا تنطبق عليها تصفية عناوين MAC.</string>
     <string name="edit_vm_net_mac_security">تصفية عناوين MAC</string>
     <string name="edit_vm_net_isolated">معزولة</string>
     <string name="edit_vm_net_vlan">معرّف شبكة VLAN</string>

@@ -52,6 +52,15 @@ public final class VMNicConfig {
         return mac == null || mac.isEmpty() ? null : mac;
     }
 
+    /** Whether the guest gets a Wi-Fi card, and lists and joins networks itself. */
+    public boolean isWifiCard() {
+        return item.optString("card", "wired").equalsIgnoreCase("wifi");
+    }
+
+    public void setWifiCard(boolean wifi) {
+        item.set("card", wifi ? "wifi" : "wired");
+    }
+
     public boolean isMacSecurity() {
         return item.optBoolean("mac_security", false);
     }
