@@ -101,7 +101,7 @@
 
             <!-- Adding an endpoint and the two card-wide settings: one row, because none of the
                  three belongs to any endpoint above. -->
-            <LinearLayout
+            <cn.classfun.droidvm.ui.widgets.row.ShrinkToFitRow
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -135,7 +135,7 @@
                     android:title="@string/edit_vm_sound_underrun"
                     app:pb_mode="dialog" />
 
-            </LinearLayout>
+            </cn.classfun.droidvm.ui.widgets.row.ShrinkToFitRow>
 
         </LinearLayout>
 
@@ -156,7 +156,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="56dp"
+                    android:layout_width="76sp"
                     android:layout_height="wrap_content"
                     android:text="@string/edit_vm_peripheral_host_output"
                     android:textSize="12sp" />
@@ -181,7 +181,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="56dp"
+                    android:layout_width="76sp"
                     android:layout_height="wrap_content"
                     android:text="@string/edit_vm_peripheral_host_input"
                     android:textSize="12sp" />
@@ -213,7 +213,7 @@
             tools:visibility="visible">
 
             <TextView
-                android:layout_width="56dp"
+                android:layout_width="76sp"
                 android:layout_height="wrap_content"
                 android:text="@string/edit_vm_peripheral_host_camera"
                 android:textSize="12sp" />

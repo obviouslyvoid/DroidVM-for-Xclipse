@@ -20,7 +20,7 @@
 
     <TextView
         android:id="@+id/tv_endpoint_mode"
-        android:layout_width="56dp"
+        android:layout_width="76sp"
         android:layout_height="wrap_content"
         android:textSize="12sp"
         tools:text="@string/edit_vm_sound_mode_speaker" />
