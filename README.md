@@ -26,22 +26,20 @@ Tested on the Samsung Galaxy S25 FE (`SM-S731B`, Exynos 2400, Xclipse 940, kerne
 
 | Feature | Status | Notes |
 |---|---|---|
-| UEFI aarch64 Linux boot (KVM on a pKVM host) | Working | Fedora 45 boots and installs from its stock ISO. Other distros are untested. Live ISOs are very slow in a VM with little RAM: install, then remove the ISO and boot from disk. |
-| 3D graphics: Vulkan (Venus) | Working | OpenGL apps can run on it through Mesa Zink. Not benchmarked. See [Architecture](docs/architecture.md). |
-| 3D graphics: OpenGL (`virgl2`) | Untested | Select `OpenGL` in the VM's graphics settings. Rendered by virglrenderer on Android's EGL/OpenGL ES driver. |
-| Host Vulkan driver: bundled RADV-Xclipse | Working | Default. |
-| Host Vulkan driver: system or custom `.zip`/`.so` | Untested | Selected per VM. |
-| Serial console | Working | Inherited from upstream DroidVM. |
-| Native display, VNC, WebRTC | Untested | Inherited from upstream DroidVM. |
-| Direct KMS scanout | Working | The VM takes over the panel with zero-copy scanout on `exynos-drm`. Can shut down One UI to free RAM. Holding both volume buttons for 5 s force-stops the VM and returns to Android; shut down from inside the VM when possible to avoid data loss. |
-| Direct KMS screen blanking | Working | A short press of the power button turns the panel off or on. |
-| Audio playback (`virtio-snd`) | Working | Also works while One UI is shut down. |
-| Microphone | Untested | Turned off while One UI is shut down, because AAudio capture blocks without `system_server`. |
-| Networking over Wi-Fi (`br-wifi`) | Working | Add a `br-wifi` NIC in the VM's settings; the guest sees a wired connection. While One UI is shut down, DroidVM keeps the phone on the Wi-Fi network it was using. If that network drops, the VM keeps running offline and DroidVM reconnects. |
-| ADB / Shizuku mode (no root) | Partial | KVM and Direct KMS need root and are unavailable. AVF and QEMU are untested on Exynos. |
-| crosvm sandbox | Not supported | Always off. Device emulation isn't isolated from the host, so don't run untrusted guests. |
-| Protected VMs | Not supported | VMs on KVM always run unprotected. |
-| Windows guests, QEMU, VPU (`virtio-media`) | Untested | Inherited from upstream DroidVM. |
+| Booting aarch64 Linux through UEFI | Working | Fedora 45 boots from its stock ISO, installs to a virtual disk and runs with its own kernel. Other distributions should boot the same way but have not been tested. A live ISO keeps its changes in RAM, so it is very slow in a small VM; an installed system does not have this problem. |
+| 3D graphics: Vulkan (Venus) | Working | The guest's Vulkan calls are passed to the phone's GPU, and OpenGL applications run on top of Vulkan through Mesa's Zink driver. Performance has not been measured. The design is described in [Architecture](docs/architecture.md). |
+| 3D graphics: OpenGL (`virgl2`) | Untested | An alternative to Vulkan mode in which virglrenderer translates the guest's OpenGL to Android's own OpenGL ES driver. It is selected in the VM's graphics settings. |
+| Host Vulkan driver | Working | The bundled RADV build for Xclipse is the default. Each VM can use the system's Vulkan driver or a custom `.zip`/`.so` instead, but neither has been tested. |
+| Direct KMS display | Working | The VM draws directly to the phone's screen without copying frames through Android. One UI can be shut down while the VM runs, which frees a large part of the RAM, and it starts again when the VM stops. A short press of the power button turns the screen off and on. Holding both volume buttons for 5 seconds force-stops the VM, which can lose unsaved data, so it is meant for a guest that no longer responds. |
+| Display in the app, VNC and WebRTC | Untested | Inherited from upstream DroidVM and not yet checked on Xclipse. |
+| Serial console | Working | Gives access to the guest's text console from the app, including boot messages. |
+| Audio playback (`virtio-snd`) | Working | Plays through the phone's current audio output, and continues to work while One UI is shut down. |
+| Microphone | Untested | Disabled while One UI is shut down, because Android's audio capture stops responding without its system services. |
+| Wired network over the phone's Wi-Fi (`br-wifi`) | Working | The guest sees an Ethernet connection that shares the phone's Wi-Fi. While One UI is shut down, DroidVM keeps the phone connected by itself. If the network drops, the VM keeps running offline while DroidVM reconnects. |
+| Wi-Fi card | Working | The guest gets its own Wi-Fi adapter and can scan for networks and join them from its normal settings. It uses the phone's radio, so the phone and the guest are always on the same network. Enterprise (802.1X) networks are not supported. |
+| ADB / Shizuku mode (without root) | Partial | KVM and Direct KMS need root, so they are not available in this mode. The remaining backends, AVF and QEMU, have not been tested on Exynos. |
+| Isolation of the VM from Android | Not supported | crosvm's sandbox is always off and VMs on KVM run unprotected. A guest that exploits a bug in the emulated hardware could gain root access to the phone, so untrusted systems should not be run. |
+| Windows guests, QEMU and hardware video (`virtio-media`) | Untested | Inherited from upstream DroidVM and not yet checked on Xclipse. |
 
 ## Requirements
 

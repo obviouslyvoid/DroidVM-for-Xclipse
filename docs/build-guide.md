@@ -38,7 +38,7 @@ OBJCOPY=$(ls prebuilts/clang/host/linux-x86/clang-*/bin/llvm-objcopy | head -1)
 # and "com.android.virt" to its apex_available list.
 
 source build/envsetup.sh
-lunch aosp_arm64-trunk_staging-eng
+lunch aosp_arm64 trunk_staging eng
 ALLOW_MISSING_DEPENDENCIES=true TARGET_BUILD_UNBUNDLED=true m crosvm_device_only -j4
 ```
 
