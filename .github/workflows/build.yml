@@ -73,14 +73,16 @@ jobs:
           echo "$APP_SIGN_KEY_JKS" | base64 -d > /tmp/keystore.jks
           UNSIGNED=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
           ALIGNED="${UNSIGNED%.apk}-aligned.apk"
+          SIGNED="$(dirname "$UNSIGNED")/app-release.apk"
           "${BUILD_TOOLS}/zipalign" -f -v 4 "$UNSIGNED" "$ALIGNED"
           "${BUILD_TOOLS}/apksigner" sign \
             --ks /tmp/keystore.jks \
             --ks-pass "pass:${APP_SIGN_KEY_PASS}" \
             --key-pass "pass:${APP_SIGN_KEY_PASS}" \
-            --out "$UNSIGNED" \
+            --out "$SIGNED" \
             "$ALIGNED"
-          rm -f "$ALIGNED" /tmp/keystore.jks
+          "${BUILD_TOOLS}/apksigner" verify "$SIGNED"
+          rm -f "$ALIGNED" "$UNSIGNED" /tmp/keystore.jks
 
       - name: Get version name
         id: version
