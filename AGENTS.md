@@ -16,7 +16,7 @@ Breaking these can hard-reset the phone. Read [docs/safety.md](docs/safety.md) b
 - Never import `udmabuf` into `sgpu` (`card0`/`renderD128`). Only `exynos-drm` (`card1`) may use it.
 - Never SIGKILL `crosvm`. Use `crosvm stop` or SIGTERM.
 - Never stop the Android framework without feeding `/dev/watchdog1`.
-- Leave about 1.8 GiB of host RAM free on 8 GiB devices.
+- Do not overcommit host RAM: 3 GiB of guest RAM is the tested size on 8 GiB devices, and the minimum free host RAM has not been measured (`docs/safety.md`).
 
 ## Checks
 

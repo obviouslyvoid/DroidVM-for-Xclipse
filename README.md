@@ -49,7 +49,7 @@ Tested on the Samsung Galaxy S25 FE (`SM-S731B`, Exynos 2400, Xclipse 940, kerne
 - Root access, for `/dev/kvm` and Direct KMS:
   - Unlocked bootloader: KernelSU, Magisk or APatch
   - Locked bootloader (Samsung devices that shipped with One UI 8.0 or newer): an exploit such as [Time My Galaxy](https://github.com/MocLG/Time-My-Galaxy) may work
-- On 8 GiB devices, about 1.8 GiB of host RAM left free when sizing the VM
+- On 8 GB phones, a VM with 3 GB of memory has been tested. Giving a VM much more can freeze or restart the phone
 
 ## Related Repositories
 

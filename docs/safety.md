@@ -21,7 +21,7 @@ Breaking these rules can crash or freeze the phone, or cause root to be lost.
 
 - Under pKVM, guest RAM pages are non-reclaimable by the host kernel.
 - Running out of host RAM while a VM is active can trigger prolonged allocation stalls and a hardware watchdog reset instead of a clean OOM kill.
-- Leave at least ~1.8 GiB of free host RAM on 8 GiB devices when sizing guest RAM (`--mem`) and the static PCI BAR (`pci-bar-size`).
+- Guest RAM (`--mem`) and the static PCI BAR (`pci-bar-size`) both come out of host RAM. The tested setup on an 8 GiB device is `--mem 3072` with a 512 MiB BAR, which leaves about 1.3-1.7 GiB in `MemAvailable` while the VM runs. How low it can safely go has not been measured.
 - Do not protect `crosvm` from lmkd (`oom_score_adj=-1000`) while One UI is running: lmkd then kills the home screen every few seconds until the VM stops. DroidVM only does it while Direct KMS has the Android UI suspended. If it happens, stop the VM over adb (section 2).
 
 ## 4. Display node mapping
