@@ -1066,6 +1066,7 @@
     <string name="vm_info_suspend">تعليق</string>
     <string name="vm_info_resume">استئناف</string>
     <string name="vm_info_powerbtn">زر الطاقة</string>
+    <string name="vm_info_powerbtn_pressed">تم ضغط زر الطاقة. إذا كانت شاشة الجهاز الافتراضي مطفأة فقد يكون هذا قد شغّلها فقط: اضغط مرة أخرى لإيقاف التشغيل.</string>
     <string name="vm_info_sleepbtn">زر السكون</string>
 
     <string name="settings_category_daemon">خدمة الخلفية (Daemon)</string>
@@ -2662,7 +2663,7 @@
     <string name="windows_cbs_state_absent">غير مثبّت</string>
     <string name="windows_cbs_state_disable_pending">بانتظار التعطيل</string>
     <string name="windows_cbs_state_disabled">معطّل</string>
-    <string name="windows_cbs_state_disabled_removed">معطّل (أُزيلت الحمولة)</string>
+    <string name="windows_cbs_state_disabled_removed">معطّل، وأُزيلت ملفاته</string>
     <string name="windows_cbs_state_enable_pending">بانتظار التفعيل</string>
     <string name="windows_cbs_state_enabled">مفعّل</string>
     <string name="windows_cbs_state_install_pending">بانتظار التثبيت</string>
@@ -2859,6 +2860,7 @@
     <string name="windows_op_phase_fetch">جارٍ تنزيل حزم UUP…</string>
     <string name="windows_op_phase_apply_windows">جارٍ نشر صورة Windows…</string>
     <string name="windows_op_phase_convert_disk">جارٍ تحويل تنسيق القرص…</string>
+    <string name="windows_op_phase_set_tweaks">جارٍ تطبيق إعدادات Windows…</string>
     <string name="windows_op_phase_set_unattend">جارٍ تطبيق الإعداد التلقائي…</string>
     <string name="windows_op_phase_add_driver">جارٍ تثبيت برامج التشغيل…</string>
     <string name="windows_op_phase_add_builtin_drivers">جارٍ حقن تعريفات DroidVM المدمجة…</string>

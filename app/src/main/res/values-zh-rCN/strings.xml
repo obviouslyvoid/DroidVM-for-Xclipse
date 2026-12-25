@@ -1022,6 +1022,7 @@
     <string name="vm_info_suspend">挂起</string>
     <string name="vm_info_resume">恢复</string>
     <string name="vm_info_powerbtn">电源</string>
+    <string name="vm_info_powerbtn_pressed">已按下电源键。如果虚拟机的屏幕原本是关的，这次可能只会唤醒屏幕，再按一次才会关机。</string>
     <string name="vm_info_sleepbtn">睡眠</string>
 
     <string name="settings_category_daemon">守护进程服务</string>
@@ -2598,7 +2599,7 @@
     <string name="windows_cbs_state_absent">未安装</string>
     <string name="windows_cbs_state_disable_pending">待禁用</string>
     <string name="windows_cbs_state_disabled">已禁用</string>
-    <string name="windows_cbs_state_disabled_removed">已禁用（已移除负载）</string>
+    <string name="windows_cbs_state_disabled_removed">已禁用，安装文件已移除</string>
     <string name="windows_cbs_state_enable_pending">待启用</string>
     <string name="windows_cbs_state_enabled">已启用</string>
     <string name="windows_cbs_state_install_pending">待安装</string>
@@ -2795,6 +2796,7 @@
     <string name="windows_op_phase_fetch">正在下载 UUP 安装包…</string>
     <string name="windows_op_phase_apply_windows">正在部署 Windows 映像…</string>
     <string name="windows_op_phase_convert_disk">正在转换磁盘镜像格式…</string>
+    <string name="windows_op_phase_set_tweaks">正在应用 Windows 设置…</string>
     <string name="windows_op_phase_set_unattend">正在写入无人值守配置…</string>
     <string name="windows_op_phase_add_driver">正在注入预装驱动…</string>
     <string name="windows_op_phase_add_builtin_drivers">正在注入内置 DroidVM 驱动…</string>
