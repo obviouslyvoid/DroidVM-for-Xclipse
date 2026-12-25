@@ -19,6 +19,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.GeneralSecurityException;
 import java.util.ArrayList;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -79,6 +80,8 @@ public final class DiskDownloadManager {
         final String name;
         /** Activity that started this download, reopened when its notification is tapped. */
         final String sourceActivity;
+        /** Published SHA-256 of the file, or empty when the source publishes none. */
+        final String sha256;
         final AtomicBoolean cancelled = new AtomicBoolean(false);
         volatile int state = STATE_CONNECTING;
         volatile long downloaded = 0;
@@ -89,13 +92,14 @@ public final class DiskDownloadManager {
         volatile HttpURLConnection activeConn;
 
         Download(long id, String url, String userAgent, String folder, String name,
-                 String sourceActivity) {
+                 String sourceActivity, String sha256) {
             this.id = id;
             this.url = url;
             this.userAgent = userAgent;
             this.folder = folder;
             this.name = name;
             this.sourceActivity = sourceActivity;
+            this.sha256 = sha256;
         }
     }
 
@@ -142,9 +146,23 @@ public final class DiskDownloadManager {
         @NonNull String name,
         @NonNull Class<?> sourceActivity
     ) {
+        return enqueue(context, url, userAgent, folder, name, sourceActivity, null);
+    }
+
+    /** As above; a file that does not match {@code sha256} is deleted and the download fails. */
+    public static long enqueue(
+        @NonNull Context context,
+        @NonNull String url,
+        @NonNull String userAgent,
+        @NonNull String folder,
+        @NonNull String name,
+        @NonNull Class<?> sourceActivity,
+        @Nullable String sha256
+    ) {
         purgeFinishedAndDuplicates(folder, name);
         long id = NEXT_ID.getAndIncrement();
-        JOBS.put(id, new Download(id, url, userAgent, folder, name, sourceActivity.getName()));
+        JOBS.put(id, new Download(id, url, userAgent, folder, name, sourceActivity.getName(),
+            sha256 == null ? "" : sha256));
         Log.i(TAG, fmt("Queued download #%d -> %s/%s", id, folder, name));
         return id;
     }
@@ -280,6 +298,11 @@ public final class DiskDownloadManager {
                 }
                 try {
                     downloadOnce(d, part);
+                    // Before the file takes its final name, so a bad one never replaces an
+                    // existing disk. Not an IOException, which would only be retried.
+                    if (!FileChecksum.matches(part, d.sha256, () -> checkCancelled(d)))
+                        throw new GeneralSecurityException(
+                            ctx.getString(R.string.download_checksum_mismatch));
                     finishSuccess(ctx, d, part, dest);
                     return;
                 } catch (CancelledException e) {
@@ -304,6 +327,10 @@ public final class DiskDownloadManager {
             Log.e(TAG, fmt("Download #%d failed", id), e);
             fail(d, part, e.getMessage() != null ? e.getMessage() : "Unknown error");
         }
+    }
+
+    private static void checkCancelled(Download d) throws CancelledException {
+        if (d.cancelled.get()) throw new CancelledException();
     }
 
     private static void downloadOnce(Download d, File part) throws IOException {

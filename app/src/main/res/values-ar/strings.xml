@@ -1045,6 +1045,7 @@
     <string name="download_connecting">جارٍ الاتصال\u2026</string>
     <string name="download_finished">اكتمل التنزيل</string>
     <string name="download_failed">فشل: %1$s</string>
+    <string name="download_checksum_mismatch">لا يطابق الملف الذي تم تنزيله المجموع الاختباري المنشور، لذلك حُذف. أعد المحاولة أو اختر مصدر تنزيل آخر.</string>
     <string name="download_cancelled">تم الإلغاء</string>
     <string name="download_file_icon_desc">أيقونة الملف</string>
     <string name="download_paused">متوقف مؤقتًا...</string>

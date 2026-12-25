@@ -1508,7 +1508,8 @@ public class ImportLxcImagesActivity extends AppCompatActivity {
         }
         downloadName = name;
         downloadFolder = folder;
-        notifPermission.ensureThen(() -> startDownload(downloadUrl));
+        var sha256 = selectedImage.getSha256();
+        notifPermission.ensureThen(() -> startDownload(downloadUrl, sha256));
     }
 
     private void doLinuxVmDownload() {
@@ -1598,10 +1599,11 @@ public class ImportLxcImagesActivity extends AppCompatActivity {
         downloadName = name;
         downloadFolder = folder;
         var downloadUrl = pathJoin(downloadBaseUrl, image.getDownloadPath());
-        notifPermission.ensureThen(() -> startDownload(downloadUrl));
+        var sha256 = image.getSha256();
+        notifPermission.ensureThen(() -> startDownload(downloadUrl, sha256));
     }
 
-    private void startDownload(String url) {
+    private void startDownload(String url, @Nullable String sha256) {
         isDownloading = true;
         captureSession();
         setInputsEnabled(false);
@@ -1614,7 +1616,7 @@ public class ImportLxcImagesActivity extends AppCompatActivity {
         // enqueue() resolves redirects (network I/O), so run it off the main thread.
         runOnPool(() -> {
             long id = DiskDownloadManager.enqueue(
-                this, url, LXC_USER_AGENT, folder, name, getClass());
+                this, url, LXC_USER_AGENT, folder, name, getClass(), sha256);
             runOnUiThread(() -> onDownloadEnqueued(id));
         });
     }
