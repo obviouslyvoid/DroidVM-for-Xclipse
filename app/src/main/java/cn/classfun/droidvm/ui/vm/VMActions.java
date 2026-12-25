@@ -45,6 +45,7 @@ import cn.classfun.droidvm.R;
 import cn.classfun.droidvm.lib.daemon.DaemonConnection;
 import cn.classfun.droidvm.lib.daemon.HostPreferencesClient;
 import cn.classfun.droidvm.lib.daemon.VmConfigClient;
+import cn.classfun.droidvm.lib.data.SocIdentity;
 import cn.classfun.droidvm.lib.store.base.DataItem;
 import cn.classfun.droidvm.lib.store.disk.DiskConfig;
 import cn.classfun.droidvm.lib.store.disk.DiskStore;
@@ -68,6 +69,7 @@ import cn.classfun.droidvm.ui.disk.create.DiskCompress;
 import cn.classfun.droidvm.ui.disk.create.DiskFormat;
 import cn.classfun.droidvm.ui.disk.operation.DiskOperationActivity;
 import cn.classfun.droidvm.ui.vm.boot.BootMenuDialog;
+import cn.classfun.droidvm.ui.vm.edit.VMEditActivity;
 
 public final class VMActions {
     private static final String TAG = "VMActions";
@@ -109,9 +111,9 @@ public final class VMActions {
         // image attached writable (writing would corrupt its overlays - any backend), a disk
         // another VM also attaches, compressed clusters (crosvm boots to I/O errors), a guest
         // that cannot work with its memory lent, a host kernel module this configuration needs
-        // but nobody loaded, a LEND mode this kernel's resource manager will not accept, and a
-        // huge-page reserve too small to back this VM. Each prompts with its fix and chains to
-        // the next; everything else starts normally.
+        // but nobody loaded, a LEND mode this kernel's resource manager will not accept, more
+        // guest memory than has been tested, and a huge-page reserve too small to back this VM.
+        // Each prompts with its fix and chains to the next; everything else starts normally.
         //
         // Two of them may hand the rest of the chain a different config -- the shared-disk
         // guard a read-only session copy, the protected-guest guard a pseudo-unprotected one --
@@ -126,9 +128,10 @@ public final class VMActions {
                             () -> guardProtectedGuest(started, mainHandler, ui,
                                 chosen -> guardKernelModules(chosen, mainHandler, ui,
                                     () -> guardLendMthp(startSession, chosen, mainHandler, ui,
-                                        () -> guardHugePagePool(chosen, mainHandler, ui,
-                                            () -> startAfterGuard(startSession, chosen, mainHandler, ui,
-                                                wantOpenConsole))))))))));
+                                        () -> guardGuestMemory(chosen, ui,
+                                            () -> guardHugePagePool(chosen, mainHandler, ui,
+                                                () -> startAfterGuard(startSession, chosen, mainHandler,
+                                                    ui, wantOpenConsole)))))))))));
     }
 
     /**
@@ -504,6 +507,42 @@ public final class VMActions {
         }
         Log.w(TAG, "no fragment host for the kernel module list");
         Toast.makeText(ctx, R.string.vm_kernel_module_manage_unavailable, LENGTH_LONG).show();
+    }
+
+    /**
+     * Pre-start check: does this VM take a larger share of the phone's memory than the
+     * setup that was tested? See {@link MemoryPreflight}. There is no countdown: a start that
+     * may take the phone down with it waits for an answer.
+     */
+    private static void guardGuestMemory(
+        @NonNull VMConfig config,
+        @NonNull UIContext ui,
+        @NonNull Runnable proceed
+    ) {
+        if (!ui.isAlive()) {
+            // Nobody to ask: the start was requested, so honour it.
+            proceed.run();
+            return;
+        }
+        var ctx = ui.getContext();
+        long vmMb = MemoryPreflight.vmMb(config.item, SocIdentity.isXclipse());
+        long totalKb = MemoryPreflight.totalKb(ctx);
+        if (!MemoryPreflight.largerThanTested(vmMb, totalKb)) {
+            proceed.run();
+            return;
+        }
+        new MaterialAlertDialogBuilder(ctx)
+            .setTitle(R.string.vm_memory_untested_title)
+            .setMessage(ctx.getString(R.string.vm_memory_untested_message, vmMb,
+                MemoryPreflight.sharePercent(vmMb, totalKb), MemoryPreflight.testedSharePercent()))
+            .setPositiveButton(R.string.edit_vm_title, (d, w) -> {
+                var intent = new Intent(ctx, VMEditActivity.class);
+                intent.putExtra(VMEditActivity.EXTRA_VM_ID, config.getId().toString());
+                ctx.startActivity(intent);
+            })
+            .setNeutralButton(R.string.vm_memory_untested_start_anyway, (d, w) -> proceed.run())
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
     }
 
     /**

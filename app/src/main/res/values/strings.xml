@@ -1569,6 +1569,9 @@
     <string name="vm_hugepage_short_media_guest">%1$d MB of that is the video acceleration (VPU) guest pool this VM asks for. Turning video acceleration off in the VM\'s graphics settings gives it back; the host pool is not counted here, because it comes out of the VM\'s memory size.</string>
     <string name="vm_hugepage_short_settings">Huge-page settings</string>
     <string name="vm_hugepage_short_start_anyway">Start anyway</string>
+    <string name="vm_memory_untested_title">More memory than tested</string>
+    <string name="vm_memory_untested_message">This VM takes %1$d MB (guest memory plus graphics memory), about %2$d%% of this phone\'s memory. That is larger than what has been tested, about %3$d%%, and may freeze or restart the phone.</string>
+    <string name="vm_memory_untested_start_anyway">Start anyway</string>
     <string name="vm_lend_mthp_refused_title">This kernel cannot lend in 256 MB parcels</string>
     <string name="vm_lend_mthp_refused_message">This VM hands its guest RAM to the hypervisor in 256 MB parcels, and the resource manager on a 6.1 kernel commits every parcel as it arrives instead of paging it in on demand. It runs out a few parcels in, and the VM stops at GH_VM_START with \"failed to initialize virtual machine\" \u2014 a message that points at nothing.\n\nSingle-parcel preallocation hands the whole region over at once, which is what this kernel wants. A VM usually arrives set the other way by being imported from a package exported on a 6.6 phone, where parcels are paged in on demand and 256 MB ones are the better choice.</string>
     <string name="vm_lend_mthp_refused_fix">Use single parcel and save</string>
