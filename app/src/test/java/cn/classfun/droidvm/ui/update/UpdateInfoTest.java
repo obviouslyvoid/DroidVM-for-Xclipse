@@ -3,6 +3,8 @@
 // Additional permissions apply; see ADDITIONAL-PERMISSIONS in the repository root.
 package cn.classfun.droidvm.ui.update;
 
+import static cn.classfun.droidvm.lib.utils.StringUtils.fmt;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -16,7 +18,7 @@ public final class UpdateInfoTest {
     private static JSONObject release(String tag, String... assets) throws JSONException {
         var list = new JSONArray();
         for (var name : assets)
-            list.put(new JSONObject().put("name", name).put("browser_download_url", "https://example.test/" + name));
+            list.put(new JSONObject().put("name", name).put("browser_download_url", fmt("https://example.test/%s", name)));
         return new JSONObject().put("tag_name", tag).put("html_url", "https://example.test/page")
             .put("body", JSONObject.NULL).put("assets", list);
     }
