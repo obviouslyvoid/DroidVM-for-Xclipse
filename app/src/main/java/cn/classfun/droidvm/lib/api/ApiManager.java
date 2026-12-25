@@ -110,6 +110,11 @@ public final class ApiManager {
     public boolean isServiceEnabled(@NonNull String service) {
         if (!Privacy.isPrivacyAgreed(context)) return false;
         if (!getApiInfo().hasService(service)) return false;
+        return isServiceSwitchedOn(service);
+    }
+
+    /** The user's switch for a service, without asking the API server whether it exists. */
+    public boolean isServiceSwitchedOn(@NonNull String service) {
         return this.prefs.getBoolean(getServiceKey(service), true);
     }
 

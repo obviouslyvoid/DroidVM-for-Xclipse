@@ -1,14 +1,17 @@
 DroidVM Privacy Policy
-Last Updated: April 8, 2026
-Effective Date: April 8, 2026
+Last Updated: December 25, 2026
+Effective Date: December 25, 2026
 
 Thank you for using DroidVM (hereinafter referred to as "this Application"). This Application runs virtual machines on Android devices.
 This Privacy Policy is intended to explain how this Application collects, uses, and protects your information when you use certain features.
 
 I. Information Collection and Use
-By default, this Application does not collect any personal information. Only after you explicitly agree to this policy will this Application send minimal technical information to the API server (https://api.classfun.cn/) for specific features (image download index, update check):
+By default, this Application does not collect any personal information. Only after you explicitly agree to this policy will this Application send minimal technical information to the API server (https://api.classfun.cn/) for specific features (such as the image download index):
 IP Address: Used to establish network connections and for server access logging.
 UserAgent: Required by HTTP to identify the client type and ensure API compatibility. Includes application version, Android version, device model, and device SoC model.
+
+Update Check:
+Also only after you agree, this Application asks GitHub (https://api.github.com/) for its newest release. GitHub receives your IP address and the name of this Application, but no details of your device. GitHub handles this data under its own privacy statement; sections II and IV do not apply to it.
 
 Server Processing Method:
 The above information appears only in server access logs.
@@ -22,7 +25,7 @@ No Association: The above information will not be associated with your device id
 
 III. Your Choices
 Accept the Policy: You may use features that rely on the API, such as image download index and update check.
-Reject the Policy: This Application will not call any API and will not send any information to the server. However, API-dependent features (image download index, update check) will be unavailable. Other local virtualization features remain unaffected.
+Reject the Policy: This Application will not call any API and will not send any information to the server or to GitHub. However, API-dependent features (image download index, update check) will be unavailable. Other local virtualization features remain unaffected.
 You may choose whether to agree when first using the relevant features, and you can change your authorization status at any time in the application settings.
 
 IV. Data Security
@@ -40,7 +43,7 @@ VII. Contact Us
 If you have any questions regarding this Privacy Policy, please contact the developer at:
 Email: bigfoot@classfun.cn
 
-Note: This policy only covers API calls made to https://api.classfun.cn/. As a local virtual machine management tool, DroidVM does not actively collect any device files, location data, contacts, or other sensitive information.
+Note: This policy only covers API calls made to https://api.classfun.cn/ and the update check at https://api.github.com/. As a local virtual machine management tool, DroidVM does not actively collect any device files, location data, contacts, or other sensitive information.
 
 API Website Registration Information:
 Fujian ICP License No. 闽ICP备2021000369号

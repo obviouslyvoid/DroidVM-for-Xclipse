@@ -51,14 +51,14 @@ public final class UpdateDialog {
     }
 
     private void openDownload() {
-        var url = info.getPageUrl();
-        if (url.isEmpty()) url = info.getDownloadUrl();
+        var url = info.getDownloadUrl();
+        if (url.isEmpty()) url = info.getPageUrl();
         if (!url.isEmpty()) goUrl(url);
     }
 
     private void openBrowser() {
-        var url = info.getDownloadUrl();
-        if (url.isEmpty()) url = info.getPageUrl();
+        var url = info.getPageUrl();
+        if (url.isEmpty()) url = info.getDownloadUrl();
         if (!url.isEmpty()) goUrl(url);
     }
 }

@@ -3,105 +3,85 @@
 // Additional permissions apply; see ADDITIONAL-PERMISSIONS in the repository root.
 package cn.classfun.droidvm.ui.update;
 
-import static cn.classfun.droidvm.lib.utils.StringUtils.fmt;
-
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.Map;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-import cn.classfun.droidvm.lib.store.base.JSONSerialize;
-import cn.classfun.droidvm.lib.utils.JsonUtils;
-
-public final class UpdateInfo implements JSONSerialize {
-    private final Map<String, String> changelog;
-    private final String packageName;
+/** A release of this app, as the GitHub releases API describes it. */
+public final class UpdateInfo {
+    private static final Pattern VERSION = Pattern.compile("^[vV]?(\\d{1,9}(?:\\.\\d{1,9})*)(.*)$");
+    /** What git describe adds to a build made after its tag, see app/build.gradle.kts. */
+    private static final Pattern AFTER_TAG = Pattern.compile("^\\.r\\d+\\.g[0-9a-f]+$");
     private final String version;
-    private final int versionCode;
+    private final String changelog;
     private final String downloadUrl;
     private final String pageUrl;
 
-    public UpdateInfo(@NonNull JSONObject obj) throws JSONException {
-        if (!obj.optBoolean("success", false)) {
-            var msg = obj.optString("message", "unknown");
-            throw new RuntimeException(fmt("Update check failed: %s", msg));
-        }
-        this.packageName = obj.getString("package");
-        this.version = obj.getString("version");
-        this.versionCode = obj.getInt("version_code");
-        this.changelog = JsonUtils.objectToStringMap(obj, "changelog");
-        this.downloadUrl = obj.optString("download_url", "");
-        this.pageUrl = obj.optString("page_url", "");
-    }
-
-    @Nullable
-    @SuppressWarnings("unused")
-    public String getPackageName() {
-        return packageName;
+    public UpdateInfo(@NonNull JSONObject release) throws JSONException {
+        this.version = release.getString("tag_name").replaceFirst("^[vV]", "");
+        this.pageUrl = release.getString("html_url");
+        this.changelog = release.isNull("body") ? "" : release.optString("body", "").trim();
+        this.downloadUrl = findApk(release);
     }
 
     @NonNull
-    @SuppressWarnings("unused")
+    private static String findApk(@NonNull JSONObject release) throws JSONException {
+        var assets = release.optJSONArray("assets");
+        if (assets == null) return "";
+        for (int i = 0; i < assets.length(); i++) {
+            var asset = assets.getJSONObject(i);
+            var name = asset.optString("name", "").toLowerCase(Locale.ROOT);
+            // A debug APK is signed with another key and cannot update a release build.
+            if (name.endsWith(".apk") && !name.endsWith("-debug.apk"))
+                return asset.optString("browser_download_url", "");
+        }
+        return "";
+    }
+
+    /**
+     * Whether this release is newer than the installed version. A build made after a tag counts as
+     * that tag, and a pre-release (0.1.0-rc1) comes before its release (0.1.0).
+     */
+    public boolean isNewerThan(@NonNull String installed) {
+        var ours = VERSION.matcher(installed);
+        var theirs = VERSION.matcher(version);
+        if (!ours.matches() || !theirs.matches()) return false;
+        var a = theirs.group(1).split("\\.");
+        var b = ours.group(1).split("\\.");
+        for (int i = 0; i < Math.max(a.length, b.length); i++) {
+            int left = i < a.length ? Integer.parseInt(a[i]) : 0;
+            int right = i < b.length ? Integer.parseInt(b[i]) : 0;
+            if (left != right) return left > right;
+        }
+        return isPreRelease(ours.group(2)) && !isPreRelease(theirs.group(2));
+    }
+
+    private static boolean isPreRelease(@NonNull String suffix) {
+        return !suffix.isEmpty() && !AFTER_TAG.matcher(suffix).matches();
+    }
+
+    @NonNull
     public String getVersion() {
         return version;
     }
 
-    @SuppressWarnings("unused")
-    public int getVersionCode() {
-        return versionCode;
-    }
-
     @NonNull
-    @SuppressWarnings("unused")
-    public Map<String, String> getChangelogs() {
+    public String getChangelog() {
         return changelog;
     }
 
+    /** The release APK, or an empty string when the release has none. */
     @NonNull
-    @SuppressWarnings("unused")
-    public String getChangelog() {
-        return JsonUtils.getMultiLanguageString(changelog);
-    }
-
-    @NonNull
-    @SuppressWarnings("unused")
     public String getDownloadUrl() {
         return downloadUrl;
     }
 
     @NonNull
-    @SuppressWarnings("unused")
     public String getPageUrl() {
         return pageUrl;
-    }
-
-    @NonNull
-    @Override
-    public JSONObject toJson() throws JSONException {
-        var obj = new JSONObject();
-        obj.put("success", true);
-        obj.put("package", packageName);
-        obj.put("version", version);
-        obj.put("version_code", versionCode);
-        var cl = new JSONObject();
-        for (var entry : changelog.entrySet())
-            cl.put(entry.getKey(), entry.getValue());
-        obj.put("changelog", cl);
-        obj.put("download_url", downloadUrl);
-        obj.put("page_url", pageUrl);
-        return obj;
-    }
-
-    @NonNull
-    @Override
-    public String toString() {
-        try {
-            return toJson().toString();
-        } catch (JSONException e) {
-            return super.toString();
-        }
     }
 }

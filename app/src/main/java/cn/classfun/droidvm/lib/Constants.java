@@ -64,6 +64,9 @@ public final class Constants {
     /** crosvm arm64 pflash window: AARCH64_PLATFORM_MMIO_SIZE (8 MiB). */
     public static final long PFLASH_MAX_SIZE = 8L * 1024 * 1024;
     public static final String GITHUB_ISSUE_URL = "https://github.com/obviouslyvoid/DroidVM-for-Xclipse/issues";
+    /** The newest full release; GitHub leaves drafts and pre-releases out of it. */
+    public static final String GITHUB_LATEST_RELEASE_URL =
+        "https://api.github.com/repos/obviouslyvoid/DroidVM-for-Xclipse/releases/latest";
     // droidvm + daemon launcher + native droidvmd are CMake-built APK assets. The
     // third-party daemons (gvswitch/pbridge/bridgedhcp/netbox) and lbx now
     // arrive via the prebuilt tar.xz, extracted to DATA/bin/<name>.
