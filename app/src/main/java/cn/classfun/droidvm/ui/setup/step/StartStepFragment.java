@@ -46,11 +46,13 @@ public final class StartStepFragment extends BaseStepFragment {
         rootLayout = (ViewGroup) view;
         faqTitles = new TextView[]{
             view.findViewById(R.id.faq1_title),
+            view.findViewById(R.id.faq_hypervisors_title),
             view.findViewById(R.id.faq2_title),
             view.findViewById(R.id.faq3_title),
         };
         faqBodies = new TextView[]{
             view.findViewById(R.id.faq1_body),
+            view.findViewById(R.id.faq_hypervisors_body),
             view.findViewById(R.id.faq2_body),
             view.findViewById(R.id.faq3_body),
         };

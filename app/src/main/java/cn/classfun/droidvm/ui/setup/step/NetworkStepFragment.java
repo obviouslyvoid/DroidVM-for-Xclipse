@@ -38,6 +38,7 @@ import cn.classfun.droidvm.lib.store.network.BridgeType;
 import cn.classfun.droidvm.lib.store.network.NetworkConfig;
 import cn.classfun.droidvm.lib.store.network.NetworkConfigValidator;
 import cn.classfun.droidvm.lib.store.network.NetworkStore;
+import cn.classfun.droidvm.lib.store.vm.VMNicDefaults;
 import cn.classfun.droidvm.ui.network.NetworkActions;
 import cn.classfun.droidvm.ui.network.NetworkPresets;
 import cn.classfun.droidvm.ui.setup.SetupActivity;
@@ -48,7 +49,7 @@ import cn.classfun.droidvm.ui.setup.base.BaseStepFragment;
  *
  * <p>A VM with no NIC attached comes up with no connectivity and nothing on screen says why, so
  * people reach the VM list without ever visiting the Networks tab and conclude networking is
- * broken. This page makes one exist before that can happen: three presets, the addresses shown up
+ * broken. This page makes one exist before that can happen: four presets, the addresses shown up
  * front, and the wizard's forward button creates the chosen one.
  *
  * <p>The network is only written to networks.json here, never started. The daemon is launched by
@@ -141,6 +142,8 @@ public final class NetworkStepFragment extends BaseStepFragment {
         }
         if (ExecutionMode.isAdbMode()) {
             rgPreset.check(R.id.rb_net_gvisor);
+            // The daemon serves the card from the phone's radio, which takes root.
+            view.findViewById(R.id.rb_net_wifi_card).setVisibility(View.GONE);
         }
         rgPreset.setOnCheckedChangeListener((g, id) -> updateInfo());
         updateInfo();
@@ -151,7 +154,7 @@ public final class NetworkStepFragment extends BaseStepFragment {
     @NonNull
     private String presetName(int checkedId) {
         String base;
-        if (checkedId == R.id.rb_net_wifi) base = NAME_WIFI;
+        if (checkedId == R.id.rb_net_wifi || checkedId == R.id.rb_net_wifi_card) base = NAME_WIFI;
         else if (checkedId == R.id.rb_net_gvisor) base = NAME_GVISOR;
         else base = NAME_LINUX;
         return NetworkPresets.uniqueName(store(), base);
@@ -162,6 +165,10 @@ public final class NetworkStepFragment extends BaseStepFragment {
         var name = presetName(checkedId);
         if (checkedId == R.id.rb_net_wifi) {
             tvInfo.setText(getString(R.string.setup_network_info_wifi, name));
+            return;
+        }
+        if (checkedId == R.id.rb_net_wifi_card) {
+            tvInfo.setText(getString(R.string.setup_network_info_wifi_card, name));
             return;
         }
         var unavailable = getString(R.string.setup_network_no_subnet);
@@ -179,8 +186,10 @@ public final class NetworkStepFragment extends BaseStepFragment {
             return;
         }
         int checkedId = rgPreset.getCheckedRadioButtonId();
+        // The card itself belongs to each VM; it reaches the phone's Wi-Fi over the same bridge.
+        boolean wifiCard = checkedId == R.id.rb_net_wifi_card;
         NetworkConfig config;
-        if (checkedId == R.id.rb_net_wifi) {
+        if (checkedId == R.id.rb_net_wifi || wifiCard) {
             config = NetworkPresets.wifiPseudoBridge(presetName(checkedId));
         } else {
             if (cidrPair == null) {
@@ -245,6 +254,7 @@ public final class NetworkStepFragment extends BaseStepFragment {
                         NetworkActions.syncToDaemon(config);
                     }
                 }
+                VMNicDefaults.setWifiCard(context, wifiCard);
                 activity.runOnUiThread(() -> {
                     saving = false;
                     created = true;

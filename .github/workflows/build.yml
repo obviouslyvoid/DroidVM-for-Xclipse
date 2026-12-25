@@ -87,12 +87,7 @@ jobs:
       - name: Get version name
         id: version
         run: |
-          desc="$(git describe --long --tags | sed 's/^[vV]//')"
-          if echo "$desc" | grep -qE '\-0\-g[0-9a-f]+$'; then
-            ver="$(echo "$desc" | sed 's/-0-g[0-9a-f]*$//')"
-          else
-            ver="$(echo "$desc" | sed 's/\([^-]*-g\)/r\1/;s/-/./g')"
-          fi
+          ver="$(sed -n 's/^droidvm.versionName=//p' gradle.properties)-$(git rev-parse --short HEAD)"
           echo "name=${ver}" >> "$GITHUB_OUTPUT"
 
       - name: Upload debug APK

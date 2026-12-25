@@ -52,6 +52,7 @@ import java.util.Locale;
 
 import cn.classfun.droidvm.BuildConfig;
 import cn.classfun.droidvm.R;
+import cn.classfun.droidvm.lib.data.SocIdentity;
 import cn.classfun.droidvm.lib.api.ApiManager;
 import cn.classfun.droidvm.lib.api.Privacy;
 import cn.classfun.droidvm.daemon.vm.UsbAcmPool;
@@ -265,6 +266,8 @@ public final class MainSettingsFragment extends MainBaseFragment {
         bindOnChecked(itemVMAutoConsole, KEY_VM_AUTO_CONSOLE, false);
         bindSharedPreference(itemVMClearLogsBeforeStart, KEY_VM_CLEAR_LOGS_BEFORE_START);
         bindSharedPreference(itemVMHugepageAutoReserve, KEY_VM_HUGEPAGE_AUTO_RESERVE);
+        // The reserve belongs to a Qualcomm-only module.
+        if (SocIdentity.isXclipse()) itemVMHugepageAutoReserve.setVisibility(View.GONE);
         bindOnClick(itemHostPreferences, this::refreshHostPreferences);
         bindOnClick(itemVMOptimizeCompression, this::showOptimizeCompressionDialog);
         bindOnClick(itemDiskDefaults, () -> workDiskDefaults(null, null));

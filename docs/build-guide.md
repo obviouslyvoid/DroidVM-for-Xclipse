@@ -61,3 +61,8 @@ To specify custom Node 24 paths:
 ```
 
 Output: `app/build/outputs/apk/debug/app-debug.apk`.
+
+## 3. Release
+
+1. Raise `droidvm.versionName` and `droidvm.versionCode` in `gradle.properties`. Android refuses an update whose version code is not higher than the installed one.
+2. Push a tag equal to `droidvm.versionName` (for example `0.1.0`). The `Release` workflow builds, signs and publishes the APK, and fails if the tag and the version differ.

@@ -32,6 +32,7 @@ import cn.classfun.droidvm.lib.store.network.NetworkStore;
 import cn.classfun.droidvm.lib.store.network.UplinkMode;
 import cn.classfun.droidvm.lib.store.network.VlanConfig;
 import cn.classfun.droidvm.lib.store.vm.VMNicConfig;
+import cn.classfun.droidvm.lib.store.vm.VMNicDefaults;
 import cn.classfun.droidvm.lib.store.vm.VMStore;
 import cn.classfun.droidvm.ui.widgets.container.CardItemAdapter;
 
@@ -55,6 +56,17 @@ public final class VMNetEditAdapter extends CardItemAdapter<VMNetEditViewHolder>
     @Override
     protected VMNetEditViewHolder createViewHolderInstance(@NonNull View view) {
         return new VMNetEditViewHolder(view);
+    }
+
+    /** A VM has one Wi-Fi card at most, so only its first NIC follows that default. */
+    @Override
+    public void onAddRequested(@NonNull View anchor) {
+        var item = DataItem.newObject();
+        boolean wifi = VMNicDefaults.isWifiCard(context);
+        for (int i = 0; wifi && i < items.size(); i++)
+            wifi = !new VMNicConfig(items.get(i)).isWifiCard();
+        if (wifi) new VMNicConfig(item).setWifiCard(true);
+        appendItem(item);
     }
 
     @Override

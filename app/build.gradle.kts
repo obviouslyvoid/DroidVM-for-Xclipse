@@ -14,42 +14,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-fun runGit(vararg args: String): String {
-    require(rootDir.resolve(".git").exists()) { "Not a git repository: $rootDir" }
-    val proc = ProcessBuilder("git", *args)
-        .directory(rootDir)
-        .redirectErrorStream(false)
-        .start()
-    val output = proc.inputStream.bufferedReader().readText().trim()
-    val exitCode = proc.waitFor()
-    require(exitCode == 0) { "git ${args.joinToString(" ")} failed with exit code $exitCode" }
-    return output
-}
-
-// Tolerant variant: returns null instead of throwing, for git calls that may
-// legitimately fail (e.g. describe on a checkout with no tags).
-fun runGitOrNull(vararg args: String): String? =
-    runCatching { runGit(*args) }.getOrNull()
-
-val gitCommitCount = runGit("rev-list", "--count", "HEAD").toInt()
-val gitShortSha = runGit("rev-parse", "--short", "HEAD")
-
-// describe fails on a checkout without tags (shallow clone, or tags not fetched);
-// fall back to a 0.0.0 base so the build still works and the version is clearly
-// marked as tag-less. Exclude the rolling `dev` tag (dev-release.yml recreates it
-// at HEAD each push) so it never shadows real version tags in the version name.
-val gitDescribe = (runGitOrNull("describe", "--long", "--tags", "--exclude=dev")
-    ?: "0.0.0-$gitCommitCount-g$gitShortSha")
-    .removePrefix("v").removePrefix("V")
-val generatedVersionName: String = if (gitDescribe.matches(Regex(".*-0-g[0-9a-f]+$"))) {
-    gitDescribe.replace(Regex("-0-g[0-9a-f]+$"), "")
-} else {
-    gitDescribe
-        .replace(Regex("([^-]*-g)"), $$"r$1")
-        .replace("-", ".")
-}
-
-val generatedVersionCode: Int = gitCommitCount * 10
+// The version of the next release, raised by hand for each one: Android installs an update only
+// if its version code is higher. The release workflow refuses a tag that differs from the name.
+val generatedVersionName: String = providers.gradleProperty("droidvm.versionName").get()
+val generatedVersionCode: Int = providers.gradleProperty("droidvm.versionCode").get().toInt()
 
 val webUiNativeRoot = layout.buildDirectory.dir("intermediates/webui_native")
 val webUiAssetsCpp = layout.buildDirectory.file("generated/webui/webui_assets.cpp")

@@ -3,21 +3,23 @@
     <string name="nullptr" translatable="false" />
     <string name="app_name">DroidVM for Xclipse</string>
 
-    <string name="start_app_desc">A virtual machine manager for Android with support for Qualcomm Gunyah, MediaTek GenieZone, and Linux KVM. Create and manage lightweight Linux or Windows VMs directly on your device.</string>
+    <string name="start_app_desc">A virtual machine manager for Samsung Exynos phones with an Xclipse GPU, based on Linux KVM. Create and run Linux VMs with graphics acceleration directly on your phone.</string>
     <string name="start_warranty_title">No warranty</string>
     <string name="start_warranty_body">DroidVM comes with no warranty. It can crash or restart your phone, and you may lose data. Back up anything important first. Use it at your own risk.</string>
     <string name="start_faq_title">Frequently Asked Questions</string>
 
     <string name="faq1_title">What is virtualization?</string>
-    <string name="faq1_body">Gunyah: a Type-1 hypervisor developed by Qualcomm for protected virtual machines.\nGenieZone: a Type-1 hypervisor developed by MediaTek for hardware-assisted virtual machines.\nLinux KVM: the Linux kernel virtualization framework, available on ARM64 devices booted with EL2 and virtualization extensions enabled.</string>
+    <string name="faq1_body">Virtualization lets one device run a second, complete operating system next to its own. That system runs in a virtual machine (VM), which behaves like a separate computer with its own disk, settings and apps.\n\nThe software that makes this possible is called a hypervisor. It shares the phone\'s processor, memory and other hardware with the VM. The VM\'s code runs directly on the phone\'s processor, so it is much faster than emulation.</string>
+    <string name="faq_hypervisors_title">Which hypervisors does this app support?</string>
+    <string name="faq_hypervisors_body">Linux KVM: part of the Linux kernel. Samsung Exynos phones use this one, and it is what this app is built for.\nGunyah: made by Qualcomm for Snapdragon phones.\nGenieZone: made by MediaTek for its own phone chips.\n\nSupport for Gunyah and GenieZone comes from the original DroidVM and has not been tested in this app.</string>
 
     <string name="faq2_title">Which devices are supported?</string>
-    <string name="faq2_body">Qualcomm: Snapdragon 8 Gen 3 (SM8650) or newer SoCs with Gunyah enabled. Snapdragon 8 Elite (SM8750) or newer is recommended.\nMediaTek: Dimensity 9000 or newer SoCs with GenieZone enabled.\nLinux KVM: ARM64 devices booted with EL2, such as Google Tensor and Rockchip devices.</string>
+    <string name="faq2_body">Samsung phones with an Exynos chip, an Xclipse GPU and a working /dev/kvm.\n\nTested on the Galaxy S25 FE (Exynos 2400, Xclipse 940). Other Xclipse phones may work, but have not been tested.\n\nFor phones with other chips, use the original DroidVM.</string>
 
     <string name="faq3_title">What are the environment requirements?</string>
     <string name="faq3_body">1. Root access (for example, Magisk, KernelSU, or APatch).\n2. A supported ARM64 SoC with Gunyah, GenieZone, or Linux KVM enabled by firmware and kernel.\n3. An available virtualization device node: /dev/gunyah, /dev/gzvm, or /dev/kvm.</string>
 
-    <string name="unimplement">Function not implement</string>
+    <string name="unimplement">This feature is not available yet</string>
 
     <string name="menu">Menu</string>
 
@@ -68,16 +70,18 @@
     <string name="setup_network_title">Create a Network</string>
     <string name="setup_network_desc">A VM has no connectivity until a network is attached to it. Pick one to create now; you can add or change networks later in the Networks tab.</string>
     <string name="setup_network_opt_wifi">Wired network (uses the phone\'s Wi-Fi)</string>
+    <string name="setup_network_opt_wifi_card">Wi-Fi card (the VM picks its own Wi-Fi network)</string>
     <string name="setup_network_opt_linux">Linux bridge (IPv4 NAT + DHCP)</string>
     <string name="setup_network_opt_gvisor">gVisor bridge (IPv4 + IPv6 NAT + DHCP)</string>
     <string name="setup_network_info_wifi">Name: %1$s\nUplink: Wi-Fi, layer 2 pseudo-bridge\nAddresses: from your Wi-Fi router\nNAT: not used\nDHCP: served by your router</string>
+    <string name="setup_network_info_wifi_card">Name: %1$s\nNew VMs get a Wi-Fi card. You choose the network and enter its password inside the VM, like on a laptop.\nThe phone has one radio, so it moves to the network the VM joins.\nNeeds a Linux guest; common distributions work. Work and school networks (802.1X) are not supported.\nYou can switch each VM between Wi-Fi and wired in its network settings.</string>
     <string name="setup_network_info_linux">Name: %1$s\nUplink: routed through the host\nIPv4: %2$s\nIPv6: %3$s (static, host side only)\nNAT: IPv4 enabled\nDHCP: IPv4 enabled</string>
     <string name="setup_network_info_gvisor">Name: %1$s\nUplink: routed through the host, in userspace\nIPv4: %2$s\nIPv6: %3$s\nNAT: IPv4 and IPv6 enabled\nDHCP: IPv4, IPv6 and SLAAC enabled</string>
     <string name="setup_network_no_subnet">No free subnet left</string>
     <string name="setup_network_created">Network %1$s created</string>
 
     <string name="setup_done_title">Setup Complete</string>
-    <string name="setup_done_desc">All checks and prepares passed.\nYou are ready to use DroidVM.</string>
+    <string name="setup_done_desc">All checks passed.\nDroidVM for Xclipse is ready to use.</string>
 
     <string name="nav_home">Home</string>
     <string name="nav_vm">VM</string>
@@ -100,14 +104,14 @@
     <string name="home_card_network_empty">No networks</string>
     <string name="home_card_update_available">New version available: v%1$s</string>
     <string name="home_card_update_action">View Update</string>
-    <string name="home_card_wizard_title">Create Wizard</string>
-    <string name="home_card_import_title">Import VM</string>
+    <string name="home_card_wizard_title">Create a VM</string>
+    <string name="home_card_import_title">Import a VM</string>
     <string name="home_card_sysinfo_kernel">Kernel Version</string>
     <string name="home_card_sysinfo_soc">SoC Model</string>
     <string name="home_card_help_title">Help &amp; Documentation</string>
-    <string name="home_card_feedback_title">Report Issue</string>
+    <string name="home_card_feedback_title">Report an issue</string>
     <string name="home_card_loading">Loading\u2026</string>
-    <string name="home_card_help_url">https://github.com/obviouslyvoid/DroidVM-for-Xclipse</string>
+    <string name="home_card_help_url">https://github.com/obviouslyvoid/DroidVM-for-Xclipse#readme</string>
 
     <string name="vm_empty">No virtual machines yet.</string>
     <string name="disk_empty">No disks yet.</string>
@@ -512,8 +516,8 @@
     <string name="settings_import_partial">%1$s\nAlready saved %2$d configuration sections. Reload to check the current state.</string>
     <string name="settings_import_invalid_json">The selected file is not a valid configuration backup.</string>
     <string name="settings_category_vm">Virtual Machine</string>
-    <string name="settings_vm_auto_console_title">Open console on start</string>
-    <string name="settings_vm_auto_console_summary">Automatically open the console when a VM is started</string>
+    <string name="settings_vm_auto_console_title">Open the console when a VM starts</string>
+    <string name="settings_vm_auto_console_summary">Shows the VM\'s console as soon as you start it</string>
     <string name="settings_host_preferences_title">Shared host preferences</string>
     <string name="settings_host_preferences_loading">Reading settings&#8230;</string>
     <string name="settings_host_preferences_ready">Settings are up to date.</string>
@@ -523,9 +527,9 @@
     <string name="settings_host_preferences_unavailable">Settings are unavailable or require recovery. Tap to refresh.</string>
     <string name="settings_host_preferences_unsupported">Update and restart the daemon before changing these settings.</string>
     <string name="settings_host_preferences_pending">Save outcome is unknown. Tap to check the original request.</string>
-    <string name="settings_vm_clear_logs_before_start_title">Clear logs before start</string>
-    <string name="settings_vm_clear_logs_before_start_summary">Clear all console logs for the VM before it starts</string>
-    <string name="settings_vm_hugepage_auto_reserve_title">Adjust huge pages on start</string>
+    <string name="settings_vm_clear_logs_before_start_title">Clear old logs when a VM starts</string>
+    <string name="settings_vm_clear_logs_before_start_summary">Deletes the VM\'s console logs from earlier runs</string>
+    <string name="settings_vm_hugepage_auto_reserve_title">Adjust huge pages when a VM starts</string>
     <string name="settings_vm_hugepage_auto_reserve_summary">Raise the huge-page reserve for each starting VM and wait for it to fill; when off, the reserve is left as set and a short reserve only warns</string>
     <string name="settings_optimize_compression_title">Optimize compression</string>
     <string name="settings_optimize_compression_ask">Ask every time</string>
@@ -813,7 +817,7 @@
     <string name="disk_create_preview">Preview: %1$s</string>
     <string name="disk_create_preview_desc">Disk file path preview</string>
 
-    <string name="vm_create_mode_title">Create virtual machine</string>
+    <string name="vm_create_mode_title">Create a virtual machine</string>
     <string name="vm_create_linux">Linux VM</string>
     <string name="vm_create_windows">Windows VM</string>
     <string name="vm_create_import">Import from .vmpkg</string>
@@ -1069,7 +1073,7 @@
     <string name="daemon_disconnected">Daemon disconnected</string>
 
     <string name="test_build_warning_title">Test Build</string>
-    <string name="test_build_warning_message">You are running a test build of DroidVM.\n\nThis version is for testing purposes only and may contain bugs or incomplete features. Data loss or instability may occur.\n\nPlease report any issues on GitHub.</string>
+    <string name="test_build_warning_message">You are running a test build of DroidVM for Xclipse.\n\nIt is meant for testing and may contain bugs or unfinished features. It can become unstable or lose data.\n\nPlease report any issues on GitHub.</string>
     <string name="test_build_warning_hide">Don\'t show again</string>
 
     <string name="network_state_stopped">Stopped</string>
@@ -1546,7 +1550,7 @@
     <string name="kernel_module_ok">Done</string>
     <string name="kernel_module_fail">Failed</string>
     <string name="kernel_module_kmi">KMI: %1$s</string>
-    <string name="kernel_module_why">Why needed?</string>
+    <string name="kernel_module_why">Why is it needed?</string>
     <string name="kernel_module_manage">Manage</string>
     <string name="kernel_module_hugepage_name" translatable="false">GH-Hugepage-Reserve</string>
     <string name="setup_kmod_desc"><![CDATA[DroidVM needs these host kernel modules; without them VMs may fail to boot or lose GPU acceleration. The modules are still under development &#8212; stability is not guaranteed, and they may cause the phone to reboot: try loading them first, and enable load-with-daemon only after they prove stable. If you hit any problem, please <a href="https://github.com/obviouslyvoid/DroidVM-for-Xclipse/issues">file an issue</a>. Each card explains why its module is needed.]]></string>

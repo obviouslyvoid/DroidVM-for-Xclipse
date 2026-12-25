@@ -22,6 +22,15 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - name: Check that the tag matches the app version
+        if: ${{ github.ref_type == 'tag' }}
+        run: |
+          ver="$(sed -n 's/^droidvm.versionName=//p' gradle.properties)"
+          if [ "${GITHUB_REF_NAME#v}" != "$ver" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match droidvm.versionName=${ver} in gradle.properties"
+            exit 1
+          fi
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
@@ -87,12 +96,7 @@ jobs:
       - name: Get version info
         id: version
         run: |
-          desc="$(git describe --long --tags | sed 's/^[vV]//')"
-          if echo "$desc" | grep -qE '\-0\-g[0-9a-f]+$'; then
-            ver="$(echo "$desc" | sed 's/-0-g[0-9a-f]*$//')"
-          else
-            ver="$(echo "$desc" | sed 's/\([^-]*-g\)/r\1/;s/-/./g')"
-          fi
+          ver="$(sed -n 's/^droidvm.versionName=//p' gradle.properties)"
           echo "name=${ver}" >> "$GITHUB_OUTPUT"
 
       - name: Rename APK

@@ -78,6 +78,12 @@
                         android:text="@string/setup_network_opt_wifi" />
 
                     <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rb_net_wifi_card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/setup_network_opt_wifi_card" />
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
                         android:id="@+id/rb_net_linux"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

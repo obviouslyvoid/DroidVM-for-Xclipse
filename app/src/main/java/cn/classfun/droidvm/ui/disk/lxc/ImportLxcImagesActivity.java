@@ -86,6 +86,8 @@ import cn.classfun.droidvm.lib.store.disk.DiskBus;
 import cn.classfun.droidvm.lib.store.disk.DiskStore;
 import cn.classfun.droidvm.lib.store.network.NetworkStore;
 import cn.classfun.droidvm.lib.store.vm.VMConfig;
+import cn.classfun.droidvm.lib.store.vm.VMNicConfig;
+import cn.classfun.droidvm.lib.store.vm.VMNicDefaults;
 import cn.classfun.droidvm.lib.store.vm.VMBackend;
 import cn.classfun.droidvm.lib.store.vm.VMHypervisor;
 import cn.classfun.droidvm.lib.store.vm.VMStore;
@@ -1857,6 +1859,7 @@ public class ImportLxcImagesActivity extends AppCompatActivity {
                     var network = DataItem.newObject();
                     network.set("network_id", networkId);
                     network.set("mac_address", generateRandomMac());
+                    if (VMNicDefaults.isWifiCard(appContext)) new VMNicConfig(network).setWifiCard(true);
                     networks.append(network);
                 }
                 config.item.set("networks", networks);

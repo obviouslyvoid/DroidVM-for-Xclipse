@@ -3,16 +3,18 @@
     <string name="nullptr" translatable="false" />
     <string name="app_name">DroidVM</string>
 
-    <string name="start_app_desc">مدير للأجهزة الافتراضية (VMs) لنظام Android يدعم تقنيات Qualcomm Gunyah وMediaTek GenieZone وLinux KVM. يمكنك إنشاء وإدارة أجهزة افتراضية خفيفة بنظام Linux أو Windows مباشرة على جهازك.</string>
+    <string name="start_app_desc">مدير أجهزة افتراضية لهواتف Samsung Exynos المزوّدة بمعالج رسوميات Xclipse، ويعتمد على Linux KVM. أنشئ أجهزة Linux افتراضية وشغّلها مع تسريع الرسوميات مباشرة على هاتفك.</string>
     <string name="start_warranty_title">بدون أي ضمان</string>
     <string name="start_warranty_body">يُقدَّم DroidVM بدون أي ضمان. قد يتسبب في تعطل هاتفك أو إعادة تشغيله، وقد تفقد بياناتك. انسخ بياناتك المهمة احتياطيًا أولاً. استخدامه على مسؤوليتك الخاصة.</string>
     <string name="start_faq_title">الأسئلة الشائعة</string>
 
     <string name="faq1_title">ما هي المحاكاة الافتراضية (Virtualization)؟</string>
-    <string name="faq1_body">Gunyah: هو Hypervisor من النوع الأول (Type-1) طوّرته Qualcomm للأجهزة الافتراضية المحمية.\nGenieZone: هو Hypervisor من النوع الأول (Type-1) طوّرته MediaTek للأجهزة الافتراضية المدعومة عتاديًا (Hardware-Assisted).\nLinux KVM: بنية محاكاة افتراضية مدمجة بنواة Linux، متاحة على أجهزة ARM64 التي تُقلع مع تفعيل وضع EL2 وامتدادات المحاكاة الافتراضية.</string>
+    <string name="faq1_body">تتيح المحاكاة الافتراضية لجهاز واحد تشغيل نظام تشغيل ثانٍ كامل إلى جانب نظامه. يعمل ذلك النظام داخل جهاز افتراضي (VM) يتصرف كحاسوب مستقل له قرصه وإعداداته وتطبيقاته.\n\nالبرنامج الذي يجعل ذلك ممكنًا يسمى Hypervisor، وهو يشارك معالج الهاتف وذاكرته وبقية عتاده مع الجهاز الافتراضي. تعمل تعليمات الجهاز الافتراضي مباشرة على معالج الهاتف، لذا فهو أسرع بكثير من المحاكاة البرمجية.</string>
+    <string name="faq_hypervisors_title">ما هي برامج Hypervisor التي يدعمها هذا التطبيق؟</string>
+    <string name="faq_hypervisors_body">Linux KVM: جزء من نواة Linux. تستخدمه هواتف Samsung Exynos، وهو ما بُني هذا التطبيق من أجله.\nGunyah: من Qualcomm لهواتف Snapdragon.\nGenieZone: من MediaTek لهواتف تعمل بمعالجاتها.\n\nدعم Gunyah وGenieZone موروث من DroidVM الأصلي ولم يُختبر في هذا التطبيق.</string>
 
     <string name="faq2_title">ما هي الأجهزة المدعومة؟</string>
-    <string name="faq2_body">Qualcomm: معالجات Snapdragon 8 Gen 3 (SM8650) أو الأحدث مع تفعيل Gunyah. يُوصى بمعالج Snapdragon 8 Elite (SM8750) أو الأحدث.\nMediaTek: معالجات Dimensity 9000 أو الأحدث مع تفعيل GenieZone.\nLinux KVM: أجهزة ARM64 التي تُقلع بوضع EL2، مثل أجهزة Google Tensor وRockchip.</string>
+    <string name="faq2_body">هواتف Samsung بمعالج Exynos ومعالج رسوميات Xclipse مع توفر ‎/dev/kvm.\n\nتم الاختبار على Galaxy S25 FE ‏(Exynos 2400، Xclipse 940). قد تعمل هواتف Xclipse الأخرى، لكنها لم تُختبر.\n\nللهواتف ذات المعالجات الأخرى، استخدم DroidVM الأصلي.</string>
 
     <string name="faq3_title">ما هي متطلبات البيئة البرمجية والعتادية؟</string>
     <string name="faq3_body">1. صلاحيات الـ Root (مثل Magisk أو KernelSU أو APatch).\n2. معالج ARM64 مدعوم مع تفعيل Gunyah أو GenieZone أو Linux KVM عبر الفيرموير (Firmware) والكيرنل (Kernel).\n3. مسار عقدة جهاز محاكاة افتراضية متاح: ‎/dev/gunyah أو ‎/dev/gzvm أو ‎/dev/kvm.</string>
@@ -66,16 +68,18 @@
     <string name="setup_network_title">إنشاء شبكة</string>
     <string name="setup_network_desc">لا يحتوي الجهاز الافتراضي على اتصال بالإنترنت حتى يتم ربطه بشبكة. اختر نوع شبكة لإنشائها الآن؛ يمكنك إضافة الشبكات أو تغييرها لاحقًا عبر تبويب "الشبكات".</string>
     <string name="setup_network_opt_wifi">شبكة سلكية (تستخدم Wi-Fi الهاتف)</string>
+    <string name="setup_network_opt_wifi_card">بطاقة Wi-Fi (يختار الجهاز الافتراضي شبكته بنفسه)</string>
     <string name="setup_network_opt_linux">جسر Linux الافتراضي (Linux bridge بميزات IPv4 NAT + DHCP)</string>
     <string name="setup_network_opt_gvisor">جسر gVisor الافتراضي (IPv4 + IPv6 NAT + DHCP)</string>
     <string name="setup_network_info_wifi">الاسم: %1$s\nالرابط الصاعد (Uplink): شبكة Wi-Fi، جسر شبه كامل في الطبقة 2 (Layer 2)\nالعناوين: مستخرجة من جهاز توجيه Wi-Fi (الراوتر)\nتقنية NAT: غير مستخدمة\nخادم DHCP: يُدار عبر جهاز التوجيه الخاص بك</string>
+    <string name="setup_network_info_wifi_card">الاسم: %1$s\nتحصل الأجهزة الافتراضية الجديدة على بطاقة Wi-Fi. تختار الشبكة وتُدخل كلمة مرورها داخل الجهاز الافتراضي، كما في الحاسوب المحمول.\nللهاتف وحدة راديو واحدة، لذا ينتقل إلى الشبكة التي يتصل بها الجهاز الافتراضي.\nيتطلب نظام Linux ضيفًا، والتوزيعات الشائعة تعمل. شبكات العمل والدراسة (802.1X) غير مدعومة.\nيمكنك التبديل بين Wi-Fi والسلكي لكل جهاز افتراضي من إعدادات الشبكة الخاصة به.</string>
     <string name="setup_network_info_linux">الاسم: %1$s\nالرابط الصاعد (Uplink): موجّه عبر النظام المضيف (Host)\nبروتوكول IPv4: %2$s\nبروتوكول IPv6: %3$s (ثابت، من جانب المضيف فقط)\nتقنية NAT: مفعّلة لـ IPv4\nخادم DHCP: مفعّل لـ IPv4</string>
     <string name="setup_network_info_gvisor">الاسم: %1$s\nالرابط الصاعد (Uplink): موجّه عبر النظام المضيف داخل مساحة المستخدم (Userspace)\nبروتوكول IPv4: %2$s\nبروتوكول IPv6: %3$s\nتقنية NAT: مفعّلة لـ IPv4 وIPv6\nخادم DHCP: مفعّل لـ IPv4 وIPv6 مع دعم SLAAC</string>
     <string name="setup_network_no_subnet">لا توجد شبكات فرعية (Subnets) شاغرة متبقية</string>
     <string name="setup_network_created">تم إنشاء الشبكة %1$s</string>
 
     <string name="setup_done_title">اكتمل الإعداد</string>
-    <string name="setup_done_desc">تم اجتياز جميع الفحوصات والتجهيزات بنجاح.\nأنت جاهز الآن لاستخدام DroidVM.</string>
+    <string name="setup_done_desc">تم اجتياز جميع الفحوصات بنجاح.\nأصبح DroidVM for Xclipse جاهزًا للاستخدام.</string>
 
     <string name="nav_home">الرئيسية</string>
     <string name="nav_vm">الأجهزة الافتراضية</string>
@@ -98,14 +102,14 @@
     <string name="home_card_network_empty">لا توجد شبكات</string>
     <string name="home_card_update_available">يتوفر إصدار جديد: v%1$s</string>
     <string name="home_card_update_action">عرض التحديث</string>
-    <string name="home_card_wizard_title">معالج الإنشاء</string>
+    <string name="home_card_wizard_title">إنشاء جهاز افتراضي</string>
     <string name="home_card_import_title">استيراد جهاز افتراضي</string>
     <string name="home_card_sysinfo_kernel">إصدار الكيرنل (Kernel)</string>
     <string name="home_card_sysinfo_soc">طراز المعالج (SoC)</string>
     <string name="home_card_help_title">المساعدة والتوثيق</string>
     <string name="home_card_feedback_title">الإبلاغ عن مشكلة</string>
     <string name="home_card_loading">جارٍ التحميل\u2026</string>
-    <string name="home_card_help_url">https://github.com/obviouslyvoid/DroidVM-for-Xclipse</string>
+    <string name="home_card_help_url">https://github.com/obviouslyvoid/DroidVM-for-Xclipse#readme</string>
 
     <string name="vm_empty">لا توجد أجهزة افتراضية بعد.</string>
     <string name="disk_empty">لا توجد أقراص بعد.</string>
@@ -1073,7 +1077,7 @@
     <string name="daemon_disconnected">انقطع الاتصال بالخدمة الخلفية</string>
 
     <string name="test_build_warning_title">إصدار تجريبي (Test Build)</string>
-    <string name="test_build_warning_message">أنت تستخدم إصدارًا تجريبيًا من DroidVM.\n\nهذا الإصدار مخصص لأغراض الاختبار فقط وقد يحتوي على أخطاء برمجية أو ميزات غير مكتملة، مما قد يتسبب في عدم استقرار النظام أو فقدان البيانات.\n\nيُرجى الإبلاغ عن أي مشكلات تواجهك عبر GitHub.</string>
+    <string name="test_build_warning_message">أنت تستخدم إصدارًا تجريبيًا من DroidVM for Xclipse.\n\nهذا الإصدار مخصص لأغراض الاختبار فقط وقد يحتوي على أخطاء برمجية أو ميزات غير مكتملة، مما قد يتسبب في عدم استقرار النظام أو فقدان البيانات.\n\nيُرجى الإبلاغ عن أي مشكلات تواجهك عبر GitHub.</string>
     <string name="test_build_warning_hide">عدم الإظهار مجددًا</string>
 
     <string name="network_state_stopped">متوقفة</string>

@@ -120,6 +120,9 @@ public final class KernelModuleMatch {
 
     /** Does this module (normalized .ko basename) apply to this device? */
     static boolean allows(@NonNull String moduleName) {
+        // sgpu crashes the kernel when it imports a udmabuf, so graphics never uses one there, and
+        // the screen output works with the kernel's own driver.
+        if (moduleName.startsWith("udmabuf") && SocIdentity.isXclipse()) return false;
         var rule = ruleFor(moduleName);
         if (rule == null) {
             // Every shipped module has a rule (the build refuses otherwise), so this is a .ko we
@@ -144,7 +147,9 @@ public final class KernelModuleMatch {
      */
     public static boolean anyApplicable(@NonNull Context ctx) {
         preload(ctx);
-        return allowsHugepage() || !KernelModuleManager.list(ctx).isEmpty();
+        // NPROC Guard is an emergency repair, not something a VM needs.
+        return allowsHugepage() || KernelModuleManager.list(ctx).stream()
+            .anyMatch(module -> !module.name.startsWith("nproc_guard"));
     }
 
     /**

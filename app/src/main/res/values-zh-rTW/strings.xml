@@ -2,16 +2,18 @@
 <resources>
     <string name="app_name">DroidVM</string>
 
-    <string name="start_app_desc">支援高通 Gunyah、聯發科 GenieZone 和 Linux KVM 的 Android 虛擬機器管理器，可在裝置上直接建立和管理輕量級 Linux 或 Windows 虛擬機器。</string>
+    <string name="start_app_desc">適用於搭載 Xclipse GPU 的三星 Exynos 手機的虛擬機器管理器，以 Linux KVM 為基礎。可直接在手機上建立和執行支援圖形加速的 Linux 虛擬機器。</string>
     <string name="start_warranty_title">不提供任何擔保</string>
     <string name="start_warranty_body">DroidVM 不提供任何擔保。它可能導致手機當機或重新啟動，也可能造成資料遺失。請先備份重要資料，使用風險自負。</string>
     <string name="start_faq_title">常見問題</string>
 
     <string name="faq1_title">什麼是虛擬化？</string>
-    <string name="faq1_body">Gunyah：高通開發的 Type-1 虛擬機器監視器，提供受保護的虛擬機器支援。\nGenieZone：聯發科開發的 Type-1 虛擬機器監視器，提供硬體輔助虛擬機器支援。\nLinux KVM：Linux 核心內建的虛擬化框架，適用於以 EL2 啟動且啟用虛擬化擴充的 ARM64 裝置。</string>
+    <string name="faq1_body">虛擬化讓一部裝置在自身系統之外，同時執行另一個完整的作業系統。該系統在虛擬機器中執行，虛擬機器就像一部獨立的電腦，擁有自己的磁碟、設定和應用程式。\n\n實現這一點的軟體稱為虛擬機器監視器（Hypervisor），它將手機的處理器、記憶體和其他硬體分享給虛擬機器。虛擬機器的程式碼直接在手機處理器上執行，因此比模擬快得多。</string>
+    <string name="faq_hypervisors_title">此應用程式支援哪些虛擬機器監視器？</string>
+    <string name="faq_hypervisors_body">Linux KVM：Linux 核心的一部分。三星 Exynos 手機使用它，本應用程式也是為它而開發。\nGunyah：高通為驍龍手機開發。\nGenieZone：聯發科為自家手機晶片開發。\n\n對 Gunyah 和 GenieZone 的支援來自原版 DroidVM，尚未在本應用程式中測試。</string>
 
     <string name="faq2_title">支援哪些裝置？</string>
-    <string name="faq2_body">高通：驍龍 8 Gen 3（SM8650）或更新 SoC 且已啟用 Gunyah 的裝置，建議使用驍龍 8 Elite（SM8750）或更新平台。\n聯發科：天璣 9000 或更新 SoC 且已啟用 GenieZone 的裝置。\nLinux KVM：以 EL2 啟動的 ARM64 裝置，例如 Google Tensor、瑞芯微等平台。</string>
+    <string name="faq2_body">搭載 Exynos 晶片和 Xclipse GPU，且 /dev/kvm 可用的三星手機。\n\n已在 Galaxy S25 FE（Exynos 2400，Xclipse 940）上測試。其他 Xclipse 手機可能可用，但尚未測試。\n\n使用其他晶片的手機請使用原版 DroidVM。</string>
 
     <string name="faq3_title">有哪些環境要求？</string>
     <string name="faq3_body">1. Root 權限（如 Magisk、KernelSU 或 APatch）。\n2. 支援的 ARM64 SoC，且韌體和核心已啟用 Gunyah、GenieZone 或 Linux KVM。\n3. 可用的虛擬化裝置節點：/dev/gunyah、/dev/gzvm 或 /dev/kvm。</string>
@@ -65,16 +67,18 @@
     <string name="setup_network_title">建立網路</string>
     <string name="setup_network_desc">虛擬機器必須接上網路才會有連線。請先選一種建立起來；之後可以在「網路」分頁新增或修改。</string>
     <string name="setup_network_opt_wifi">有線網路（使用手機的 Wi-Fi）</string>
+    <string name="setup_network_opt_wifi_card">Wi-Fi 網路卡（虛擬機器自行選擇 Wi-Fi 網路）</string>
     <string name="setup_network_opt_linux">Linux 網橋（IPv4 NAT + DHCP）</string>
     <string name="setup_network_opt_gvisor">gVisor 網橋（IPv4 + IPv6 NAT + DHCP）</string>
     <string name="setup_network_info_wifi">名稱：%1$s\n上行：Wi-Fi，第二層偽橋接\n位址：由 Wi-Fi 路由器指派\nNAT：不使用\nDHCP：由路由器提供</string>
+    <string name="setup_network_info_wifi_card">名稱：%1$s\n新建的虛擬機器會取得一張 Wi-Fi 網路卡。與筆記型電腦一樣，在虛擬機器內選擇網路並輸入密碼。\n手機只有一個無線電模組，因此會切換到虛擬機器加入的網路。\n需要 Linux 客體，常見發行版皆可使用。不支援企業或校園網路（802.1X）。\n可在每部虛擬機器的網路設定中切換 Wi-Fi 或有線。</string>
     <string name="setup_network_info_linux">名稱：%1$s\n上行：經由主機路由\nIPv4：%2$s\nIPv6：%3$s（靜態，僅主機端）\nNAT：IPv4 已啟用\nDHCP：IPv4 已啟用</string>
     <string name="setup_network_info_gvisor">名稱：%1$s\n上行：經由主機路由，使用者空間實作\nIPv4：%2$s\nIPv6：%3$s\nNAT：IPv4 與 IPv6 已啟用\nDHCP：IPv4、IPv6 與 SLAAC 已啟用</string>
     <string name="setup_network_no_subnet">已無可用網段</string>
     <string name="setup_network_created">已建立網路 %1$s</string>
 
     <string name="setup_done_title">設定完成</string>
-    <string name="setup_done_desc">所有檢查均已通過。\n您可以開始使用 DroidVM。</string>
+    <string name="setup_done_desc">所有檢查均已通過。\n您可以開始使用 DroidVM for Xclipse。</string>
 
     <string name="nav_home">首頁</string>
     <string name="nav_vm">虛擬機器</string>
@@ -97,14 +101,14 @@
     <string name="home_card_network_empty">沒有虛擬網路</string>
     <string name="home_card_update_available">發現新版本：v%1$s</string>
     <string name="home_card_update_action">檢視更新</string>
-    <string name="home_card_wizard_title">建立嚮導</string>
+    <string name="home_card_wizard_title">建立虛擬機器</string>
     <string name="home_card_import_title">匯入虛擬機器</string>
     <string name="home_card_sysinfo_kernel">核心版本</string>
     <string name="home_card_sysinfo_soc">SoC 型號</string>
     <string name="home_card_help_title">幫助與文件</string>
     <string name="home_card_feedback_title">反饋問題</string>
     <string name="home_card_loading">載入中\u2026</string>
-    <string name="home_card_help_url">https://github.com/obviouslyvoid/DroidVM-for-Xclipse</string>
+    <string name="home_card_help_url">https://github.com/obviouslyvoid/DroidVM-for-Xclipse#readme</string>
 
     <string name="vm_empty">暫無虛擬機器。</string>
     <string name="disk_empty">暫無磁碟。</string>
@@ -774,7 +778,7 @@
     <string name="disk_create_preview">預覽：%1$s</string>
     <string name="disk_create_preview_desc">磁碟檔案路徑預覽</string>
 
-    <string name="vm_create_mode_title">新增虛擬機器</string>
+    <string name="vm_create_mode_title">建立虛擬機器</string>
     <string name="vm_create_linux">Linux VM</string>
     <string name="vm_create_windows">Windows VM</string>
     <string name="vm_create_import">從 .vmpkg 匯入</string>
@@ -1029,7 +1033,7 @@
     <string name="daemon_disconnected">守護程序已斷開</string>
 
     <string name="test_build_warning_title">測試版本</string>
-    <string name="test_build_warning_message">您正在執行 DroidVM 的測試版本。\n\n此版本僅供測試使用，可能包含錯誤或不完整的功能，可能導致資料丟失或執行不穩定。\n\n如遇到問題，請在 GitHub 上反饋。</string>
+    <string name="test_build_warning_message">您正在執行 DroidVM for Xclipse 的測試版本。\n\n此版本僅供測試使用，可能包含錯誤或不完整的功能，可能導致資料丟失或執行不穩定。\n\n如遇到問題，請在 GitHub 上反饋。</string>
     <string name="test_build_warning_hide">不再提示</string>
 
     <string name="network_state_stopped">已停止</string>
