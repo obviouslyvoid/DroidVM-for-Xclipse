@@ -122,6 +122,11 @@ public final class SetupActivity extends AppCompatActivity {
         });
     }
 
+    /** Whether the wizard was opened for some of its steps only, see createSingleStepIntent(). */
+    public boolean isPartial() {
+        return steps != null && steps.size() < ALL_STEPS.length;
+    }
+
     @Nullable
     private BaseStepFragment findStepByClassName(@NonNull String className) {
         for (var f : ALL_STEPS)

@@ -48,6 +48,9 @@ public final class ExtractStepFragment extends BaseCheckStepFragment {
     private boolean hasPrivilege() {
         if (optBoolean("isRoot", false) || optBoolean("isAdbMode", false)) return true;
         if (activity.sharedData.containsKey("isAdbMode")) return false;
+        // After an app update the wizard holds only the steps that are due, without the root check,
+        // and the splash screen has already found that this one can run.
+        if (activity.isPartial()) return true;
         return ExecutionMode.isAdbMode() && ShizukuManager.isGranted();
     }
 
