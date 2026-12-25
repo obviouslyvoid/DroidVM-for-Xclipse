@@ -163,12 +163,12 @@
     <string name="vm_info_restart_confirm">Restart this virtual machine?</string>
     <string name="vm_info_delete_success">Virtual machine deleted.</string>
     <string name="vm_info_state_active">Process active</string>
-    <string name="vm_info_console_not_found">No any console found</string>
+    <string name="vm_info_console_not_found">No console found</string>
     <string name="vm_info_console_text_select">Text Console %1$s</string>
     <!-- Backend process stdio, not a guest console: "CrosVM stdio" / "QEMU stdio". -->
     <string name="vm_info_console_stdio_select" translatable="false">%1$s stdio</string>
     <string name="vm_info_console_vnc_select">VNC Console</string>
-    <string name="vm_info_console_vnc_ext_select">VNC on external Display</string>
+    <string name="vm_info_console_vnc_ext_select">VNC on external display</string>
     <string name="vm_info_console_native_select">Native Display</string>
     <string name="vm_info_console_screen_select">%1$s \u2013 %2$s</string>
 
@@ -181,8 +181,8 @@
     <string name="notif_vm_stopped_title">VM Stopped</string>
     <string name="notif_vm_failed_title">VM Failed</string>
 
-    <string name="create_vm_title">Create Virtual Machine</string>
-    <string name="edit_vm_title">Edit Virtual Machine</string>
+    <string name="create_vm_title">Create a custom VM</string>
+    <string name="edit_vm_title">Edit VM</string>
     <string name="create_vm_category_basic">Basic</string>
     <string name="create_vm_name_hint">Name</string>
     <string name="create_vm_memory_hint">Memory</string>
@@ -208,9 +208,9 @@
     <string name="create_vm_error_gpu_guest_prealloc_exceeds_pool">Guest preallocation cannot exceed the guest pool size</string>
     <string name="create_vm_error_gpu_guest_dynamic_requires_room">Guest preallocation must be smaller than the guest pool when the step is enabled</string>
     <string name="create_vm_error_gpu_guest_step_invalid">Guest step must be 0 or a power of two of at least 2 MB</string>
-    <string name="create_vm_error_hypervisor_not_supported">Selected hypervisor is not supported by selected backend</string>
+    <string name="create_vm_error_hypervisor_not_supported">The selected hypervisor is not supported by the selected backend</string>
     <string name="create_vm_error_path_invalid">Invalid absolute path</string>
-    <string name="create_vm_error_native_display_only_crosvm">Native display only applies to CrosVM backend.</string>
+    <string name="create_vm_error_native_display_only_crosvm">Native display needs the CrosVM backend.</string>
     <string name="create_vm_error_kms_display_rules">Phone panel export needs the CrosVM backend, the gpu-0 screen, and no other exporter on this VM.</string>
     <string name="create_vm_category_kernel">Linux Kernel</string>
     <string name="create_vm_kernel_hint">Kernel</string>
@@ -218,9 +218,9 @@
     <string name="create_vm_cmdline_hint">Kernel Cmdline</string>
     <string name="create_vm_category_options">VM Options</string>
     <string name="create_vm_balloon">Balloon</string>
-    <string name="create_vm_pmu">PMU (Performance Monitor Unit)</string>
+    <string name="create_vm_pmu">PMU (Performance Monitoring Unit)</string>
     <string name="create_vm_rng">RNG (Random Number Generator)</string>
-    <string name="create_vm_smt">SMT (Simultaneous MultiThread)</string>
+    <string name="create_vm_smt">SMT (Simultaneous Multithreading)</string>
     <string name="create_vm_debug">Debug trace</string>
     <string name="create_vm_protected_vm">Protected VM</string>
     <string name="create_vm_swiotlb_hint">SWIOTLB Size (Protected VM)</string>
@@ -245,7 +245,7 @@
     <string name="create_vm_cpu_affinity_vcpu_fmt">vCPU %d</string>
     <string name="create_vm_cpu_affinity_vcpu_range_fmt">vCPU %s</string>
     <string name="create_vm_cpu_affinity_unbound">Not bound</string>
-    <string name="create_vm_cpu_affinity_cores_fmt">%d cores</string>
+    <string name="create_vm_cpu_affinity_cores_fmt">%d core(s)</string>
     <string name="create_vm_cpu_affinity_advanced">Advanced mode</string>
     <string name="create_vm_cpu_affinity_simple_vcpus">vCPU cores</string>
     <string name="create_vm_cpu_affinity_simple_empty">Check at least one host core.</string>
@@ -309,7 +309,7 @@
     <string name="create_vm_gpu_host_pool_mb">Command buffer pool size (MB)</string>
     <string name="create_vm_gpu_drm2kgsl_pool_mb">Command buffer pool size (MB)</string>
     <string name="create_vm_gpu_venus_pool_mb">Command buffer pool size (MB)</string>
-    <string name="create_vm_gpu_dynamic_vram">Dynamic vram</string>
+    <string name="create_vm_gpu_dynamic_vram">Dynamic VRAM</string>
     <string name="create_vm_gpu_vram_quota_mb">Dynamic VRAM quota (MB)</string>
     <string name="create_vm_gpu_vram_folio_threshold_kb">Host allocation hugepage threshold (KB)</string>
     <string name="create_vm_gpu_pool_blob_max_kb">Blob routing threshold (KB)</string>
@@ -372,7 +372,7 @@
     <string name="create_vm_tab_storage">Storage</string>
     <string name="create_vm_tab_network">Network</string>
     <string name="create_vm_tab_graphics">Graphics</string>
-    <string name="create_vm_tab_peripheral">Peripheral</string>
+    <string name="create_vm_tab_peripheral">Peripherals</string>
     <string name="create_vm_network_label">Bridge Network</string>
     <string name="create_vm_network_none">None</string>
     <string name="edit_vm_net_add">Add Network</string>
@@ -434,7 +434,7 @@
     <string name="edit_vm_kernel_builtin">DroidVM built-in Linux kernel</string>
     <string name="edit_vm_kernel_microdroid">System MicroDroid kernel</string>
     <string name="edit_vm_kernel_external">Select an external file</string>
-    <string name="edit_vm_kernel_not_found">Target kernel is not exists: %1$s</string>
+    <string name="edit_vm_kernel_not_found">Kernel not found: %1$s</string>
     <string name="edit_vm_boot_protocol">Boot protocol</string>
     <string name="edit_vm_boot_protocol_uefi">UEFI</string>
     <string name="edit_vm_boot_protocol_linux">Linux boot protocol</string>
@@ -482,7 +482,7 @@
     <string name="kernel_analysis_analyze">Analyze</string>
     <string name="kernel_analysis_hint">Analyze the image\'s kernel/initrd over the network before importing</string>
     <string name="kernel_analysis_need_url">Enter a valid http(s):// image URL first</string>
-    <string name="kernel_analysis_found">%1$d boot entries found</string>
+    <string name="kernel_analysis_found">Boot entries found: %1$d</string>
     <string name="kernel_analysis_progress">Downloading: %1$d/%2$d chunks</string>
     <string name="kernel_analysis_progress_n">Downloading: %1$d chunks</string>
     <string name="edit_vm_initrd_browse_title">Select initramfs</string>
@@ -491,12 +491,12 @@
     <string name="edit_vm_initrd_microdroid">System MicroDroid initrd</string>
     <string name="edit_vm_initrd_microdroid_debug">System MicroDroid initrd (debuggable)</string>
     <string name="edit_vm_initrd_external">Select an external file</string>
-    <string name="edit_vm_initrd_not_found">Target initramfs is not exists: %1$s</string>
+    <string name="edit_vm_initrd_not_found">Initramfs not found: %1$s</string>
     <string name="edit_vm_network_cannot_be_empty">Network cannot be empty.</string>
-    <string name="edit_vm_target_disk_path_invalid">Target disk path invalid</string>
-    <string name="edit_vm_shared_directory_path_invalid">Shared directory path invalid</string>
-    <string name="edit_vm_shared_dir_tag_invalid">Shared dir tag invalid</string>
-    <string name="edit_vm_shared_dir_tag_duplicated">Shared dir tag duplicated</string>
+    <string name="edit_vm_target_disk_path_invalid">The target disk path is invalid</string>
+    <string name="edit_vm_shared_directory_path_invalid">The shared directory path is invalid</string>
+    <string name="edit_vm_shared_dir_tag_invalid">The shared directory tag is invalid</string>
+    <string name="edit_vm_shared_dir_tag_duplicated">This shared directory tag is already in use</string>
 
     <string name="settings_category_general">General</string>
     <string name="settings_language_title">Language</string>
@@ -504,9 +504,9 @@
     <string name="settings_language_system_default">System Default</string>
     <string name="settings_category_backup">Backup</string>
     <string name="settings_export_config_title">Export config to file</string>
-    <string name="settings_export_config_summary">Backup VM, networks and disk configs to a JSON file</string>
+    <string name="settings_export_config_summary">Back up VM, network and disk configs to a JSON file</string>
     <string name="settings_import_config_title">Import config from file</string>
-    <string name="settings_import_config_summary">Restore VM, networks and disks configs from a JSON file</string>
+    <string name="settings_import_config_summary">Restore VM, network and disk configs from a JSON file</string>
     <string name="settings_export_success">Configuration exported successfully.</string>
     <string name="settings_export_failed">Export failed: %1$s</string>
     <string name="settings_import_confirm_title">Import Configuration</string>
@@ -552,10 +552,10 @@
     <string name="settings_privacy_title">Privacy Policy</string>
     <string name="settings_privacy_summary">View the privacy policy</string>
     <string name="settings_category_update">Update</string>
-    <string name="settings_auto_check_update_title">Auto check for updates</string>
-    <string name="settings_auto_check_update_summary">Automatically check for updates when the app starts</string>
+    <string name="settings_auto_check_update_title">Check for updates automatically</string>
+    <string name="settings_auto_check_update_summary">Checks each time the app starts</string>
     <string name="settings_check_update_title">Check for updates</string>
-    <string name="settings_check_update_summary">Check for new version now</string>
+    <string name="settings_check_update_summary">Check for a new version now</string>
     <string name="settings_check_update_checking">Checking for updates\u2026</string>
     <string name="settings_check_update_no_update">You are using the latest version</string>
     <string name="settings_check_update_error">Failed to check for updates</string>
@@ -605,7 +605,7 @@
     <string name="key_prtsc" translatable="false">PRTSC</string>
     <string name="key_pause" translatable="false">PAUSE</string>
 
-    <string name="vm_daemon_error">Failed to communicate with daemon.</string>
+    <string name="vm_daemon_error">Failed to communicate with the daemon.</string>
     <string name="vm_compressed_disk_title">Compressed disk image</string>
     <string name="vm_compressed_disk_message">crosvm can\'t read compressed qcow2 images -- the VM would boot to disk I/O errors with no partition table. Convert it to uncompressed and start?\n%1$s</string>
     <string name="vm_compressed_disk_convert">Convert &amp; start</string>
@@ -689,14 +689,14 @@
     <string name="host_access_keep">Keep them</string>
     <string name="vmpkg_host_access_message">This package\'s VM configuration reaches outside the guest:%1$s\n\nThe VM process runs as root, so these options let the VM read or change files on this device. Import without them unless you trust where this package came from; the disks and the rest of the configuration are imported either way.</string>
     <string name="vmpkg_host_access_strip">Import without them</string>
-    <string name="vmpkg_host_access_removed">%1$d host access options were removed from the imported VM</string>
+    <string name="vmpkg_host_access_removed">Host access options removed from the imported VM: %1$d</string>
     <string name="vmpkg_import_warnings_title">Some disk parameters were not imported</string>
     <string name="vmpkg_import_warnings_message">These disk parameters in the package are not allowed and were left out; the VM was imported without them:%1$s</string>
     <string name="settings_import_host_access_message">These VMs in the backup reach outside the guest:%1$s\n\nThe VM process runs as root, so these options let a VM read or change files on this device. Restore without them unless you trust where this backup came from; everything else is restored either way.</string>
     <string name="settings_import_host_access_strip">Restore without them</string>
     <string name="disk_tree_not_registered">This disk isn\'t registered; branches unavailable</string>
     <string name="vm_kernel_module_title">Kernel module not loaded</string>
-    <string name="vm_kernel_module_message">This VM\'s configuration needs host kernel modules that are not loaded. Starting anyway costs the feature that wanted them:\n%1$s</string>
+    <string name="vm_kernel_module_message">This VM\'s configuration needs host kernel modules that are not loaded. If you start anyway, the features that need them will not work:\n%1$s</string>
     <string name="vm_kernel_module_message_blocking">This VM\'s configuration needs host kernel modules that are not loaded, and at least one of them is required: without it the VM fails to start. Load them under \"Manage modules\" first:\n%1$s</string>
     <string name="vm_kernel_module_reason_pseudo_unprotected">the pseudo-unprotected mode hands the guest its RAM through it</string>
     <string name="vm_kernel_module_reason_gpu">needed by GPU acceleration</string>
@@ -704,9 +704,9 @@
     <string name="vm_kernel_module_start_anyway">Start anyway</string>
     <string name="vm_kernel_module_start_countdown">Start anyway (%1$d)</string>
     <string name="vm_protected_guest_dma_title">Kernel cannot reach virtio here</string>
-    <string name="vm_protected_guest_dma_message">This VM is protected, so its memory is lent to the hypervisor and virtio has to bounce through a restricted DMA pool. The kernel this entry boots was built without CONFIG_DMA_RESTRICTED_POOL, so the guest comes up with no disk and no network.\n\nPseudo-unprotected shares the memory instead, and a stock kernel works. Starting anyway is the same start as before.</string>
+    <string name="vm_protected_guest_dma_message">This VM is protected, so its memory is lent to the hypervisor and virtio has to bounce through a restricted DMA pool. The kernel this entry boots was built without CONFIG_DMA_RESTRICTED_POOL, so the guest comes up with no disk and no network.\n\nPseudo-unprotected shares the memory instead, and a stock kernel works. \"Start anyway\" keeps the VM protected.</string>
     <string name="vm_protected_guest_usb_title">Windows cannot use USB passthrough here</string>
-    <string name="vm_protected_guest_usb_message">This VM is protected, so its memory is lent to the hypervisor and passed-through USB has nowhere to map its transfer buffers. Windows guests do not support that; the attach rules pointing at this VM will do nothing.\n\nPseudo-unprotected shares the memory instead, and passthrough works. Starting anyway is the same start as before.</string>
+    <string name="vm_protected_guest_usb_message">This VM is protected, so its memory is lent to the hypervisor and passed-through USB has nowhere to map its transfer buffers. Windows guests do not support that; the attach rules pointing at this VM will do nothing.\n\nPseudo-unprotected shares the memory instead, and passthrough works. \"Start anyway\" keeps the VM protected.</string>
     <string name="vm_protected_guest_start_anyway">Start anyway</string>
     <string name="vm_protected_guest_start_countdown">Start anyway (%1$d)</string>
     <string name="vm_protected_guest_pseudo">Start pseudo-unprotected once</string>
@@ -729,11 +729,11 @@
     <string name="disk_add_create">Create new disk</string>
     <string name="disk_delete">Delete</string>
     <string name="disk_optimize">Optimize</string>
-    <string name="disk_optimize_backing_title">Incremental image detected</string>
-    <string name="disk_optimize_backing_message">You are trying to optimize an incremental image. Please choose an action.\nKeep incremental image and optimize only\nConvert to a standalone image</string>
+    <string name="disk_optimize_backing_title">This disk is an overlay image</string>
+    <string name="disk_optimize_backing_message">Choose how to optimize it.\nKeep: it stays an overlay of its base image.\nConvert: it becomes a standalone image.</string>
     <string name="disk_optimize_backing_btn_keep">Keep</string>
     <string name="disk_optimize_backing_btn_flatten">Convert</string>
-    <string name="disk_create_increment">Create increment image</string>
+    <string name="disk_create_increment">Create overlay image</string>
     <string name="disk_show_info">Show more info</string>
     <string name="disk_clone">Clone</string>
     <string name="disk_clone_title">Clone Disk</string>
@@ -820,12 +820,12 @@
     <string name="vm_create_mode_title">Create a virtual machine</string>
     <string name="vm_create_linux">Linux VM</string>
     <string name="vm_create_windows">Windows VM</string>
-    <string name="vm_create_import">Import from .vmpkg</string>
-    <string name="vm_create_customize">Customize</string>
-    <string name="windows_vm_unavailable_title">Windows VM is not available yet</string>
+    <string name="vm_create_import">Import from a .vmpkg file</string>
+    <string name="vm_create_customize">Custom VM</string>
+    <string name="windows_vm_unavailable_title">Windows VMs are not available yet</string>
     <string name="windows_vm_unavailable_message">This feature is still being implemented and is currently unavailable. For now, build a Windows image with the windows_build.ps1 script.</string>
     <string name="windows_vm_open_script">Open build script</string>
-    <string name="linux_vm_create_title">Create Linux Virtual Machine</string>
+    <string name="linux_vm_create_title">Create a Linux VM</string>
     <string name="linux_vm_category_settings">Settings</string>
     <string name="linux_vm_disk_size_hint">Disk size</string>
     <string name="linux_vm_root_password_hint">Root password</string>
@@ -1276,7 +1276,7 @@
     <string name="logs_filter_show_all">Show all</string>
     <string name="logs_title_filtered">%1$s - %2$s (filter: %3$s)</string>
     <string name="logs_not_found_title">Daemon log unavailable</string>
-    <string name="logs_not_found_message">No daemon log file found, is daemon running?</string>
+    <string name="logs_not_found_message">No daemon log file found. Is the daemon running?</string>
 
     <string name="privacy_step_title">Privacy Policy</string>
     <string name="privacy_step_desc">Please read and agree to the privacy policy before continuing</string>
@@ -1305,7 +1305,7 @@
     <string name="hugepage_not_installed">Magisk module is not installed.</string>
     <string name="hugepage_not_installed_desc">The gh-hugepage-reserve Magisk module is not installed. Please download and install it first.</string>
     <string name="hugepage_download">Download</string>
-    <string name="hugepage_crash_warning">The hugepage reserve module crashed during last boot.</string>
+    <string name="hugepage_crash_warning">The hugepage reserve module crashed during the last boot.</string>
     <string name="hugepage_dismiss_crash">Dismiss</string>
     <string name="hugepage_crash_dismissed">Crash warning dismissed</string>
     <string name="hugepage_enable_module">Enable Module</string>
@@ -1400,7 +1400,7 @@
     <string name="hugepage_cma_module_cma">Module CMA</string>
     <string name="hugepage_cma_lever_failed">Remove CMA Restriction failed: this kernel has no usable switch or hook.</string>
     <string name="hugepage_cma_save_title">Apply on every boot?</string>
-    <string name="hugepage_cma_save_msg">It is working now. Save this so it comes back automatically at every boot?\n\nIf you don\'t save, it stays active only until the next reboot - a safety net in case it destabilises the device.</string>
+    <string name="hugepage_cma_save_msg">It is working now. Save this so it comes back automatically at every boot?\n\nIf you don\'t save, it stays active only until the next reboot - a safety net in case it destabilizes the device.</string>
     <string name="hugepage_cma_save_yes">Save</string>
     <string name="hugepage_cma_save_no">Just this time</string>
     <string name="hugepage_cma_enabled">CMA enabled</string>
@@ -1448,7 +1448,7 @@
     <string name="log_helper_bad_sm8650_kernel_message">There are some issues with the kernel running on your device. Try replacing or recompiling it.\nTry enabling or disabling the "Prepare Lend mTHP" option.\nOpen the browser for more information.</string>
     <string name="log_helper_huge_page_fault_url" formatted="false">https://github.com/Droid-VM/DroidVM/wiki/Problem%3A-An-out%E2%80%90of%E2%80%90memory-error-occurred-while-the-virtual-machine-was-running%2e</string>
     <string name="log_helper_huge_page_fault_title">Insufficient huge page memory</string>
-    <string name="log_helper_huge_page_fault_message">Virtual machine %s ran into insufficient huge page memory.\nTry changing the memory size, or use the pre-allocation module.\nOpen the browser for more information.</string>
+    <string name="log_helper_huge_page_fault_message">Virtual machine %s ran out of huge page memory.\nTry changing the memory size, or use the pre-allocation module.\nOpen the browser for more information.</string>
     <string name="log_helper_no_restrict_pool_url" formatted="false">https://github.com/Droid-VM/DroidVM/wiki/Problem%3A-The-virtual-machine%27s-system-does-not-support-SWIOTLB-Restrict-DMA-Pool%2e</string>
     <string name="log_helper_no_restrict_pool_title">Missing virtual machine kernel functionality</string>
     <string name="log_helper_no_restrict_pool_devices">The following devices of virtual machine %1$s accessed the protected memory region:</string>
@@ -1475,7 +1475,7 @@
     <string name="vmpkg_export_volume_size_hint">Volume size</string>
     <string name="vmpkg_export_volume_size_desc">Split the package into fixed-size volumes (.001, .002, \u2026). Leave empty for a single file.</string>
     <string name="vmpkg_export_volume_size_invalid">Volume size must be at least %1$d MB</string>
-    <string name="vmpkg_export_running">Submitting to daemon\u2026</string>
+    <string name="vmpkg_export_running">Submitting to the daemon\u2026</string>
     <string name="vmpkg_export_scan">Scanning disks\u2026</string>
     <string name="vmpkg_export_pack">Packaging disks\u2026</string>
     <string name="vmpkg_export_pack_volume">Packaging disks (volume %1$d)\u2026</string>
@@ -1483,8 +1483,8 @@
     <string name="vmpkg_export_success">Package created</string>
     <string name="vmpkg_export_success_path">Package created: %1$s</string>
     <string name="vmpkg_export_failed">Export failed: %1$s</string>
-    <string name="vmpkg_export_failed_path_resolve">Cannot resolve destination path</string>
-    <string name="vmpkg_export_failed_no_task">Daemon did not return a task id</string>
+    <string name="vmpkg_export_failed_path_resolve">Cannot resolve the destination path</string>
+    <string name="vmpkg_export_failed_no_task">The daemon did not return a task ID</string>
     <string name="vmpkg_export_share">Share</string>
     <string name="vmpkg_export_share_title">Share VM package</string>
     <string name="vmpkg_package_name">Package name</string>
@@ -1504,8 +1504,8 @@
     <string name="vm_notes_mode_code">Source</string>
     <string name="vm_notes_mode_preview">Preview</string>
     <string name="vm_notes_mode_split">Side by side</string>
-    <string name="vmpkg_import_title">Import VM package</string>
-    <string name="vmpkg_import_pick">Pick .vmpkg file</string>
+    <string name="vmpkg_import_title">Import a VM package</string>
+    <string name="vmpkg_import_pick">Choose a .vmpkg file</string>
     <string name="vmpkg_import_do">Import</string>
     <string name="vmpkg_import_reading">Reading package\u2026</string>
     <string name="vmpkg_import_running">Importing\u2026</string>
@@ -1516,7 +1516,7 @@
     <string name="vmpkg_import_meta">%1$s | %2$s | manifest v%3$d</string>
     <string name="vmpkg_import_disk_line">%1$s (%2$s)</string>
     <string name="vmpkg_import_disk_backing">Backing image \u00b7 %1$s</string>
-    <string name="vmpkg_import_disk_summary">%1$d disks, %2$s</string>
+    <string name="vmpkg_import_disk_summary">Disks: %1$d, %2$s</string>
     <string name="vmpkg_import_network_line">Network: %1$s</string>
     <string name="vmpkg_import_no_networks">No bound networks in this package.</string>
     <string name="vmpkg_import_network_mode">Import as</string>
@@ -1537,7 +1537,7 @@
     <string name="vmpkg_import_failed">Import failed: %1$s</string>
     <string name="vmpkg_import_invalid">Not a valid vmpkg: %1$s</string>
     <string name="kernel_module_title">Kernel Modules</string>
-    <string name="kernel_module_subtitle">Load host kernel modules, and load them with the daemon</string>
+    <string name="kernel_module_subtitle">Load host kernel modules now, or each time the daemon starts</string>
     <string name="kernel_module_loading">Loading&#8230;</string>
     <string name="kernel_module_none">No modules available</string>
     <string name="kernel_module_loaded">Loaded</string>
@@ -1553,7 +1553,7 @@
     <string name="kernel_module_why">Why is it needed?</string>
     <string name="kernel_module_manage">Manage</string>
     <string name="kernel_module_hugepage_name" translatable="false">GH-Hugepage-Reserve</string>
-    <string name="setup_kmod_desc"><![CDATA[DroidVM needs these host kernel modules; without them VMs may fail to boot or lose GPU acceleration. The modules are still under development &#8212; stability is not guaranteed, and they may cause the phone to reboot: try loading them first, and enable load-with-daemon only after they prove stable. If you hit any problem, please <a href="https://github.com/obviouslyvoid/DroidVM-for-Xclipse/issues">file an issue</a>. Each card explains why its module is needed.]]></string>
+    <string name="setup_kmod_desc"><![CDATA[DroidVM needs these host kernel modules; without them VMs may fail to boot or lose GPU acceleration. The modules are still under development &#8212; stability is not guaranteed, and they may cause the phone to reboot: try loading them first, and turn on Auto-load only after they prove stable. If you run into a problem, please <a href="https://github.com/obviouslyvoid/DroidVM-for-Xclipse/issues">file an issue</a>. Each card explains why its module is needed.]]></string>
     <string name="vm_hugepage_short_title">Huge-page reserve is short</string>
     <string name="vm_hugepage_short_message">The huge-page reserve has %1$d MB free, but this VM needs about %2$d MB &#8212; %3$d MB short.\n\nThe reserve normally refills a couple of seconds after another VM exits. Starting now makes the hypervisor take ordinary memory instead, which it has to migrate out of CMA first; on a phone with nothing spare that has stalled the whole system for minutes, or rebooted it.\n\nWaiting a moment and starting again usually clears it.</string>
     <string name="vm_hugepage_short_media_guest">%1$d MB of that is the video acceleration (VPU) guest pool this VM asks for. Turning video acceleration off in the VM\'s graphics settings gives it back; the host pool is not counted here, because it comes out of the VM\'s memory size.</string>
@@ -1617,8 +1617,8 @@
     <string name="edit_vm_vpu_encoder_backend_note_mediacodec">The phone\'s hardware encoders through Android\'s codec service.</string>
     <string name="edit_vm_vpu_encoder_backend_note_auto">The phone\'s own encoder driver for every stream it takes, MediaCodec for the rest and on a phone that has no such driver. The guest sees no difference.</string>
     <string name="edit_vm_vpu_encoder_backend_note_msm_vidc">Qualcomm\'s encoder driver for every H.264 and HEVC stream at a variable or constant bitrate: the bitrate and key frames the guest asks for go to the hardware as they are. MediaCodec for the rest. The guest sees no difference.</string>
-    <string name="create_vm_vpu_note">Takes effect the next time this VM starts. On Gunyah this reserves the pool sizes shown above and attaches the VM\'s video devices. A virtio-media camera added on the Peripheral tab rides the same hardware, so it is attached only while this is on; a USB camera does not need it.</string>
-    <string name="create_vm_vpu_note_camera_off">This VM has a virtio-media camera on the Peripheral tab. It will not be attached while video acceleration is off: the camera is a virtio-media device and needs the pools this switch reserves.</string>
+    <string name="create_vm_vpu_note">Takes effect the next time this VM starts. On Gunyah this reserves the pool sizes shown above and attaches the VM\'s video devices. A virtio-media camera added on the Peripherals tab rides the same hardware, so it is attached only while this is on; a USB camera does not need it.</string>
+    <string name="create_vm_vpu_note_camera_off">This VM has a virtio-media camera on the Peripherals tab. It will not be attached while video acceleration is off: the camera is a virtio-media device and needs the pools this switch reserves.</string>
     <string name="edit_vm_peripheral_camera_enabled_vpu">Video acceleration turned on: the virtio-media camera needs it</string>
     <string name="create_vm_vpu_camera_keep_screen_on">Keep the screen on while a camera is in use</string>
     <string name="create_vm_vpu_camera_keep_screen_on_sub">Android only lets this app stream from the camera while it counts as foreground, and a sleeping screen does not count. Leave this on and a capture keeps running with the phone unattended; turn it off and the guest loses the camera the moment the screen goes dark, and has to reopen it after the screen wakes.</string>
@@ -1659,7 +1659,7 @@
     <string name="edit_vm_sound_purpose_unset">Follow default</string>
     <string name="edit_vm_sound_usage_media">Media</string>
     <string name="edit_vm_sound_usage_voice_communication">Call</string>
-    <string name="edit_vm_sound_usage_voice_communication_signalling">Signalling</string>
+    <string name="edit_vm_sound_usage_voice_communication_signalling">Signaling</string>
     <string name="edit_vm_sound_usage_game">Game</string>
     <string name="edit_vm_sound_usage_alarm">Alarm</string>
     <string name="edit_vm_sound_usage_notification">Notify</string>
@@ -1698,14 +1698,14 @@
     <string name="edit_vm_peripheral_host_output">Output</string>
     <string name="edit_vm_peripheral_host_input">Input</string>
     <string name="edit_vm_peripheral_type_xhci">xHCI USB controller</string>
-    <string name="edit_vm_peripheral_type_virtio_gyroscope">VirtIO GyroScope</string>
+    <string name="edit_vm_peripheral_type_virtio_gyroscope">VirtIO Gyroscope</string>
     <string name="edit_vm_peripheral_gyroscope_correct">Correct for the display (the console turns the sensors with the picture)</string>
     <string name="edit_vm_peripheral_gyroscope_magnetometer">Magnetometer (the phone\'s compass: magnetic field and heading)</string>
-    <string name="edit_vm_peripheral_gyroscope_once">A VM has one VirtIO GyroScope</string>
-    <string name="edit_vm_peripheral_gyroscope_crosvm_only">VirtIO GyroScope needs the crosvm backend</string>
+    <string name="edit_vm_peripheral_gyroscope_once">A VM can have only one VirtIO Gyroscope</string>
+    <string name="edit_vm_peripheral_gyroscope_crosvm_only">VirtIO Gyroscope needs the CrosVM backend</string>
     <!-- VirtIO GNSS peripheral -->
     <string name="edit_vm_peripheral_type_virtio_gnss">VirtIO GNSS</string>
-    <string name="edit_vm_peripheral_gnss_once">A VM has one VirtIO GNSS receiver</string>
+    <string name="edit_vm_peripheral_gnss_once">A VM can have only one VirtIO GNSS receiver</string>
     <string name="edit_vm_peripheral_gnss_crosvm_only">VirtIO GNSS needs the crosvm backend</string>
     <string name="edit_vm_gnss_source">Source</string>
     <string name="edit_vm_gnss_source_auto">Automatic</string>
@@ -1717,11 +1717,11 @@
     <string name="edit_vm_gnss_note_no_receiver">This phone has no GNSS receiver: the guest gets the phone\'s location with a fixed set of made-up GPS satellites.</string>
     <string name="edit_vm_gnss_mark_simulated">Mark fixes as simulated (some guest programs ignore them)</string>
     <string name="edit_vm_peripheral_type_virtio_vibrator">VirtIO Vibrator</string>
-    <string name="edit_vm_peripheral_vibrator_once">A VM has one VirtIO Vibrator</string>
+    <string name="edit_vm_peripheral_vibrator_once">A VM can have only one VirtIO Vibrator</string>
     <string name="edit_vm_vibrator_note">The guest\'s rumble (force feedback) plays on the phone\'s vibration motor. Needs a screen exported (console or VNC).</string>
     <string name="edit_vm_vibrator_note_none">This phone has no vibration motor: the guest gets a vibrator that plays nothing.</string>
     <string name="edit_vm_peripheral_type_goldfish_battery">Battery</string>
-    <string name="edit_vm_peripheral_battery_once">A VM has one battery</string>
+    <string name="edit_vm_peripheral_battery_once">A VM can have only one battery</string>
     <string name="edit_vm_battery_note">The guest sees the phone\'s battery: its charge level and whether it is charging. When only a few percent are left, most Linux desktops shut themselves down, as they do on a laptop.</string>
     <string name="location_permission_title">Allow location access?</string>
     <string name="location_permission_message">A GNSS peripheral reports this phone\'s location to the guest, only while the VM runs. Without the permission it would be listed but never have a fix.</string>
@@ -1735,10 +1735,10 @@
     <string name="edit_vm_xhci_device_remove">Remove binding</string>
     <string name="edit_vm_xhci_usb2_ports">USB 2.0 ports</string>
     <string name="edit_vm_xhci_usb3_ports">USB 3.0 ports</string>
-    <string name="edit_vm_xhci_port_item">%1$d Port</string>
+    <string name="edit_vm_xhci_port_item">%1$d port(s)</string>
     <string name="edit_vm_xhci_add_custom">Custom...</string>
     <string name="edit_vm_xhci_custom_title">Custom binding</string>
-    <string name="edit_vm_xhci_custom_id">Device id (vid:pid or vid:pid:serial)</string>
+    <string name="edit_vm_xhci_custom_id">Device ID (vid:pid or vid:pid:serial)</string>
     <string name="edit_vm_xhci_custom_port">Port path, for example 1.2.2</string>
     <string name="edit_vm_xhci_custom_bad_id">Enter vid:pid, optionally with a serial</string>
     <string name="edit_vm_xhci_custom_bad_port">Enter a port chain such as 1.2.2</string>
@@ -1786,7 +1786,7 @@
     <string name="edit_vm_serial_usb_slot">USB slot</string>
     <string name="edit_vm_serial_usb_slot_item">Slot %1$d</string>
     <string name="settings_usb_acm_ports_title">USB serial ports (ACM)</string>
-    <string name="settings_usb_acm_ports_summary">%1$d slots</string>
+    <string name="settings_usb_acm_ports_summary">%1$d slot(s)</string>
     <string name="settings_usb_acm_enable">Enable USB serial</string>
     <string name="settings_usb_acm_reenum_note">Applying these settings may briefly reconnect the phone\'s USB connection, including USB ADB. Changes take effect only after confirmation.</string>
     <string name="settings_usb_acm_loading">Reading USB serial settings&#8230;</string>
@@ -1865,9 +1865,9 @@
     <string name="usb_rules_add">Add rule</string>
     <string name="usb_rules_target_custom">Custom...</string>
     <string name="usb_rules_custom_target_title">Custom target</string>
-    <string name="usb_rules_custom_vm">VM id (UUID)</string>
-    <string name="usb_rules_custom_controller">Controller id, blank for the first</string>
-    <string name="usb_rules_custom_vm_required">Enter a VM id</string>
+    <string name="usb_rules_custom_vm">VM ID (UUID)</string>
+    <string name="usb_rules_custom_controller">Controller ID, blank for the first</string>
+    <string name="usb_rules_custom_vm_required">Enter a VM ID</string>
     <string name="usb_rules_target_vm">Attach to %1$s</string>
     <string name="usb_rules_target_controller">Attach to %1$s (%2$s)</string>
     <string name="usb_rules_unknown_controller">%1$s (missing controller %2$s)</string>
@@ -1925,7 +1925,7 @@
     <string name="usb_devices_target_claimed">In use elsewhere</string>
     <!-- U+1F512, as an entity: the base file stays ASCII (scripts/ci/check_ascii.py). -->
     <string name="usb_devices_locked_fmt" translatable="false">&#128274; %1$s</string>
-    <string name="usb_devices_idle_kept">%1$s stays with the host: a driver of its would not let go, so it goes idle only when it is unplugged</string>
+    <string name="usb_devices_idle_kept">%1$s stays with the host because its driver would not release it. It becomes idle only when it is unplugged.</string>
     <string name="vm_config_reload_required">The configuration changed, or the save result could not be confirmed. Your edits are still on this page. Cancel to keep them visible, or close the editor and reopen the VM from the list to check its current configuration before editing again. Closing discards unsaved edits and USB rules.</string>
     <string name="vm_config_save_rejected">The VM was not saved: %1$s\n\nYour edits are still on this page. Correct them and save again.</string>
     <string name="vm_config_save_disk_unresolved">The VM was not saved: one of its disks is not registered on the Disks page, or it can only be attached read-only (other disks are built on it, or another VM uses it too).\n\nRegister or import the image on the Disks page, or mark it read-only in the Storage tab, then save again. Your edits are still on this page.</string>
@@ -1947,7 +1947,7 @@
     <string name="vm_info_console_webrtc_select">Share WebRTC link</string>
     <string name="create_vm_webrtc_token_auth">Access token</string>
     <string name="create_vm_webrtc_token">Token</string>
-    <string name="create_vm_webrtc_token_hint">Empty generates one at each start</string>
+    <string name="create_vm_webrtc_token_hint">Leave empty to generate one at each start</string>
     <string name="create_vm_webrtc_token_clear">Clear token</string>
     <string name="create_vm_webrtc_token_generate">Generate token</string>
     <string name="create_vm_webrtc_h265">Allow H.265 (when every viewer supports it)</string>
@@ -1955,8 +1955,8 @@
     <string name="create_vm_webrtc_bitrate_hint">Empty: derived from the screen size; 500 to 100000</string>
     <string name="create_vm_webrtc_adapt">Follow viewer bandwidth estimate</string>
     <string name="create_vm_error_webrtc_token">Only letters, digits and - _ . ~ are allowed.</string>
-    <string name="create_vm_error_webrtc_bitrate">Give 500 to 100000 kbit/s, or leave empty.</string>
-    <string name="create_vm_error_webrtc_only_crosvm">WebRTC export only applies to CrosVM backend.</string>
+    <string name="create_vm_error_webrtc_bitrate">Enter 500 to 100000 kbit/s, or leave empty.</string>
+    <string name="create_vm_error_webrtc_only_crosvm">WebRTC export needs the CrosVM backend.</string>
     <string name="webrtc_share_title">Copy a WebRTC viewer link</string>
     <string name="webrtc_share_copied">Link copied</string>
     <string name="webrtc_share_failed">Cannot get the WebRTC link</string>
@@ -2096,7 +2096,7 @@
     <string name="windows_bcd_empty_hint">Select a stopped Windows disk in Overview and inspect it to load BCD entries.</string>
     <string name="windows_bcd_entries_heading">Boot entries</string>
     <string name="windows_bcd_select_entry">Operating system entry</string>
-    <string name="windows_bcd_set_default">Set default</string>
+    <string name="windows_bcd_set_default">Set as default</string>
     <string name="windows_bcd_copy_entry">Copy</string>
     <string name="windows_bcd_delete_entry">Delete</string>
     <string name="windows_bcd_delete_confirm">Delete BCD entry \"%1$s\"?</string>
@@ -2314,7 +2314,7 @@
     <string name="windows_wuc_heading">Microsoft Update Catalog</string>
     <string name="windows_wuc_query_hint">KB number, driver name, or hardware ID (e.g. PCI\\VEN_8086)</string>
     <string name="windows_wuc_search">Search</string>
-    <string name="windows_wuc_prev_page">Prev page</string>
+    <string name="windows_wuc_prev_page">Previous page</string>
     <string name="windows_wuc_next_page">Next page</string>
     <string name="windows_wuc_page_fmt">Page %1$d / %2$d &#183; %3$d results</string>
     <string name="windows_wuc_empty_hint">Search Microsoft Update Catalog for Windows drivers or updates, then download or inject directly into the selected disk.</string>
@@ -2532,8 +2532,8 @@
     <string name="windows_driver_export">Export Drivers</string>
     <string name="windows_driver_export_all_hint">No drivers checked -- all third-party drivers will be exported</string>
     <string name="windows_driver_export_dir_hint">Destination folder path</string>
-    <string name="windows_driver_export_done">Exported %1$d drivers to %2$s</string>
-    <string name="windows_driver_export_selected_hint">Export %1$d selected drivers</string>
+    <string name="windows_driver_export_done">Exported %1$d driver(s) to %2$s</string>
+    <string name="windows_driver_export_selected_hint">Export %1$d selected driver(s)</string>
     <string name="windows_driver_root_added">Registered root device %1$s</string>
     <string name="windows_driver_root_hwid_hint">Hardware ID (e.g. ROOT\\MYDEV)</string>
     <string name="windows_edition_apply">Switch Edition</string>
@@ -2621,7 +2621,7 @@
     <string name="windows_winsxs_analyze">Analyze Store</string>
     <string name="windows_winsxs_analyze_summary">Actual: %1$s &#183; Shared: %2$s &#183; Backups: %3$s\nReclaimable packages: %4$d &#183; Cleanup recommended: %5$s</string>
     <string name="windows_winsxs_check_health">Check Health</string>
-    <string name="windows_winsxs_cleanup">Cleanup Store</string>
+    <string name="windows_winsxs_cleanup">Clean Up Store</string>
     <string name="windows_winsxs_cleanup_done">Cleanup complete &#183; Stack: %1$s &#183; Time: %2$s</string>
     <string name="windows_winsxs_confirm_write">This operation modifies the offline Windows component store in place. Continue?</string>
     <string name="windows_winsxs_heading">WinSxS Component Store Maintenance</string>
@@ -2821,12 +2821,12 @@
     <string name="windows_build_state_running">In progress</string>
     <string name="windows_build_state_done">Completed</string>
     <string name="windows_build_registered_disk">Added to disk list</string>
-    <string name="windows_vm_create_title">Create Windows VM</string>
+    <string name="windows_vm_create_title">Create a Windows VM</string>
     <string name="windows_vm_create_action">Create VM</string>
     <string name="windows_vm_config_heading">VM Configuration</string>
     <string name="windows_build_creating_vm">Creating Windows VM&#8230;</string>
     <string name="windows_build_created_vm_fmt">Windows VM created: %1$s</string>
-    <string name="windows_build_create_vm_failed">Disk created, but failed to create VM: %1$s</string>
+    <string name="windows_build_create_vm_failed">The disk was created, but the VM could not be created: %1$s</string>
     <string name="windows_build_state_cancelled">Cancelled</string>
     <string name="windows_build_state_failed">Failed</string>
     <string name="windows_build_running_hint">This may take several minutes. Keep the app open while building.</string>

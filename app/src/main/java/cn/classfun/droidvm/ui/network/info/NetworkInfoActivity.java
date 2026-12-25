@@ -505,6 +505,8 @@ public final class NetworkInfoActivity extends SwipeableTabActivity {
         addInfoRow(container, R.drawable.ic_web_plus,
             getString(R.string.network_edit_uplink_mode), modeLabel);
         var mac = config.getBridgeMacAddress();
+        // The daemon picks one on first start when none is configured
+        if (mac == null) mac = config.getGeneratedMacAddress();
         addInfoRow(container, R.drawable.ic_ethernet,
             getString(R.string.network_info_mac),
             mac == null ? "-" : mac);
@@ -570,9 +572,12 @@ public final class NetworkInfoActivity extends SwipeableTabActivity {
                         : fmt("%s (%s)", address, pd.optString("state", "")));
             }
         }
-        var df = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
-        addInfoRow(container, R.drawable.ic_clock, getString(R.string.network_info_created),
-            df.format(new Date(config.item.optLong("created_at", 0))));
+        long createdAt = config.item.optLong("created_at", 0);
+        if (createdAt > 0) {
+            var df = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
+            addInfoRow(container, R.drawable.ic_clock,
+                getString(R.string.network_info_created), df.format(new Date(createdAt)));
+        }
     }
 
     private boolean hasAnyDhcp() {

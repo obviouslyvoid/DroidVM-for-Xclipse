@@ -276,6 +276,12 @@ public class NetworkConfig extends DataConfig {
         }
     }
 
+    /** MAC the daemon generated for the bridge, once it has started without a configured one. */
+    @Nullable
+    public String getGeneratedMacAddress() {
+        return emptyToNull(item.optString("generated_mac", null));
+    }
+
     @NonNull
     public List<VlanConfig> getVlans() {
         var out = new ArrayList<VlanConfig>();
