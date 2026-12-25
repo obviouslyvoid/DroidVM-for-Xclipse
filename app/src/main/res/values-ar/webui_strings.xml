@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webui_title">WebUI</string>
+    <string name="webui_summary">الوصول من المتصفح والاقتران والجلسات</string>
+    <string name="webui_enable">تفعيل WebUI</string>
+    <string name="webui_plaintext_warning">تستخدم WebUI بروتوكول HTTP العادي دون تشفير. يمكن لأي شخص على الشبكة نفسها قراءة رموز الاقتران وجلسات المتصفح وكلمات مرور الأنظمة الضيفة المرسلة إليها، واستخدامها للتحكم في هذا الجهاز. فعّلها فقط على الشبكات التي تثق بها، ولا تختر «تذكّر هذا المتصفح» على شبكات Wi-Fi المشتركة أو العامة.</string>
+    <string name="webui_scope">الاستماع على</string>
+    <string name="webui_lan">الشبكة المحلية (افتراضي)</string>
+    <string name="webui_all">جميع الشبكات</string>
+    <string name="webui_all_warning">يستمع خيار «جميع الشبكات» أيضًا على واجهات بيانات الهاتف وVPN ونقطة الاتصال، دون أي قيود على من يمكنه الاتصال. بيانات WebUI غير مشفرة، لذا يمكن قراءة رموز الاقتران والجلسات على أي من هذه المسارات. أبقِ الخيار على «الشبكة المحلية» ما لم تكن بحاجة إلى ذلك.</string>
+    <string name="webui_all_confirm">الاستماع على جميع الشبكات</string>
+    <string name="webui_lan_auto_login">تخطي الاقتران على الشبكة المحلية</string>
+    <string name="webui_lan_auto_login_help">معطّل افتراضيًا. عند تفعيله، يمكن للمتصفحات المتصلة مباشرة بالشبكة المحلية نفسها إدارة هذا الجهاز دون اقتران. يظل الوصول عبر الشبكات الأخرى يتطلب الاقتران. لمنع الوصول المحلي، عطّل هذا الخيار.</string>
+    <string name="webui_port">المنفذ</string>
+    <string name="webui_origins">عناوين الوصول الخارجي</string>
+    <string name="webui_origins_help">اختياري: عنوان HTTP واحد في كل سطر، مع المنفذ الذي يستخدمه متصفحك.</string>
+    <string name="webui_addresses">عناوين الوصول</string>
+    <string name="webui_pair">إنشاء رمز اقتران</string>
+    <string name="webui_pair_help">أدخل الرمز في صفحة تسجيل الدخول في المتصفح. الرمز صالح لمدة خمس دقائق ويُستخدم مرة واحدة. اختر «تذكّر هذا المتصفح» للإبقاء على الاقتران لمدة 30 يومًا، حتى بعد إعادة التشغيل.</string>
+    <string name="webui_sessions">تصاريح المتصفحات</string>
+    <string name="webui_session">المتصفح %1$d</string>
+    <string name="webui_session_id">التصريح: %1$s\nيؤدي إلغاء هذا التصريح أيضًا إلى إزالة الاقتران المحفوظ الخاص به. يظل بإمكان المتصفحات المحلية تسجيل الدخول ما دام الوصول من الشبكة المحلية دون اقتران مفعّلاً.</string>
+    <string name="webui_revoke">إلغاء تصريح المتصفح</string>
+    <string name="webui_no_sessions">لا توجد تصاريح للمتصفحات</string>
+    <string name="webui_refresh">تحديث</string>
+    <string name="webui_reload">إعادة تحميل الإعدادات المحفوظة</string>
+    <string name="webui_save">حفظ</string>
+    <string name="webui_open">فتح في المتصفح</string>
+    <string name="webui_copy">نسخ</string>
+    <string name="webui_copied">تم النسخ</string>
+    <string name="webui_no_browser">لا يوجد متصفح متاح لفتح هذا العنوان.</string>
+    <string name="webui_loading">جارٍ قراءة حالة WebUI…</string>
+    <string name="webui_disabled">WebUI متوقفة.</string>
+    <string name="webui_running">WebUI قيد التشغيل.</string>
+    <string name="webui_local_only">يمكن لهذا الجهاز فقط الوصول إلى WebUI حاليًا.</string>
+    <string name="webui_discovery_failed">فشل اكتشاف الشبكة. المدخل المحلي فقط متاح، وستعيد الخدمة التحقق لاحقًا.</string>
+    <string name="webui_listen_failed">تعذر فتح بعض العناوين. تحقق من المنفذ والشبكة، ثم أعد تحميل الإعدادات.</string>
+    <string name="webui_unknown">تعذر تأكيد النتيجة. أعد تحميل الإعدادات المحفوظة قبل إجراء تغيير آخر.</string>
+    <string name="webui_conflict">تغيّرت الإعدادات من مكان آخر. أعد تحميلها قبل الحفظ مرة أخرى.</string>
+    <string name="webui_unsupported">لا تدعم هذه الخدمة الأصلية إدارة WebUI. استخدم إصدارًا يتضمن WebUI.</string>
+    <string name="webui_unavailable">تعذرت قراءة نتيجة الخدمة. تأكد من أن الخدمة الأصلية قيد التشغيل، ثم حدّث.</string>
+    <string name="webui_limit">عدد كبير جدًا من رموز الاقتران أو الجلسات. انتظر قليلاً أو سجّل الخروج من متصفح غير مستخدم، ثم حدّث.</string>
+    <string name="webui_invalid_port">أدخل منفذًا من 1024 إلى 65535.</string>
+    <string name="webui_invalid_origins">أدخل ما يصل إلى ثمانية عناوين HTTP، عنوان واحد في كل سطر، دون مسار أو استعلام أو بيانات اعتماد.</string>
+</resources>

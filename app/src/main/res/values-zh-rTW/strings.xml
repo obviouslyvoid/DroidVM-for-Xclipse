@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DroidVM</string>
+    <string name="app_name">DroidVM for Xclipse</string>
 
     <string name="start_app_desc">適用於搭載 Xclipse GPU 的三星 Exynos 手機的虛擬機器管理器，以 Linux KVM 為基礎。可直接在手機上建立和執行支援圖形加速的 Linux 虛擬機器。</string>
     <string name="start_warranty_title">不提供任何擔保</string>
@@ -675,9 +675,9 @@
     <string name="vm_kernel_module_start_anyway">仍要開機</string>
     <string name="vm_kernel_module_start_countdown">仍要開機 (%1$d)</string>
     <string name="vm_protected_guest_dma_title">核心在這裡碰不到 virtio</string>
-    <string name="vm_protected_guest_dma_message">這台虛擬機器是保護模式，記憶體借給了 hypervisor，virtio 必須經由受限 DMA 池中轉。這個開機項要載入的核心編譯時沒有開 CONFIG_DMA_RESTRICTED_POOL，開起來會看不到磁碟也沒有網路。\n\n偽非保護改成共享記憶體，發行版原本的核心就能用。仍要啟動的話，就跟原本的啟動一模一樣。</string>
+    <string name="vm_protected_guest_dma_message">這台虛擬機器是保護模式，記憶體借給了 hypervisor，virtio 必須經由受限 DMA 池中轉。這個開機項要載入的核心編譯時沒有開 CONFIG_DMA_RESTRICTED_POOL，開起來會看不到磁碟也沒有網路。\n\n偽非保護改成共享記憶體，發行版原本的核心就能用。選擇「仍要啟動」會讓虛擬機器維持保護模式。</string>
     <string name="vm_protected_guest_usb_title">Windows 在這裡無法使用 USB 直通</string>
-    <string name="vm_protected_guest_usb_message">這台虛擬機器是保護模式，記憶體借給了 hypervisor，直通的 USB 沒有地方對應它的傳輸緩衝區。Windows 客體不支援這種情況，指向這台虛擬機器的附加規則不會有任何作用。\n\n偽非保護改成共享記憶體，直通就能運作。仍要啟動的話，就跟原本的啟動一模一樣。</string>
+    <string name="vm_protected_guest_usb_message">這台虛擬機器是保護模式，記憶體借給了 hypervisor，直通的 USB 沒有地方對應它的傳輸緩衝區。Windows 客體不支援這種情況，指向這台虛擬機器的附加規則不會有任何作用。\n\n偽非保護改成共享記憶體，直通就能運作。選擇「仍要啟動」會讓虛擬機器維持保護模式。</string>
     <string name="vm_protected_guest_start_anyway">仍要啟動</string>
     <string name="vm_protected_guest_start_countdown">仍要啟動 (%1$d)</string>
     <string name="vm_protected_guest_pseudo">這次改用偽非保護</string>
@@ -701,7 +701,7 @@
     <string name="disk_delete">刪除</string>
     <string name="disk_optimize">最佳化</string>
     <string name="disk_optimize_backing_title">檢測到增量映像</string>
-    <string name="disk_optimize_backing_message">正在嘗試最佳化一個增量映像，請選擇操作\n保留增量映像，僅最佳化\n轉換為普通映像</string>
+    <string name="disk_optimize_backing_message">請選擇最佳化方式。\n保留：仍是基底映像的增量映像。\n轉換：成為獨立映像。</string>
     <string name="disk_optimize_backing_btn_keep">保留</string>
     <string name="disk_optimize_backing_btn_flatten">轉換</string>
     <string name="disk_create_increment">建立增量映像</string>
@@ -1394,7 +1394,7 @@
     <string name="hugepage_proc_mode_ko">模組歸屬 (KO)</string>
     <string name="hugepage_proc_mode_scan">系統掃描 (THP)</string>
     <string name="hugepage_proc_ko_unavailable">模組不可用,改用掃描模式</string>
-    <string name="hugepage_proc_empty">目前沒有執行緒占用保留的 hugepage 集區。</string>
+    <string name="hugepage_proc_empty">目前沒有程序占用保留的 hugepage 集區。</string>
     <string name="hugepage_proc_owner_empty">目前沒有 VM 持有保留的大頁。</string>
     <string name="hugepage_proc_scan_empty">目前沒有執行中的 VM 在使用大頁。</string>
     <string name="hugepage_proc_not_loaded">核心模組未載入。</string>
@@ -1879,7 +1879,7 @@
     <string name="usb_devices_empty">沒有插入的 USB 裝置</string>
     <string name="usb_devices_action_failed_title">裝置沒有移動</string>
     <string name="usb_devices_target_claimed">被其他程式占用</string>
-    <string name="usb_devices_idle_kept">%1$s 留在主機：有驅動不肯卸載，要拔掉重插才會回到 Idle</string>
+    <string name="usb_devices_idle_kept">%1$s 留在主機：其驅動不肯釋放，拔掉後才會變為閒置</string>
     <string name="vm_config_reload_required">設定已變更，或無法確認儲存結果。目前的編輯內容仍保留在此頁面。取消可繼續檢視；也可關閉編輯器，從清單重新開啟虛擬機器，核對目前設定後再編輯。關閉將捨棄未儲存的編輯內容和 USB 規則。</string>
     <string name="vm_config_save_rejected">虛擬機器未儲存：%1$s\n\n編輯內容仍保留在此頁面，請修改後再儲存。</string>
     <string name="vm_config_save_disk_unresolved">虛擬機器未儲存：有磁碟尚未在「磁碟」頁面登記，或者它只能以只讀方式掛載（有其他磁碟以它為基礎，或另一台虛擬機器也在使用它）。\n\n請在「磁碟」頁面登記或匯入這個映像，或在「儲存」分頁把它設為只讀，然後再儲存。編輯內容仍保留在此頁面。</string>

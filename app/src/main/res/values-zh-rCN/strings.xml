@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DroidVM</string>
+    <string name="app_name">DroidVM for Xclipse</string>
 
     <string name="start_app_desc">适用于搭载 Xclipse GPU 的三星 Exynos 手机的虚拟机管理器，基于 Linux KVM。可直接在手机上创建和运行支持图形加速的 Linux 虚拟机。</string>
     <string name="start_warranty_title">不提供任何担保</string>
@@ -675,9 +675,9 @@
     <string name="vm_kernel_module_start_anyway">仍要开机</string>
     <string name="vm_kernel_module_start_countdown">仍要开机 (%1$d)</string>
     <string name="vm_protected_guest_dma_title">内核在这里碰不到 virtio</string>
-    <string name="vm_protected_guest_dma_message">这台虚拟机是保护模式，内存借给了 hypervisor，virtio 必须经由受限 DMA 池中转。这个启动项要加载的内核编译时没有开 CONFIG_DMA_RESTRICTED_POOL，起来后会看不到磁盘也没有网络。\n\n伪非保护改成共享内存，发行版原本的内核就能用。仍要启动的话，就跟原本的启动一模一样。</string>
+    <string name="vm_protected_guest_dma_message">这台虚拟机是保护模式，内存借给了 hypervisor，virtio 必须经由受限 DMA 池中转。这个启动项要加载的内核编译时没有开 CONFIG_DMA_RESTRICTED_POOL，起来后会看不到磁盘也没有网络。\n\n伪非保护改成共享内存，发行版原本的内核就能用。选择“仍要启动”会让虚拟机保持保护模式。</string>
     <string name="vm_protected_guest_usb_title">Windows 在这里无法使用 USB 直通</string>
-    <string name="vm_protected_guest_usb_message">这台虚拟机是保护模式，内存借给了 hypervisor，直通的 USB 没有地方映射它的传输缓冲区。Windows 客户机不支持这种情况，指向这台虚拟机的附加规则不会有任何作用。\n\n伪非保护改成共享内存，直通就能工作。仍要启动的话，就跟原本的启动一模一样。</string>
+    <string name="vm_protected_guest_usb_message">这台虚拟机是保护模式，内存借给了 hypervisor，直通的 USB 没有地方映射它的传输缓冲区。Windows 客户机不支持这种情况，指向这台虚拟机的附加规则不会有任何作用。\n\n伪非保护改成共享内存，直通就能工作。选择“仍要启动”会让虚拟机保持保护模式。</string>
     <string name="vm_protected_guest_start_anyway">仍要启动</string>
     <string name="vm_protected_guest_start_countdown">仍要启动 (%1$d)</string>
     <string name="vm_protected_guest_pseudo">这次改用伪非保护</string>
@@ -701,7 +701,7 @@
     <string name="disk_delete">删除</string>
     <string name="disk_optimize">优化</string>
     <string name="disk_optimize_backing_title">检测到增量镜像</string>
-    <string name="disk_optimize_backing_message">正在尝试优化一个增量镜像，请选择操作\n保留增量镜像，仅优化\n转换为普通镜像</string>
+    <string name="disk_optimize_backing_message">请选择优化方式。\n保留：仍是基底镜像的增量镜像。\n转换：成为独立镜像。</string>
     <string name="disk_optimize_backing_btn_keep">保留</string>
     <string name="disk_optimize_backing_btn_flatten">转换</string>
     <string name="disk_create_increment">创建增量镜像</string>
@@ -1292,7 +1292,7 @@
     <string name="hugepage_stat_pool_size_cma">池大小:%1$d/%2$d(%3$s / %4$s)</string>
     <string name="hugepage_stats_unavailable">模块未加载</string>
     <string name="hugepage_advanced">高级设置</string>
-    <string name="hugepage_adv_hint">右侧为模块当前的读回值;点一列可编辑 settings.prop 的设置。</string>
+    <string name="hugepage_adv_hint">右侧为模块当前的读回值;点一行可编辑 settings.prop 的设置。</string>
     <string name="hugepage_adv_unavailable">不可用</string>
     <string name="hugepage_adv_unset">(default)</string>
     <string name="hugepage_adv_warn_below_default">低于本机默认值 %1$d，系统可能不稳定</string>
@@ -1391,7 +1391,7 @@
     <string name="hugepage_cma_toggle_failed">写入 CMA 目标失败</string>
     <string name="hugepage_bar_cma">CMA</string>
     <string name="hugepage_bar_cma_lent">CMA(借出)</string>
-    <string name="hugepage_proc_empty">目前没有线程占用保留的 hugepage 池。</string>
+    <string name="hugepage_proc_empty">目前没有进程占用保留的 hugepage 池。</string>
     <string name="hugepage_proc_kill">终止</string>
     <string name="hugepage_proc_kill_failed">发送信号失败</string>
     <string name="hugepage_proc_kill_sent">已发送信号</string>
@@ -1879,7 +1879,7 @@
     <string name="usb_devices_empty">没有插入的 USB 设备</string>
     <string name="usb_devices_action_failed_title">设备没有移动</string>
     <string name="usb_devices_target_claimed">被其他程序占用</string>
-    <string name="usb_devices_idle_kept">%1$s 留在主机：有驱动不肯卸载，要拔掉重插才会回到 Idle</string>
+    <string name="usb_devices_idle_kept">%1$s 留在主机：其驱动不肯释放，拔掉后才会变为闲置</string>
     <string name="vm_config_reload_required">配置已变更，或无法确认保存结果。当前编辑内容仍保留在此页面。取消可保留查看；也可关闭编辑器，从列表重新打开虚拟机，核对当前配置后再编辑。关闭将丢弃未保存的编辑内容和 USB 规则。</string>
     <string name="vm_config_save_rejected">虚拟机未保存：%1$s\n\n编辑内容仍保留在此页面，请修改后再保存。</string>
     <string name="vm_config_save_disk_unresolved">虚拟机未保存：有磁盘尚未在“磁盘”页面登记，或者它只能以只读方式挂载（有其他磁盘以它为基础，或另一台虚拟机也在使用它）。\n\n请在“磁盘”页面登记或导入这个镜像，或在“存储”分页把它设为只读，然后再保存。编辑内容仍保留在此页面。</string>

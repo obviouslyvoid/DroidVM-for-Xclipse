@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nullptr" translatable="false" />
-    <string name="app_name">DroidVM</string>
+    <string name="app_name">DroidVM for Xclipse</string>
 
     <string name="start_app_desc">مدير أجهزة افتراضية لهواتف Samsung Exynos المزوّدة بمعالج رسوميات Xclipse، ويعتمد على Linux KVM. أنشئ أجهزة Linux افتراضية وشغّلها مع تسريع الرسوميات مباشرة على هاتفك.</string>
     <string name="start_warranty_title">بدون أي ضمان</string>
@@ -19,7 +19,7 @@
     <string name="faq3_title">ما هي متطلبات البيئة البرمجية والعتادية؟</string>
     <string name="faq3_body">1. صلاحيات الـ Root (مثل Magisk أو KernelSU أو APatch).\n2. معالج ARM64 مدعوم مع تفعيل Gunyah أو GenieZone أو Linux KVM عبر الفيرموير (Firmware) والكيرنل (Kernel).\n3. مسار عقدة جهاز محاكاة افتراضية متاح: ‎/dev/gunyah أو ‎/dev/gzvm أو ‎/dev/kvm.</string>
 
-    <string name="unimplement">الوظيفة غير مفعّلة بعد</string>
+    <string name="unimplement">هذه الميزة غير متاحة بعد</string>
 
     <string name="menu">القائمة</string>
 
@@ -390,7 +390,7 @@
     <string name="edit_vm_net_mac_hint">عنوان MAC (اختياري)</string>
     <string name="edit_vm_net_mac_random">عشوائي</string>
     <string name="edit_vm_net_wifi_card">بطاقة Wi-Fi</string>
-    <string name="edit_vm_net_wifi_card_desc">يحصل النظام الضيف على بطاقة Wi-Fi حقيقية: يعرض الشبكات القريبة ويتصل بها من إعدادات الشبكة الخاصة به. للهاتف وحدة راديو واحدة، لذا ينتقل إلى الشبكة التي يتصل بها الضيف ويعود إلى شبكته عند إيقاف الجهاز الافتراضي. لا يتم أبدًا تغيير الشبكات المحفوظة على الهاتف. يتطلب ضيفًا يتضمن برنامج التشغيل brcmfmac، وهو موجود في توزيعات Linux الشائعة. لا يمكن حتى الآن الاتصال بشبكات العمل والدراسة (802.1X). عند الإيقاف: يحصل الضيف على بطاقة سلكية تشارك اتصال الهاتف، وتعمل مع جميع الأنظمة. بطاقة Wi-Fi واحدة لكل جهاز افتراضي، ولا تنطبق عليها تصفية عناوين MAC.</string>
+    <string name="edit_vm_net_wifi_card_desc">يحصل النظام الضيف على بطاقة Wi-Fi حقيقية: يعرض الشبكات القريبة ويتصل بها من إعدادات الشبكة الخاصة به. للهاتف وحدة راديو واحدة، لذا ينتقل إلى الشبكة التي يتصل بها الضيف ويعود إلى شبكته عند إيقاف الجهاز الافتراضي. لا يتم أبدًا تغيير الشبكات المحفوظة على الهاتف. يتطلب ضيفًا يتضمن برنامج التشغيل brcmfmac، وهو موجود في توزيعات Linux الشائعة. لا يمكن حتى الآن الاتصال بشبكات العمل والدراسة (802.1X). عند تعطيل هذا الخيار: يحصل الضيف على بطاقة سلكية تشارك اتصال الهاتف، وتعمل مع جميع الأنظمة. بطاقة Wi-Fi واحدة لكل جهاز افتراضي، ولا تنطبق عليها تصفية عناوين MAC.</string>
     <string name="edit_vm_net_mac_security">تصفية عناوين MAC</string>
     <string name="edit_vm_net_isolated">معزولة</string>
     <string name="edit_vm_net_vlan">معرّف شبكة VLAN</string>
@@ -429,7 +429,7 @@
     <string name="edit_vm_shared_dir_cache">التخزين المؤقت (Cache)</string>
     <string name="edit_vm_shared_dir_writeback">الكتابة اللاحقة (Writeback)</string>
     <string name="edit_vm_shared_dir_dax">الوصول المباشر للذاكرة (DAX)</string>
-    <string name="edit_vm_shared_dir_type_unavailable">بروتوكول 9P غير مفعّل. بروتوكول virtio-fs هو المدعوم حاليًا فقط.</string>
+    <string name="edit_vm_shared_dir_type_unavailable">لم يُنفَّذ دعم 9P بعد. المدعوم حاليًا هو virtio-fs فقط.</string>
     <string name="edit_vm_shared_dir_dax_unavailable">ميزة DAX غير مدعومة على معمارية arm64؛ لعدم توفر نافذة ذاكرة مشتركة في المضيف لتعيين الملفات إليها.</string>
     <string name="edit_vm_shared_dir_posix_acl">قوائم التحكم بالوصول POSIX ACL</string>
     <string name="edit_vm_shared_dir_root_access">صلاحية الـ Root</string>
@@ -675,10 +675,10 @@
     <string name="disk_tree_changes_header">\n\nستتغير روابط الأجهزة الافتراضية الأخرى معه:%1$s</string>
     <string name="disk_tree_change_move">الجهاز الافتراضي %1$s، قرص #%2$d: %3$s \u2192 %4$s</string>
     <string name="disk_tree_change_move_readonly">الجهاز الافتراضي %1$s، قرص #%2$d: %3$s \u2192 %4$s (يصبح للقراءة فقط)</string>
-    <string name="disk_tree_change_clear">الجهاز الافتراضي %1$s، قرص #%2$d: تمت إزالة %3$s من الجهاز الافتراضي</string>
+    <string name="disk_tree_change_clear">الجهاز الافتراضي %1$s، قرص #%2$d: ستتم إزالة %3$s من الجهاز الافتراضي</string>
     <string name="disk_tree_change_readonly">الجهاز الافتراضي %1$s، قرص #%2$d: يصبح %3$s للقراءة فقط</string>
-    <string name="disk_tree_change_rewritten">الجهاز الافتراضي %1$s، قرص #%2$d: استُبدل محتوى %3$s بحالة %4$s</string>
-    <string name="disk_tree_pinned">تحتفظ أجهزة افتراضية قيد التشغيل بأقراص سيتغير مسارها؛ أوقف تشغيلها أولاً:%1$s</string>
+    <string name="disk_tree_change_rewritten">الجهاز الافتراضي %1$s، قرص #%2$d: سيُستبدل محتوى %3$s بحالة %4$s</string>
+    <string name="disk_tree_pinned">توجد أجهزة افتراضية غير متوقفة تستخدم أقراصًا سيغيّرها هذا الإجراء؛ أوقف تشغيلها أولاً:%1$s</string>
     <string name="edit_vm_disk_shared_readonly">يربط منفذ آخر في هذا الجهاز الافتراضي هذا القرص أيضًا؛ متصل بوضع القراءة فقط</string>
     <string name="vm_shared_disk_title">القرص مشترك مع جهاز افتراضي آخر</string>
     <string name="vm_shared_disk_message">هذه الأقراص مرتبطة أيضًا بأجهزة افتراضية أخرى، والخدمة الخلفية لا تبدأ القرص المشترك إلا بوضع القراءة فقط: الكتابة من جهتين ستؤدي إلى تلف الصورة. يمكن بدء التشغيل الحالي بربطها بوضع القراءة فقط — لهذا الإقلاع فقط، مع الإبقاء على الإعدادات المحفوظة بوضع الكتابة. للكتابة على أحدها، افصله أولًا عن الأجهزة الافتراضية الأخرى.\n%1$s</string>
@@ -713,9 +713,9 @@
     <string name="vm_kernel_module_start_anyway">بدء التشغيل على أي حال</string>
     <string name="vm_kernel_module_start_countdown">بدء التشغيل على أي حال (%1$d)</string>
     <string name="vm_protected_guest_dma_title">لا يمكن للكيرنل الوصول إلى virtio هنا</string>
-    <string name="vm_protected_guest_dma_message">هذا الجهاز الافتراضي محمي، لذا تُعار ذاكرته إلى نظام المحاكاة (Hypervisor) ويتعين على virtio نقل البيانات عبر تجمع DMA مخصص ومقيد. الكيرنل الذي يقلع منه هذا المدخل بُني بدون CONFIG_DMA_RESTRICTED_POOL، لذا سيبدأ النظام الضيف بدون قرص وبدون شبكة.\n\nالوضع شبه غير المحمي (Pseudo-unprotected) يشارك الذاكرة بدلاً من ذلك، ويعمل مع الكيرنل الافتراضي القياسي. بدء التشغيل على أي حال سيكون مطابقًا للإقلاع السابق.</string>
+    <string name="vm_protected_guest_dma_message">هذا الجهاز الافتراضي محمي، لذا تُعار ذاكرته إلى نظام المحاكاة (Hypervisor) ويتعين على virtio نقل البيانات عبر تجمع DMA مخصص ومقيد. الكيرنل الذي يقلع منه هذا المدخل بُني بدون CONFIG_DMA_RESTRICTED_POOL، لذا سيبدأ النظام الضيف بدون قرص وبدون شبكة.\n\nالوضع شبه غير المحمي (Pseudo-unprotected) يشارك الذاكرة بدلاً من ذلك، ويعمل مع الكيرنل الافتراضي القياسي. يُبقي خيار \"بدء التشغيل على أي حال\" الجهاز الافتراضي محميًا.</string>
     <string name="vm_protected_guest_usb_title">لا يمكن لنظام Windows استخدام التمرير المباشر لـ USB هنا</string>
-    <string name="vm_protected_guest_usb_message">هذا الجهاز الافتراضي محمي، لذا تُعار ذاكرته إلى نظام المحاكاة ولا يجد التمرير المباشر لـ USB (USB Passthrough) مساحة لتعيين مخازن نقل البيانات المؤقتة. لا تدعم أنظمة Windows الضيفة ذلك؛ ولن تؤدي قواعد التوصيل الموجهة إلى هذا الجهاز الافتراضي أي وظيفة.\n\nالوضع شبه غير المحمي يشارك الذاكرة بدلاً من ذلك، مما يجعل التمرير المباشر يعمل. بدء التشغيل على أي حال سيكون مطابقًا للإقلاع السابق.</string>
+    <string name="vm_protected_guest_usb_message">هذا الجهاز الافتراضي محمي، لذا تُعار ذاكرته إلى نظام المحاكاة ولا يجد التمرير المباشر لـ USB (USB Passthrough) مساحة لتعيين مخازن نقل البيانات المؤقتة. لا تدعم أنظمة Windows الضيفة ذلك؛ ولن تؤدي قواعد التوصيل الموجهة إلى هذا الجهاز الافتراضي أي وظيفة.\n\nالوضع شبه غير المحمي يشارك الذاكرة بدلاً من ذلك، مما يجعل التمرير المباشر يعمل. يُبقي خيار \"بدء التشغيل على أي حال\" الجهاز الافتراضي محميًا.</string>
     <string name="vm_protected_guest_start_anyway">بدء التشغيل على أي حال</string>
     <string name="vm_protected_guest_start_countdown">بدء التشغيل على أي حال (%1$d)</string>
     <string name="vm_protected_guest_pseudo">بدء التشغيل في الوضع شبه غير المحمي لمرة واحدة</string>
@@ -739,7 +739,7 @@
     <string name="disk_delete">حذف</string>
     <string name="disk_optimize">تحسين</string>
     <string name="disk_optimize_backing_title">تم اكتشاف صورة تزايدية (Incremental Image)</string>
-    <string name="disk_optimize_backing_message">أنت تحاول تحسين صورة تزايدية. يُرجى اختيار إجراء.\nالاحتفاظ بالصورة التزايدية وإجراء التحسين فقط\nتحويلها إلى صورة مستقلة بذاتها</string>
+    <string name="disk_optimize_backing_message">اختر طريقة التحسين.\nاحتفاظ: تبقى صورة تزايدية تستند إلى صورتها الأساسية.\nتحويل وتسطيح: تصبح صورة مستقلة.</string>
     <string name="disk_optimize_backing_btn_keep">احتفاظ</string>
     <string name="disk_optimize_backing_btn_flatten">تحويل وتسطيح</string>
     <string name="disk_create_increment">إنشاء صورة تزايدية</string>
@@ -1668,7 +1668,7 @@
 
     <string name="edit_vm_peripheral_type_virtio_sound">صوت VirtIO Sound</string>
     <string name="edit_vm_peripheral_type_intel_hda">صوت Intel HDA</string>
-    <string name="edit_vm_peripheral_unavailable">غير مفعّلة بعد؛ يتم تخطي الجهاز عند بدء تشغيل الجهاز الافتراضي.</string>
+    <string name="edit_vm_peripheral_unavailable">لم تُنفَّذ بعد؛ يتم تخطي الجهاز عند بدء تشغيل الجهاز الافتراضي.</string>
     <string name="edit_vm_sound_endpoint_add">إضافة جهاز</string>
     <string name="edit_vm_sound_endpoint_remove">إزالة نقطة النهاية (Endpoint)</string>
     <string name="edit_vm_sound_purpose_usage">الغرض</string>
@@ -1753,7 +1753,7 @@
     <string name="edit_vm_xhci_device_remove">إزالة الربط</string>
     <string name="edit_vm_xhci_usb2_ports">منافذ USB 2.0</string>
     <string name="edit_vm_xhci_usb3_ports">منافذ USB 3.0</string>
-    <string name="edit_vm_xhci_port_item">منفذ %1$d</string>
+    <string name="edit_vm_xhci_port_item">عدد المنافذ: %1$d</string>
     <string name="edit_vm_xhci_add_custom">مخصص...</string>
     <string name="edit_vm_xhci_custom_title">ربط مخصص</string>
     <string name="edit_vm_xhci_custom_id">معرّف الجهاز (vid:pid أو vid:pid:serial)</string>
@@ -1874,7 +1874,7 @@
     <string name="usb_pass_device_fmt">%1$s · %2$s · %3$s</string>
     <string name="usb_pass_where_android">على Android الآن</string>
     <string name="usb_pass_where_vm">في %1$s الآن</string>
-    <string name="usb_pass_no_controller">لا يحتوي هذا الجهاز الافتراضي على وحدة تحكم USB. أضف وحدة تحكم xHCI USB من تعديل الجهاز الافتراضي، الأجهزة الطرفية، ليصبح بالإمكان تمرير أجهزة USB إليه.</string>
+    <string name="usb_pass_no_controller">لا يحتوي هذا الجهاز الافتراضي على وحدة تحكم USB. أضف وحدة تحكم xHCI USB من تعديل الجهاز الافتراضي، الملحقات، ليصبح بالإمكان تمرير أجهزة USB إليه.</string>
     <string name="usb_pass_rules_page">القواعد</string>
     <string name="usb_pass_saved">تم تحديث قواعد USB؛ نُقل %1$d جهاز الآن.</string>
     <string name="usb_pass_disabled">تم الحفظ، لكن قواعد تمرير USB متوقفة: فعّلها في قواعد التمرير المباشر لـ USB لتسري.</string>
