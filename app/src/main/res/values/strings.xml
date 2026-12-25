@@ -161,6 +161,16 @@
     </plurals>
     <string name="vm_info_disks_none">None</string>
     <string name="vm_info_restart_confirm">Restart this virtual machine?</string>
+    <string name="vm_stop_shut_down">Shut down</string>
+    <string name="vm_stop_force">Force stop</string>
+    <string name="vm_stop_keep_waiting">Keep waiting</string>
+    <string name="vm_stop_message">Shut down presses the virtual power button and lets the guest close its programs.\n\nForce stop turns the VM off at once, like pulling the plug. Unsaved data is lost and the guest\'s disk can be damaged.</string>
+    <string name="vm_stop_message_suspended">This VM is suspended. Shut down resumes it first, then presses the virtual power button and lets the guest close its programs.\n\nForce stop turns the VM off at once, like pulling the plug. Unsaved data is lost and the guest\'s disk can be damaged.</string>
+    <string name="vm_stop_message_force_only">This VM\'s backend has no virtual power button. To avoid losing data, shut the guest down from inside it.\n\nForce stop turns the VM off at once, like pulling the plug. Unsaved data is lost and the guest\'s disk can be damaged.</string>
+    <string name="vm_stop_requested">%1$s was asked to shut down.</string>
+    <string name="vm_stop_request_failed">The shutdown request could not be sent, so the VM may still be running.\n\nForce stop turns the VM off at once, like pulling the plug. Unsaved data is lost and the guest\'s disk can be damaged.</string>
+    <string name="vm_stop_timeout">The VM is still running. The guest may need more time, may be asking a question on its screen, or may be ignoring the power button.\n\nForce stop turns the VM off at once, like pulling the plug. Unsaved data is lost and the guest\'s disk can be damaged.</string>
+    <string name="vm_stop_still_running">%1$s has not shut down. Tap Stop again to force it off.</string>
     <string name="vm_info_delete_success">Virtual machine deleted.</string>
     <string name="vm_info_state_active">Process active</string>
     <string name="vm_info_console_not_found">No console found</string>

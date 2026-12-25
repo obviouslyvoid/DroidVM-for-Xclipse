@@ -157,6 +157,16 @@
     </plurals>
     <string name="vm_info_disks_none">無</string>
     <string name="vm_info_restart_confirm">確定要重啟此虛擬機器嗎？</string>
+    <string name="vm_stop_shut_down">關機</string>
+    <string name="vm_stop_force">強制停止</string>
+    <string name="vm_stop_keep_waiting">繼續等待</string>
+    <string name="vm_stop_message">「關機」會按下虛擬電源鍵，讓客體系統自行關閉程式。\n\n「強制停止」會立即關閉虛擬機器，如同直接斷電。未儲存的資料會遺失，客體系統的磁碟也可能損壞。</string>
+    <string name="vm_stop_message_suspended">此虛擬機器已掛起。「關機」會先恢復執行，再按下虛擬電源鍵，讓客體系統自行關閉程式。\n\n「強制停止」會立即關閉虛擬機器，如同直接斷電。未儲存的資料會遺失，客體系統的磁碟也可能損壞。</string>
+    <string name="vm_stop_message_force_only">此虛擬機器的後端沒有虛擬電源鍵。為避免遺失資料，請在客體系統內關機。\n\n「強制停止」會立即關閉虛擬機器，如同直接斷電。未儲存的資料會遺失，客體系統的磁碟也可能損壞。</string>
+    <string name="vm_stop_requested">已要求 %1$s 關機。</string>
+    <string name="vm_stop_request_failed">無法送出關機要求，虛擬機器可能仍在執行。\n\n「強制停止」會立即關閉虛擬機器，如同直接斷電。未儲存的資料會遺失，客體系統的磁碟也可能損壞。</string>
+    <string name="vm_stop_timeout">虛擬機器仍在執行。客體系統可能還需要一些時間，可能正在畫面上等待確認，也可能忽略了電源鍵。\n\n「強制停止」會立即關閉虛擬機器，如同直接斷電。未儲存的資料會遺失，客體系統的磁碟也可能損壞。</string>
+    <string name="vm_stop_still_running">%1$s 尚未關機。再次點按「停止」可強制停止。</string>
     <string name="vm_info_delete_success">虛擬機器已刪除。</string>
     <string name="vm_info_state_active">程序執行中</string>
     <string name="vm_info_console_not_found">找不到任何控制台</string>

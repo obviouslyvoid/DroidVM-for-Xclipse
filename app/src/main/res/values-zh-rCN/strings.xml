@@ -157,6 +157,16 @@
     </plurals>
     <string name="vm_info_disks_none">无</string>
     <string name="vm_info_restart_confirm">确定要重启此虚拟机吗？</string>
+    <string name="vm_stop_shut_down">关机</string>
+    <string name="vm_stop_force">强制停止</string>
+    <string name="vm_stop_keep_waiting">继续等待</string>
+    <string name="vm_stop_message">“关机”会按下虚拟电源键，让客户机自行关闭程序。\n\n“强制停止”会立即关闭虚拟机，如同直接断电。未保存的数据会丢失，客户机的磁盘也可能损坏。</string>
+    <string name="vm_stop_message_suspended">此虚拟机已挂起。“关机”会先恢复运行，再按下虚拟电源键，让客户机自行关闭程序。\n\n“强制停止”会立即关闭虚拟机，如同直接断电。未保存的数据会丢失，客户机的磁盘也可能损坏。</string>
+    <string name="vm_stop_message_force_only">此虚拟机的后端没有虚拟电源键。为避免丢失数据，请在客户机内部关机。\n\n“强制停止”会立即关闭虚拟机，如同直接断电。未保存的数据会丢失，客户机的磁盘也可能损坏。</string>
+    <string name="vm_stop_requested">已请求 %1$s 关机。</string>
+    <string name="vm_stop_request_failed">无法发送关机请求，虚拟机可能仍在运行。\n\n“强制停止”会立即关闭虚拟机，如同直接断电。未保存的数据会丢失，客户机的磁盘也可能损坏。</string>
+    <string name="vm_stop_timeout">虚拟机仍在运行。客户机可能还需要一些时间，可能正在屏幕上等待确认，也可能忽略了电源键。\n\n“强制停止”会立即关闭虚拟机，如同直接断电。未保存的数据会丢失，客户机的磁盘也可能损坏。</string>
+    <string name="vm_stop_still_running">%1$s 尚未关机。再次点按“停止”可强制停止。</string>
     <string name="vm_info_delete_success">虚拟机已删除。</string>
     <string name="vm_info_state_active">进程运行中</string>
     <string name="vm_info_console_not_found">找不到任何控制台</string>

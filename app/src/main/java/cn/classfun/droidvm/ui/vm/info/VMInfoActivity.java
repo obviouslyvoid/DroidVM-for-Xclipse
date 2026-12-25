@@ -60,6 +60,7 @@ import cn.classfun.droidvm.lib.store.vm.VMStore;
 import cn.classfun.droidvm.lib.ui.UIContext;
 import cn.classfun.droidvm.ui.vm.VMActions;
 import cn.classfun.droidvm.ui.vm.VMDeletion;
+import cn.classfun.droidvm.ui.vm.VMStopDialog;
 import cn.classfun.droidvm.ui.vm.edit.VMEditActivity;
 import cn.classfun.droidvm.ui.markdown.MarkdownRender;
 import cn.classfun.droidvm.ui.widgets.container.CollapsibleContainer;
@@ -464,7 +465,8 @@ public final class VMInfoActivity extends AppCompatActivity implements Foregroun
     }
 
     private void doStop() {
-        sendCommand("vm_stop", vmId, mainHandler, ui);
+        if (config == null) return;
+        VMStopDialog.show(config, currentState, ui);
     }
 
     private void doRestart() {

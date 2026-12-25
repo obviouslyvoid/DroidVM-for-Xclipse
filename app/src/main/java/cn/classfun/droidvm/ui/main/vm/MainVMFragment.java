@@ -32,6 +32,7 @@ import cn.classfun.droidvm.ui.main.base.stateful.MainStatefulFragment;
 import cn.classfun.droidvm.ui.vm.VMActions;
 import cn.classfun.droidvm.ui.vm.VMCreateMenu;
 import cn.classfun.droidvm.ui.vm.VMDeletion;
+import cn.classfun.droidvm.ui.vm.VMStopDialog;
 import cn.classfun.droidvm.ui.vm.console.VMConsoleRouter;
 import cn.classfun.droidvm.ui.vm.edit.VMEditActivity;
 import cn.classfun.droidvm.ui.vm.info.VMInfoActivity;
@@ -160,7 +161,7 @@ public final class MainVMFragment
         if (currentState == VMState.STOPPED) {
             VMActions.createAndStart(config, mainHandler, uiContext, wantOpenConsole, convertLauncher);
         } else if (currentState == VMState.RUNNING) {
-            VMActions.sendCommand("vm_stop", config.getId(), mainHandler, uiContext);
+            VMStopDialog.show(config, currentState, uiContext);
         }
     }
 
