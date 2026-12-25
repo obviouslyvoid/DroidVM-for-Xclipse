@@ -3,7 +3,7 @@
 ## Prerequisites
 
 ### For `crosvm` + `libvirglrenderer.so` (Soong)
-- **Disk space:** ~50 GB free (96-project shallow `--depth 1` sync + `crosvm_device_only` build outputs)
+- **Disk space:** about 60 GB free (96-project shallow `--depth 1` sync + `crosvm_device_only` build outputs)
 - **RAM:** >= 16 GB RAM (or a disk swapfile — initial `soong_build` ninja generation peaks around ~14 GB; subsequent incremental builds use ~2–3 GB)
 - **Tools:** `git`, `python3`, `cargo` + `rustup` (`aarch64-unknown-none-softfloat` target for `droidvm-shim`), Google's `repo` launcher, `make`, `unzip`, `zip`, `xz`, `curl`
 
@@ -33,8 +33,8 @@ OBJCOPY=$(ls prebuilts/clang/host/linux-x86/clang-*/bin/llvm-objcopy | head -1)
   external/crosvm/droidvm-shim/target/aarch64-unknown-none-softfloat/release/droidvm-shim \
   external/crosvm/hypervisor/src/gunyah/shim.bin
 
-# If external/boringssl/Android.bp rejects libdatachannel's dependency on libcrypto_static,
-# add "//external/crosvm/third_party/libdatachannel" to libcrypto_static visibility
+# The manifest's boringssl does not let libdatachannel depend on libcrypto_static yet.
+# In external/boringssl/Android.bp, add "//external/crosvm/third_party/libdatachannel" to libcrypto_static visibility
 # and "com.android.virt" to its apex_available list.
 
 source build/envsetup.sh
@@ -64,5 +64,5 @@ Output: `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## 3. Release
 
-1. Raise `droidvm.versionName` and `droidvm.versionCode` in `gradle.properties`. Android refuses an update whose version code is not higher than the installed one.
-2. Push a tag equal to `droidvm.versionName` (for example `0.1.0`). The `Release` workflow builds, signs and publishes the APK, and fails if the tag and the version differ.
+1. Raise `droidvm.versionName` and `droidvm.versionCode` in `gradle.properties`. Android refuses an update whose version code is lower than the installed one.
+2. Push a tag equal to `droidvm.versionName` (for example `0.1.0`). A leading `v` is allowed. The `Release` workflow builds and publishes the APK, and fails if the tag and the version differ. It signs the APK with the release key from the repository secrets; without them it publishes a debug APK.

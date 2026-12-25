@@ -14,8 +14,8 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// The version of the next release, raised by hand for each one: Android installs an update only
-// if its version code is higher. The release workflow refuses a tag that differs from the name.
+// The version of the next release, raised by hand for each one: Android refuses an update
+// whose version code is lower than the installed one. The release workflow refuses a tag that differs from the name.
 val generatedVersionName: String = providers.gradleProperty("droidvm.versionName").get()
 val generatedVersionCode: Int = providers.gradleProperty("droidvm.versionCode").get().toInt()
 
